@@ -21,15 +21,19 @@ export class Sound {
     this.t = this.#audio.currentTime
     this.#raf = requestAnimationFrame(this.#follow)
   }
+  /** play() also fails where the sound is stopped before it has loaded. Where it does not load, the next press tries again. */
+  #play(a: HTMLAudioElement): void {
+    a.play().catch(() => { if (a.error) { a.pause(); this.playing = false; this.#audio = null } })
+  }
   toggle(): void {
     const a = this.#get()
-    if (a.paused) void a.play()
+    if (a.paused) this.#play(a)
     else a.pause()
   }
   seek(t: number): void {
     const a = this.#get()
     this.t = a.currentTime = Math.max(0, Math.min(this.seconds, t))
-    if (a.paused) void a.play()
+    if (a.paused) this.#play(a)
   }
   /** Also runs on the server, where there is no sound to stop. */
   stop(): void { if (this.#audio) { cancelAnimationFrame(this.#raf); this.#audio.pause() } }
