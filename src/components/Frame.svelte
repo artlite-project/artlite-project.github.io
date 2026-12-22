@@ -92,7 +92,8 @@
   .k-disk { box-shadow: inset 0 0 0 2px oklch(var(--tile-l) var(--tile-c) var(--key-h, 255)); }
 
   .you, .frame :global(.row) { display: grid; grid-template-columns: var(--name) minmax(0, 1fr) var(--end); gap: 4px var(--gap); align-items: center; }
-  .you { padding: 14px 0 12px var(--before); position: sticky; top: 72px; z-index: 5; background: color-mix(in oklab, var(--bg) 96%, transparent); backdrop-filter: blur(10px); }
+  /* 14px wider on both sides, as the background of a chosen row that slides under it */
+  .you { margin-inline: -14px; padding: 14px 14px 12px calc(var(--before) + 14px); position: sticky; top: 72px; z-index: 5; background: color-mix(in oklab, var(--bg) 96%, transparent); backdrop-filter: blur(10px); }
   @supports not (backdrop-filter: blur(1px)) { .you { background: var(--bg); } }
   @media (prefers-reduced-transparency: reduce) { .you { background: var(--bg); } }
   .who { font-weight: 760; font-size: 1.25rem; letter-spacing: -0.02em; margin-left: calc(-1 * var(--before)); }
