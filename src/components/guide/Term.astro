@@ -12,14 +12,16 @@ const [name, text] = WORDS[is]
     connectedCallback() {
       const b = this.querySelector('button')!, pop = this.querySelector<HTMLElement>('.pop')!
       const open = (on: boolean) => {
+        if (on) {
+          // its place is set before it shows: WebKit keeps a page too wide after a note that stuck out for an instant
+          const x = this.getClientRects()[0]!.left, w = parseFloat(getComputedStyle(pop).width) || 320
+          pop.style.left = `${Math.max(16, Math.min(x, document.documentElement.clientWidth - 16 - w)) - x}px`
+        }
         pop.hidden = !on
         b.setAttribute('aria-expanded', String(on))
-        if (!on) return
-        pop.style.translate = '0'
-        const r = pop.getBoundingClientRect(), room = document.documentElement.clientWidth - 16
-        pop.style.translate = `${Math.min(0, room - r.right) + Math.max(0, 16 - r.left)}px`
       }
       b.addEventListener('click', () => open(!!pop.hidden))
+      pop.addEventListener('click', () => { if (!getSelection()?.toString()) open(false) })
       this.addEventListener('keydown', (e) => { if (e.key === 'Escape') { open(false); b.focus() } })
       this.addEventListener('focusout', (e) => { if (!this.contains(e.relatedTarget as Node | null)) open(false) })
       document.addEventListener('pointerdown', (e) => { if (!this.contains(e.target as Node)) open(false) })

@@ -104,7 +104,7 @@
     .row { grid-template-columns: minmax(0, 1fr) 24px; }
     .bars { grid-column: 1 / -1; grid-row: 2; }
     .bar { padding-right: 9.9rem; }
-    .bar em { margin-right: -9.9rem; white-space: normal; }
+    .bar em { margin-right: -9.9rem; min-width: 0; white-space: normal; }
     .legend { margin-left: 0; }
   }
 </style>

@@ -137,7 +137,7 @@ const { guides, models } = await related(m)
         <h2>Get <em>more</em> out of it</h2>
         {both && text.tips.some((t) => t.code?.startsWith('-')) && <p class="lead">An option goes at the end of the command.</p>}
       </div>
-      <ul class="tips">{text.tips.map((t) => { const by = t.code && taker(t.code); return <li><h3>{t.title}</h3><p>{fill(t.text)}</p>{t.code && <Cmd code={t.code} />}{by && <p class="by">For <code>{by.only}</code>.{by.cli && <> With <code>artlite-cli</code>, it is <code>{by.cli}</code>{t.code!.includes('--reasoning-budget') && ', which sets no limit'}.</>}</p>}</li> })}</ul>
+      <ul class="tips">{text.tips.map((t) => { const by = t.code && taker(t.code); return <li><h3>{t.title}</h3><p>{fill(t.text)}</p>{t.code?.split(/\n(?=-)/).map((c) => <Cmd code={c} />)}{by && <p class="by">For <code>{by.only}</code>.{by.cli && <> With <code>artlite-cli</code>, it is <code>{by.cli}</code>{t.code!.includes('--reasoning-budget') && ', which sets no limit'}.</>}</p>}</li> })}</ul>
       {text.numbers.length > 0 && (
         <div>
           <h2>{speeds ? 'More' : 'In'} <em>numbers</em></h2>

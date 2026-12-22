@@ -53,6 +53,8 @@ export function total(m: Memory, id: string, o: { tokens?: number; roles?: strin
 }
 
 export interface Fit {
+  /** GB of the PC. */
+  pc: number
   how: 'whole' | 'part' | 'none'
   file: string
   /** True where the PC takes another file than the one to start with. */
@@ -71,10 +73,10 @@ const PCS = [16, 24, 32, 48, 64, 96, 128]
 /** One file on a PC with `pc` GB: whole, with experts on the disk (as many in memory as fit, or `slots`), or not at all. */
 export function fitFile(m: Memory, id: string, pc: number, o: Options & { slots?: number | null } = {}): Fit {
   const free = pc - SPARE, all = total(m, id, o), e = m.files[id]!.experts ?? 0, n = m.experts ?? 0
-  const at = (slots: number): Fit => ({ how: slots < n ? 'part' : 'whole', file: id, smaller: false, ram: all - e * (1 - slots / n), disk: e * (1 - slots / n), slots, needs: null })
-  const none = (ram: number): Fit => ({ how: 'none', file: id, smaller: false, ram, disk: 0, slots: null, needs: PCS.find((x) => x > pc && fitFile(m, id, x, o).how !== 'none') ?? 128 })
+  const at = (slots: number): Fit => ({ pc, how: slots < n ? 'part' : 'whole', file: id, smaller: false, ram: all - e * (1 - slots / n), disk: e * (1 - slots / n), slots, needs: null })
+  const none = (ram: number): Fit => ({ pc, how: 'none', file: id, smaller: false, ram, disk: 0, slots: null, needs: PCS.find((x) => x > pc && fitFile(m, id, x, o).how !== 'none') ?? 128 })
   if (e && o.slots) return at(o.slots).ram <= free ? at(o.slots) : none(at(o.slots).ram)
-  if (all <= free) return { how: 'whole', file: id, smaller: false, ram: all, disk: 0, slots: m.experts ?? null, needs: null }
+  if (all <= free) return { pc, how: 'whole', file: id, smaller: false, ram: all, disk: 0, slots: m.experts ?? null, needs: null }
   const share = e ? 1 - (all - free) / e : 0
   return share >= LEAST_SHARE ? { ...at(Math.floor(share * n)), ram: free, disk: all - free } : none(all)
 }

@@ -79,7 +79,7 @@
     <p class="small">It reads the name of your graphics chip here in the browser. Nothing is sent.</p>
     <div class="find">
       <label for="pc">Or look one up</label>
-      <input id="pc" type="search" bind:this={field} bind:value={query} placeholder="HX 370, Max+ 395, Framework…" autocomplete="off" spellcheck="false" aria-controls="pc-hits" onkeydown={(e) => e.key === 'Enter' && hits[0] && pick(hits[0])} />
+      <input id="pc" type="search" bind:this={field} bind:value={query} placeholder="HX 370, Framework…" autocomplete="off" spellcheck="false" aria-controls="pc-hits" onkeydown={(e) => e.key === 'Enter' && hits[0] && pick(hits[0])} />
       <ul id="pc-hits" class="hits" aria-label="Matches">
         {#each hits as h (h.label)}
           <li><button type="button" onclick={() => pick(h)}><b>{h.label}</b><span>{h.detail}</span><i class={h.verdict}>{MARK[h.verdict]}</i></button></li>

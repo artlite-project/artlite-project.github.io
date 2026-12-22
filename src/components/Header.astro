@@ -49,7 +49,9 @@ const here = (href: string) => path.startsWith(href)
 </script>
 
 <style>
-  header { position: sticky; top: 0; z-index: 20; background: color-mix(in oklab, var(--bg) 86%, transparent); backdrop-filter: blur(14px) saturate(1.4); }
+  header { position: sticky; top: 0; z-index: 20; background: color-mix(in oklab, var(--bg) 94%, transparent); backdrop-filter: blur(14px) saturate(1.4); }
+  @supports not (backdrop-filter: blur(1px)) { header { background: var(--bg); } }
+  @media (prefers-reduced-transparency: reduce) { header { background: var(--bg); } }
   .bar { display: flex; align-items: center; gap: 28px; height: 72px; }
   .home { color: var(--ink); flex: none; }
   nav { margin-left: auto; }

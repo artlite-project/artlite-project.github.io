@@ -3,8 +3,8 @@
    * A model set up for the visitor's PC: which of its files, how long a conversation, with eyes, a helper or fewer experts
    * in memory, and the commands that follow from it. Until the visitor picks a file, the one that suits the PC is picked.
    */
-  import { MEMORY, type Fit, ROOM, fit, fitFile, gb, gbs, pages, roomFor, total } from '../lib/memory'
-  import { pc } from '../lib/pc.svelte'
+  import { MEMORY, type Fit, ROOM, SPARE, fit, fitFile, gb, gbs, pages, roomFor, total } from '../lib/memory'
+  import { PC_MOST, pc } from '../lib/pc.svelte'
   import { type Kit, commands, downloadSize, downloads, either, fileOf, optional, rolesFor } from '../lib/setup'
   import Command from './Command.svelte'
   import Frame from './Frame.svelte'
@@ -34,6 +34,9 @@
   const extras = $derived(optional(kit, f)), elastic = $derived(!!m.files[file]!.experts)
   const rows = [...kit.files].sort((a, b) => total(m, b.id, { roles: [] }) - total(m, a.id, { roles: [] }))
 
+  /** Wide enough for each file that may run with a part on the disk (Track.svelte says where that part ends). */
+  const span = $derived(Math.max(PC_MOST, ...rows.filter((r) => m.files[r.id]!.experts && on(r.id, PC_MOST).how !== 'none').map((r) => Math.ceil(total(m, r.id, { tokens, roles: rolesOfFile(r.id) })) + SPARE)))
+
   function toggle(role: string, to: boolean) {
     wanted = { ...wanted, [role]: to, ...(either(f) && to ? { [role === 'vision' ? 'drafter' : 'vision']: false } : {}) }
   }
@@ -57,7 +60,7 @@
 </script>
 
 <div class="set" style="--h:{hue};--key-h:{hue}">
-  <Frame disk={!!N}>
+  <Frame disk={!!N} {span}>
     {#snippet children(ram)}
       <fieldset class="files">
         <legend class="vh">Which file</legend>

@@ -971,7 +971,7 @@
   "tips": [
    {
     "title": "Take the 4x picture file for fine detail",
-    "text": "It sees finer detail and takes about twice as long to start. Download it with the first line, then put the second in place of the other picture file.",
+    "text": "It sees finer detail and takes about twice as long to start. Download it with the first command. Then give the option below it in place of the other picture file.",
     "code": "uvx --from huggingface_hub hf download openbmb/MiniCPM-V-4.7-1B-gguf mmproj-model-f16-4x.gguf --local-dir \"$HOME/.artlite/models/openbmb/MiniCPM-V-4.7-1B-gguf\"\n--mmproj openbmb/MiniCPM-V-4.7-1B-gguf/mmproj-model-f16-4x.gguf"
    },
    {

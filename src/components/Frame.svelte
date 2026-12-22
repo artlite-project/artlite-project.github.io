@@ -1,11 +1,12 @@
 <script lang="ts">
   /**
    * The memory of the visitor's PC over rows of tiles (Track.svelte): buttons for common sizes, a handle to drag, and a line
-   * through the rows. A tile is a gigabyte; the last four stay free for other programs.
+   * through the rows. A tile is a gigabyte; the last four stay free for other programs. `span`: the gigabytes across the plot.
+   * It may not follow the PC's memory: the handle would move away from the pointer.
    */
   import { type Snippet, onMount } from 'svelte'
   import { PC_LEAST, PC_MOST, pc, recall } from '../lib/pc.svelte'
-  let { children, slide = false, side = false, disk = true }: { children: Snippet<[number]>; slide?: boolean; side?: boolean; disk?: boolean } = $props()
+  let { children, slide = false, side = false, disk = true, span = PC_MOST }: { children: Snippet<[number]>; slide?: boolean; side?: boolean; disk?: boolean; span?: number } = $props()
 
   const N = PC_MOST
   let moving = $state<number | null>(null)
@@ -41,7 +42,7 @@
   })
 
   const at = (e: PointerEvent) => {
-    const b = plot.getBoundingClientRect(), u = b.width / N
+    const b = plot.getBoundingClientRect(), u = b.width / span
     return (e.clientX - b.left) / (CSS.supports('width', 'round(down, 1px, 1px)') ? Math.floor(u) : u)
   }
   function grab(e: PointerEvent) {
@@ -52,7 +53,7 @@
   }
 </script>
 
-<div class={['frame', { side, drag: drag || moving !== null }]} bind:this={frame} style="--pc:{gb.toFixed(2)}">
+<div class={['frame', { side, drag: drag || moving !== null }]} bind:this={frame} style="--pc:{gb.toFixed(2)};--span:{span}">
   <div class="top">
     <div class="chips" role="group" aria-label="Memory in your PC">
       {#each [16, 24, 32] as v}<button type="button" class="chip" aria-pressed={shown === v} onclick={() => choose(v)}>{v}{v === N ? '+' : ''}<small>GB</small></button>{/each}
@@ -91,20 +92,23 @@
   .k-disk { box-shadow: inset 0 0 0 2px oklch(var(--tile-l) var(--tile-c) var(--key-h, 255)); }
 
   .you, .frame :global(.row) { display: grid; grid-template-columns: var(--name) minmax(0, 1fr) var(--end); gap: 4px var(--gap); align-items: center; }
-  .you { padding: 14px 0 12px var(--before); position: sticky; top: 72px; z-index: 5; background: color-mix(in oklab, var(--bg) 92%, transparent); backdrop-filter: blur(10px); }
+  .you { padding: 14px 0 12px var(--before); position: sticky; top: 72px; z-index: 5; background: color-mix(in oklab, var(--bg) 96%, transparent); backdrop-filter: blur(10px); }
+  @supports not (backdrop-filter: blur(1px)) { .you { background: var(--bg); } }
+  @media (prefers-reduced-transparency: reduce) { .you { background: var(--bg); } }
   .who { font-weight: 760; font-size: 1.25rem; letter-spacing: -0.02em; margin-left: calc(-1 * var(--before)); }
   .end { display: grid; line-height: 1.2; font-variant-numeric: tabular-nums; }
   .end b { font-weight: 700; font-size: 1.0625rem; }
   .end small { font-size: var(--t-tiny); color: var(--ink-3); }
 
-  /* a gigabyte is --u wide: a 32nd of the plot in whole pixels */
+  /* a gigabyte is --u wide, in whole pixels */
   .plot, .line-box, .frame :global(.track) { container-type: inline-size; }
-  .frame :global(.track > i), .frame :global(.track::after), .plot::after, .plot input, .pc-line { --u: calc(100cqw / 32); }
-  @supports (width: round(down, 1px, 1px)) { .frame :global(.track > i), .frame :global(.track::after), .plot::after, .plot input, .pc-line { --u: round(down, calc(100cqw / 32), 1px); } }
+  .frame :global(.track > i), .plot::after, .plot input, .pc-line { --u: calc(100cqw / var(--span)); }
+  @supports (width: round(down, 1px, 1px)) { .frame :global(.track > i), .plot::after, .plot input, .pc-line { --u: round(down, calc(100cqw / var(--span)), 1px); } }
   .plot { position: relative; }
   .plot::after { content: ''; position: absolute; top: 20px; bottom: -14px; left: calc(var(--u) * var(--pc) - 0.75px); width: 1.5px; background: var(--c-artlite); }
   .frame :global(.track) { display: block; position: relative; height: 18px; }
-  .frame :global(.track > i) { position: absolute; inset-block: 0; -webkit-mask: var(--shape, var(--full)) 0 0 / var(--u) 100% repeat-x; mask: var(--shape, var(--full)) 0 0 / var(--u) 100% repeat-x; transition: width var(--move), left var(--move); }
+  .frame :global(.track > i) { position: absolute; inset-block: 0; -webkit-mask: var(--shape, var(--full)) 0 0 / var(--u) 100% repeat-x; mask: var(--shape, var(--full)) 0 0 / var(--u) 100% repeat-x; transition: width var(--move), left var(--move), mask-size var(--move); }
+  .frame :global(.mark) { display: none; }
   .frame :global(.have) { left: 0; width: calc(var(--u) * (var(--pc) - 4)); background: var(--tile-off); }
   .frame :global(.track > .rest) { left: calc(var(--u) * (var(--pc) - 4)); width: calc(var(--u) * 4); }
   .frame :global(.rest), .k-rest { background: repeating-linear-gradient(-45deg, var(--line-strong) 0 1.5px, transparent 0 5px); }
@@ -135,7 +139,7 @@
     /* the line stays off the text: a mark at each row of tiles */
     .line-box { display: none; }
     .plot::after { display: none; }
-    .frame :global(.row .track)::after { content: ''; position: absolute; inset-block: -4px; left: calc(var(--u) * var(--pc) + 1px); width: 2px; border-radius: 1px; background: var(--c-artlite); }
+    .frame :global(.track > .mark) { display: block; inset-block: -4px; left: calc(var(--u) * var(--pc) + 1px); width: 2px; border-radius: 1px; background: var(--c-artlite); -webkit-mask: none; mask: none; }
     .key { font-size: var(--t-tiny); }
   }
 </style>
