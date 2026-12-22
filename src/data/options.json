@@ -1,0 +1,2716 @@
+{
+ "tools": [
+  {
+   "tool": "artlite-server",
+   "usage": "artlite-server [-m MODEL] [options]",
+   "about": "Serves models over an OpenAI-compatible API and a web chat, with llama-server’s routes and fields.",
+   "groups": [
+    {
+     "name": "Model",
+     "options": [
+      {
+       "flags": [
+        "-m",
+        "--model"
+       ],
+       "value": "FILE",
+       "default": null,
+       "env": "ARTLITE_ARG_MODEL",
+       "text": "The model to serve: a GGUF file, a Hugging Face checkpoint directory or an image model’s directory. A relative path is looked up in the models directory. Without it the server offers every model of the models directory (router mode).",
+       "tags": [
+        "model"
+       ]
+      },
+      {
+       "flags": [
+        "-a",
+        "--alias"
+       ],
+       "value": "NAME",
+       "default": "the file or directory name",
+       "env": "ARTLITE_ARG_ALIAS",
+       "text": "The name the model has in the API. It goes with -m; in router mode a preset’s alias key gives a model more names.",
+       "tags": [
+        "model",
+        "server"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Router mode (without -m)",
+     "options": [
+      {
+       "flags": [
+        "--models-dir"
+       ],
+       "value": "DIR",
+       "default": "ARTLITE_MODELS_DIR, ~/.artlite/models",
+       "env": "ARTLITE_ARG_MODELS_DIR",
+       "text": "Serve the models of this directory.",
+       "tags": [
+        "router",
+        "model"
+       ]
+      },
+      {
+       "flags": [
+        "--models-preset"
+       ],
+       "value": "FILE",
+       "default": null,
+       "env": "ARTLITE_ARG_MODELS_PRESET",
+       "text": "An INI file (llama-server’s format) that sets options per model and adds models from other places. Its keys are the option names without dashes (ctx-size = 8192); load-on-startup = true loads a model when the server starts.",
+       "tags": [
+        "router",
+        "model"
+       ]
+      },
+      {
+       "flags": [
+        "--models-max"
+       ],
+       "value": "N",
+       "default": "1",
+       "env": "ARTLITE_ARG_MODELS_MAX",
+       "text": "How many models stay loaded at the same time; 0 means any number. Raise it to keep, for example, a chat model and an embedding model loaded together.",
+       "tags": [
+        "router",
+        "memory"
+       ]
+      },
+      {
+       "flags": [
+        "--models-autoload",
+        "--no-models-autoload"
+       ],
+       "value": null,
+       "default": "on",
+       "env": "ARTLITE_ARG_MODELS_AUTOLOAD",
+       "text": "Load a model when a request names it. A request can say ?autoload=false to prevent this.",
+       "tags": [
+        "router"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Server",
+     "options": [
+      {
+       "flags": [
+        "--host"
+       ],
+       "value": "ADDRESS",
+       "default": "127.0.0.1",
+       "env": "ARTLITE_ARG_HOST",
+       "text": "The address the server listens on. The default accepts connections from the same machine only.",
+       "tags": [
+        "server",
+        "network"
+       ]
+      },
+      {
+       "flags": [
+        "--port"
+       ],
+       "value": "PORT",
+       "default": "8080",
+       "env": "ARTLITE_ARG_PORT",
+       "text": "The port the server listens on.",
+       "tags": [
+        "server",
+        "network"
+       ]
+      },
+      {
+       "flags": [
+        "--api-key"
+       ],
+       "value": "KEYS",
+       "default": "none",
+       "env": "ARTLITE_ARG_API_KEY",
+       "text": "API keys that clients must send, separated by commas. Set one when other machines can reach the server.",
+       "tags": [
+        "server",
+        "security"
+       ]
+      },
+      {
+       "flags": [
+        "--api-key-file"
+       ],
+       "value": "FILE",
+       "default": null,
+       "env": "ARTLITE_ARG_API_KEY_FILE",
+       "text": "A file of API keys, one per line; “#” starts a comment.",
+       "tags": [
+        "server",
+        "security"
+       ]
+      },
+      {
+       "flags": [
+        "--cors-origins"
+       ],
+       "value": "LIST",
+       "default": "*",
+       "env": "ARTLITE_ARG_CORS_ORIGINS",
+       "text": "The web origins that browsers may call the server from, separated by commas.",
+       "tags": [
+        "server",
+        "security",
+        "network"
+       ]
+      },
+      {
+       "flags": [
+        "--path"
+       ],
+       "value": "DIR",
+       "default": "llama.cpp’s prebuilt web UI, downloaded on the first start",
+       "env": "ARTLITE_ARG_PATH",
+       "text": "Serve the web chat’s files from this directory, for example your own build of the UI.",
+       "tags": [
+        "server",
+        "web-ui"
+       ]
+      },
+      {
+       "flags": [
+        "--no-ui"
+       ],
+       "value": null,
+       "default": "off",
+       "env": "ARTLITE_ARG_NO_UI",
+       "text": "Turn the web chat off and keep only the API.",
+       "tags": [
+        "server",
+        "web-ui"
+       ]
+      },
+      {
+       "flags": [
+        "-to",
+        "--timeout"
+       ],
+       "value": "S",
+       "default": "3600",
+       "env": "ARTLITE_ARG_TIMEOUT",
+       "text": "Seconds an idle connection is kept open.",
+       "tags": [
+        "server",
+        "network"
+       ]
+      },
+      {
+       "flags": [
+        "--sse-ping-interval"
+       ],
+       "value": "S",
+       "default": "30",
+       "env": "ARTLITE_ARG_SSE_PING_INTERVAL",
+       "text": "Seconds between pings while a streamed answer waits for the NPU.",
+       "tags": [
+        "server",
+        "network"
+       ]
+      },
+      {
+       "flags": [
+        "--slots",
+        "--no-slots"
+       ],
+       "value": null,
+       "default": "on",
+       "env": "ARTLITE_ARG_SLOTS",
+       "text": "Offer the /slots status route.",
+       "tags": [
+        "server"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Generation",
+     "options": [
+      {
+       "flags": [
+        "-c",
+        "--ctx-size"
+       ],
+       "value": "N",
+       "default": "32768, at most the model’s context",
+       "env": "ARTLITE_ARG_CTX_SIZE",
+       "text": "How many tokens of conversation the model can hold (the KV cache). Raise it for long documents or coding agents; it takes more memory.",
+       "tags": [
+        "memory",
+        "context"
+       ]
+      },
+      {
+       "flags": [
+        "-n",
+        "--n-predict"
+       ],
+       "value": "N",
+       "default": "-1 (until the model stops or the context is full)",
+       "env": "ARTLITE_ARG_N_PREDICT",
+       "text": "How many tokens to generate when a request does not say.",
+       "tags": [
+        "output"
+       ]
+      },
+      {
+       "flags": [
+        "-np",
+        "--parallel"
+       ],
+       "value": "N",
+       "default": "1",
+       "env": "ARTLITE_ARG_PARALLEL",
+       "text": "How many requests generate at the same time, each with its own context of -c tokens, so N requests take N times the context memory. It works with Llama 3.x, Qwen3, Gemma 4, Flint, Inkling 2, LFM3, Spark-X, Qwen3.5-9B, Qwen3.6-27B, Qwen3.8-27B and MiniCPM-V 4.7; other models serve one request at a time.",
+       "tags": [
+        "speed",
+        "memory",
+        "parallel"
+       ]
+      },
+      {
+       "flags": [
+        "--cache-prompt",
+        "--no-cache-prompt"
+       ],
+       "value": null,
+       "default": "on",
+       "env": "ARTLITE_ARG_CACHE_PROMPT",
+       "text": "Reuse the part of a prompt that the server has already processed, so the next turn of a chat starts faster.",
+       "tags": [
+        "speed",
+        "cache"
+       ]
+      },
+      {
+       "flags": [
+        "-cram",
+        "--cache-ram"
+       ],
+       "value": "MiB",
+       "default": "8192, at most half of the RAM still available once the model is loaded; in router mode that is divided by --models-max",
+       "env": "ARTLITE_ARG_CACHE_RAM",
+       "text": "Host RAM in MiB for saved conversations, so that the server can return to one without processing it again. -1 means no limit, 0 saves none.",
+       "tags": [
+        "memory",
+        "cache"
+       ]
+      },
+      {
+       "flags": [
+        "-ctxcp",
+        "--ctx-checkpoints"
+       ],
+       "value": "N",
+       "default": "32",
+       "env": "ARTLITE_ARG_CTX_CHECKPOINTS",
+       "text": "How many saved points a conversation keeps at most. It matters for models that cannot go back in a conversation without them (Qwen3.5 / 3.6 / 3.8, Occamy, MiniCPM-V, LFM3, Inkling 2, Spark-X, Flint past 16384 tokens).",
+       "tags": [
+        "memory",
+        "cache"
+       ]
+      },
+      {
+       "flags": [
+        "--lookup",
+        "--no-lookup"
+       ],
+       "value": null,
+       "default": "on",
+       "env": "ARTLITE_ARG_LOOKUP",
+       "text": "Guess the next tokens from repeated parts of the text to generate faster, for example when the model rewrites a file.",
+       "tags": [
+        "speed",
+        "drafter"
+       ]
+      },
+      {
+       "flags": [
+        "--spec-type"
+       ],
+       "value": "auto|none|draft-mtp|draft-dflash|draft-dspark",
+       "default": "auto",
+       "env": "ARTLITE_ARG_SPEC_TYPE",
+       "text": "Which drafter (a small helper model that guesses tokens to speed up generation) to use. “auto” takes the one found by its file name; “none” loads no drafter. Asking for one the model does not have is an error.",
+       "tags": [
+        "speed",
+        "drafter"
+       ]
+      },
+      {
+       "flags": [
+        "-md",
+        "--spec-draft-model",
+        "--model-draft"
+       ],
+       "value": "FILE",
+       "default": "the one found by its file name",
+       "env": "ARTLITE_ARG_SPEC_DRAFT_MODEL",
+       "text": "The drafter’s GGUF file, in place of the one found by name. It goes with -m; in router mode set spec-draft-model in the preset.",
+       "tags": [
+        "drafter",
+        "model"
+       ]
+      },
+      {
+       "flags": [
+        "--spec-draft-n-max"
+       ],
+       "value": "N",
+       "default": "the largest the model allows (3; 7 for Qwen3.8 27B, Spark-X, and Qwen4 with its DFlash2 drafter)",
+       "env": "ARTLITE_ARG_SPEC_DRAFT_N_MAX",
+       "text": "The most tokens guessed per step; 0 turns guessing off and loads no drafter. A request can lower it with speculative.n_max.",
+       "tags": [
+        "speed",
+        "drafter"
+       ]
+      },
+      {
+       "flags": [
+        "--moe-slots"
+       ],
+       "value": "N",
+       "default": "all experts where the free memory holds them, else as many as fit",
+       "env": "ARTLITE_ARG_MOE_SLOTS",
+       "text": "For mixture-of-experts models (Qwen4, Qwen3.6 35B-A3B and Occamy 1.0): how many experts per layer stay loaded; 0 means all. Fewer experts need less memory and make prompts and generation slower. The model then serves one request at a time.",
+       "tags": [
+        "memory",
+        "moe"
+       ]
+      },
+      {
+       "flags": [
+        "-s",
+        "--seed"
+       ],
+       "value": "SEED",
+       "default": "-1 (random for each request)",
+       "env": "ARTLITE_ARG_SEED",
+       "text": "The random seed for sampling, or the noise seed of an image model. Set it to get the same result again.",
+       "tags": [
+        "sampling"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Sampling",
+     "options": [
+      {
+       "flags": [
+        "--temp"
+       ],
+       "value": "X",
+       "default": "the model’s",
+       "env": "ARTLITE_ARG_TEMP",
+       "text": "Sampling temperature: higher is more varied; 0 always takes the most likely token.",
+       "tags": [
+        "sampling"
+       ]
+      },
+      {
+       "flags": [
+        "--top-k"
+       ],
+       "value": "N",
+       "default": "the model’s",
+       "env": "ARTLITE_ARG_TOP_K",
+       "text": "Sample only among the N most likely tokens.",
+       "tags": [
+        "sampling"
+       ]
+      },
+      {
+       "flags": [
+        "--top-p"
+       ],
+       "value": "X",
+       "default": "the model’s",
+       "env": "ARTLITE_ARG_TOP_P",
+       "text": "Nucleus sampling: sample only among the most likely tokens up to this total probability.",
+       "tags": [
+        "sampling"
+       ]
+      },
+      {
+       "flags": [
+        "--min-p"
+       ],
+       "value": "X",
+       "default": "the model’s, 0",
+       "env": "ARTLITE_ARG_MIN_P",
+       "text": "Drop tokens whose probability is below this fraction of the most likely token’s probability.",
+       "tags": [
+        "sampling"
+       ]
+      },
+      {
+       "flags": [
+        "--repeat-penalty"
+       ],
+       "value": "X",
+       "default": "the model’s",
+       "env": "ARTLITE_ARG_REPEAT_PENALTY",
+       "text": "Lower the chance of tokens that appeared recently; 1 means no penalty.",
+       "tags": [
+        "sampling"
+       ]
+      },
+      {
+       "flags": [
+        "--repeat-last-n"
+       ],
+       "value": "N",
+       "default": "the model’s, 64",
+       "env": "ARTLITE_ARG_REPEAT_LAST_N",
+       "text": "How many recent tokens the penalties look at; 0 means none.",
+       "tags": [
+        "sampling"
+       ]
+      },
+      {
+       "flags": [
+        "--presence-penalty"
+       ],
+       "value": "X",
+       "default": "the model’s, 0",
+       "env": "ARTLITE_ARG_PRESENCE_PENALTY",
+       "text": "Lower the chance of every token that appeared recently by a fixed amount.",
+       "tags": [
+        "sampling"
+       ]
+      },
+      {
+       "flags": [
+        "--frequency-penalty"
+       ],
+       "value": "X",
+       "default": "the model’s, 0",
+       "env": "ARTLITE_ARG_FREQUENCY_PENALTY",
+       "text": "Lower the chance of recent tokens more the more often they appeared.",
+       "tags": [
+        "sampling"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Thinking",
+     "options": [
+      {
+       "flags": [
+        "-rea",
+        "--reasoning"
+       ],
+       "value": "on|off|auto",
+       "default": "off",
+       "env": "ARTLITE_ARG_REASONING",
+       "text": "Let a model with a thinking mode think before it answers; “auto” turns it on when the model has one. A request or the web chat’s switch can change it.",
+       "tags": [
+        "thinking"
+       ]
+      },
+      {
+       "flags": [
+        "--reasoning-format"
+       ],
+       "value": "auto|deepseek|none",
+       "default": "auto",
+       "env": "ARTLITE_ARG_REASONING_FORMAT",
+       "text": "Where the thoughts appear in an answer: in the reasoning_content field (auto, deepseek) or inside content (none). A request can change it.",
+       "tags": [
+        "thinking",
+        "output"
+       ]
+      },
+      {
+       "flags": [
+        "--reasoning-preserve",
+        "--no-reasoning-preserve"
+       ],
+       "value": null,
+       "default": "on",
+       "env": "ARTLITE_ARG_REASONING_PRESERVE",
+       "text": "Keep the thoughts of earlier answers in the conversation where the chat template can, so that each turn continues from the cached text.",
+       "tags": [
+        "thinking",
+        "cache"
+       ]
+      },
+      {
+       "flags": [
+        "--reasoning-effort"
+       ],
+       "value": "LEVEL",
+       "default": "default (the chat template’s own)",
+       "env": "ARTLITE_ARG_REASONING_EFFORT",
+       "text": "How much the model thinks, for models with effort levels (Qwen3.8: xhigh, medium, low; Spark-X: high, low). A request’s reasoning_effort overrides it.",
+       "tags": [
+        "thinking"
+       ]
+      },
+      {
+       "flags": [
+        "--reasoning-budget"
+       ],
+       "value": "N",
+       "default": "-1 (no limit)",
+       "env": "ARTLITE_ARG_REASONING_BUDGET",
+       "text": "The most tokens a thought may take; then the server ends the thought and the answer follows. 0 ends it at once.",
+       "tags": [
+        "thinking",
+        "speed"
+       ]
+      },
+      {
+       "flags": [
+        "--reasoning-budget-message"
+       ],
+       "value": "MESSAGE",
+       "default": "none",
+       "env": "ARTLITE_ARG_REASONING_BUDGET_MESSAGE",
+       "text": "Text the server writes before it cuts a thought off at the budget.",
+       "tags": [
+        "thinking"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Chat template and output format",
+     "options": [
+      {
+       "flags": [
+        "--prefill-assistant",
+        "--no-prefill-assistant"
+       ],
+       "value": null,
+       "default": "on",
+       "env": "ARTLITE_ARG_PREFILL_ASSISTANT",
+       "text": "When a conversation ends with an assistant message, continue that message.",
+       "tags": [
+        "chat"
+       ]
+      },
+      {
+       "flags": [
+        "--chat-template-kwargs"
+       ],
+       "value": "JSON",
+       "default": "{}",
+       "env": "ARTLITE_ARG_CHAT_TEMPLATE_KWARGS",
+       "text": "Variables for the model’s chat template as a JSON object, for example enable_thinking. A request’s own values override them.",
+       "tags": [
+        "template",
+        "chat"
+       ]
+      },
+      {
+       "flags": [
+        "--chat-template"
+       ],
+       "value": "JINJA_TEMPLATE",
+       "default": "the model file’s",
+       "env": "ARTLITE_ARG_CHAT_TEMPLATE",
+       "text": "Use this Jinja chat template instead of the one in the model file, for example to fix a broken template.",
+       "tags": [
+        "template",
+        "chat"
+       ]
+      },
+      {
+       "flags": [
+        "--chat-template-file"
+       ],
+       "value": "FILE",
+       "default": null,
+       "env": "ARTLITE_ARG_CHAT_TEMPLATE_FILE",
+       "text": "The same as --chat-template, read from a file.",
+       "tags": [
+        "template",
+        "chat"
+       ]
+      },
+      {
+       "flags": [
+        "--jinja"
+       ],
+       "value": null,
+       "default": null,
+       "env": "ARTLITE_ARG_JINJA",
+       "text": "Accepted for llama-server compatibility and ignored: chat templates always use Jinja.",
+       "tags": [
+        "template",
+        "compatibility"
+       ]
+      },
+      {
+       "flags": [
+        "--grammar"
+       ],
+       "value": "GRAMMAR",
+       "default": null,
+       "env": "ARTLITE_ARG_GRAMMAR",
+       "text": "A GBNF grammar that answers must follow when the request sets no format itself and has no tools.",
+       "tags": [
+        "format",
+        "output"
+       ]
+      },
+      {
+       "flags": [
+        "--grammar-file"
+       ],
+       "value": "FILE",
+       "default": null,
+       "env": "ARTLITE_ARG_GRAMMAR_FILE",
+       "text": "The same as --grammar, read from a file.",
+       "tags": [
+        "format",
+        "output"
+       ]
+      },
+      {
+       "flags": [
+        "-j",
+        "--json-schema"
+       ],
+       "value": "SCHEMA",
+       "default": null,
+       "env": "ARTLITE_ARG_JSON_SCHEMA",
+       "text": "A JSON schema that answers must follow when the request sets no format itself; {} allows any JSON object.",
+       "tags": [
+        "format",
+        "output"
+       ]
+      },
+      {
+       "flags": [
+        "-jf",
+        "--json-schema-file"
+       ],
+       "value": "FILE",
+       "default": null,
+       "env": "ARTLITE_ARG_JSON_SCHEMA_FILE",
+       "text": "The same as --json-schema, read from a file.",
+       "tags": [
+        "format",
+        "output"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Images and audio input",
+     "options": [
+      {
+       "flags": [
+        "--mmproj"
+       ],
+       "value": "FILE",
+       "default": null,
+       "env": "ARTLITE_ARG_MMPROJ",
+       "text": "The model’s vision or speech encoder file (mmproj-*.gguf). With -m you need it to send images, audio or video (MOSS-Transcribe-Diarize needs none). In router mode the server finds it in the model’s directory; a preset can choose another.",
+       "tags": [
+        "images",
+        "audio",
+        "model"
+       ]
+      },
+      {
+       "flags": [
+        "--max-slices"
+       ],
+       "value": "N",
+       "default": "the mmproj’s, 9",
+       "env": "ARTLITE_ARG_MAX_SLICES",
+       "text": "The most slices one image is cut into (MiniCPM-V). The model card uses 36.",
+       "tags": [
+        "images"
+       ]
+      },
+      {
+       "flags": [
+        "--image-min-tokens"
+       ],
+       "value": "N",
+       "default": "the mmproj’s limit (d3: 64), else 8 (Qwen3-VL) or 64 (LFM3-VL, d1-2B)",
+       "env": "ARTLITE_ARG_IMAGE_MIN_TOKENS",
+       "text": "The fewest tokens an image becomes (Qwen3-VL’s and LFM3-VL’s mmproj).",
+       "tags": [
+        "images"
+       ]
+      },
+      {
+       "flags": [
+        "--image-max-tokens"
+       ],
+       "value": "N",
+       "default": "the mmproj’s limit (d3: 1600), else 4096; d1-2B: 1600",
+       "env": "ARTLITE_ARG_IMAGE_MAX_TOKENS",
+       "text": "The most tokens an image becomes (Qwen3-VL’s, LFM3-VL’s and Inkling 2’s mmproj).",
+       "tags": [
+        "images",
+        "speed"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Image generation",
+     "options": [
+      {
+       "flags": [
+        "--text-encoder"
+       ],
+       "value": "FILE",
+       "default": "the pipeline’s text_encoder/",
+       "env": "ARTLITE_ARG_TEXT_ENCODER",
+       "text": "A Qwen3.5-9B GGUF file to use as MOSS-Image’s text encoder. It goes with -m; in router mode set text-encoder in the preset.",
+       "tags": [
+        "images",
+        "model",
+        "memory"
+       ]
+      },
+      {
+       "flags": [
+        "--lora",
+        "--lora-scaled"
+       ],
+       "value": "FILE[:SCALE],...",
+       "default": null,
+       "env": "ARTLITE_ARG_LORA",
+       "text": "LoRA files (safetensors) for MOSS-Image, each with a strength (default 1), merged into the model at the load. They hold for every request.",
+       "tags": [
+        "images",
+        "model",
+        "style",
+        "speed"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Embeddings and rerank",
+     "options": [
+      {
+       "flags": [
+        "--embedding",
+        "--embeddings"
+       ],
+       "value": null,
+       "default": "off",
+       "env": "ARTLITE_ARG_EMBEDDING",
+       "text": "Turn on the embedding routes (/v1/embeddings, /embeddings).",
+       "tags": [
+        "embeddings"
+       ]
+      },
+      {
+       "flags": [
+        "--pooling"
+       ],
+       "value": "none|mean|cls|last|rank",
+       "default": "the model file’s",
+       "env": "ARTLITE_ARG_POOLING",
+       "text": "How token outputs are combined into one embedding. Pass it for a chat model, which has no pooling of its own.",
+       "tags": [
+        "embeddings"
+       ]
+      },
+      {
+       "flags": [
+        "--rerank",
+        "--reranking"
+       ],
+       "value": null,
+       "default": "off",
+       "env": "ARTLITE_ARG_RERANK",
+       "text": "Turn on the rerank routes and /classify, for a reranker’s model file.",
+       "tags": [
+        "embeddings",
+        "rerank"
+       ]
+      },
+      {
+       "flags": [
+        "--embd-normalize"
+       ],
+       "value": "N",
+       "default": "2",
+       "env": "ARTLITE_ARG_EMBD_NORMALIZE",
+       "text": "How embeddings are normalized: -1 none, 0 by the largest value (to 32760), 2 Euclidean, any other p the p-norm.",
+       "tags": [
+        "embeddings"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "NPU",
+     "options": [
+      {
+       "flags": [
+        "--no-prefill"
+       ],
+       "value": null,
+       "default": "off",
+       "env": "ARTLITE_ARG_NO_PREFILL",
+       "text": "Turn off the separate prompt pass: the prompt runs as generation steps.",
+       "tags": [
+        "speed"
+       ]
+      },
+      {
+       "flags": [
+        "--kv-k"
+       ],
+       "value": "single|hilo",
+       "default": "Llama and LFM3: single; Qwen3, Gemma 4, Flint, Inkling 2 and MOSS-Transcribe-Diarize: hilo",
+       "env": "ARTLITE_ARG_KV_K",
+       "text": "How precisely the conversation memory (KV cache) is stored: “single” takes less memory, “hilo” is more precise and takes 1.5x the cache. For Llama, Qwen3, Gemma 4, LFM3, Flint, Inkling 2 and MOSS-Transcribe-Diarize.",
+       "tags": [
+        "memory",
+        "quality"
+       ]
+      },
+      {
+       "flags": [
+        "--warmup",
+        "--no-warmup"
+       ],
+       "value": null,
+       "default": "on",
+       "env": "ARTLITE_ARG_WARMUP",
+       "text": "Run one token after loading the model.",
+       "tags": [
+        "server"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Logging",
+     "options": [
+      {
+       "flags": [
+        "-v",
+        "--verbose"
+       ],
+       "value": null,
+       "default": "off",
+       "env": "ARTLITE_ARG_VERBOSE",
+       "text": "Log debug messages and every HTTP request.",
+       "tags": [
+        "logging"
+       ]
+      },
+      {
+       "flags": [
+        "--log-file"
+       ],
+       "value": "FILE",
+       "default": null,
+       "env": "ARTLITE_ARG_LOG_FILE",
+       "text": "Also write the log to this file.",
+       "tags": [
+        "logging"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "artlite-cli",
+   "usage": "artlite-cli -m MODEL -p PROMPT [options]",
+   "about": "Generates text from a prompt, or images, in the terminal; it also transcribes and speaks with audio models.",
+   "groups": [
+    {
+     "name": "Model and prompt",
+     "options": [
+      {
+       "flags": [
+        "-m",
+        "--model"
+       ],
+       "value": "FILE",
+       "default": "required",
+       "env": null,
+       "text": "The model: a GGUF file, a Hugging Face checkpoint directory or an image model’s directory. A relative path is looked up in the models directory.",
+       "tags": [
+        "model"
+       ]
+      },
+      {
+       "flags": [
+        "-p",
+        "--prompt"
+       ],
+       "value": "TEXT",
+       "default": null,
+       "env": null,
+       "text": "Your message, or the description of the image to make.",
+       "tags": [
+        "chat"
+       ]
+      },
+      {
+       "flags": [
+        "-f",
+        "--file"
+       ],
+       "value": "FILE",
+       "default": null,
+       "env": null,
+       "text": "Read the message from this file instead of -p.",
+       "tags": [
+        "chat"
+       ]
+      },
+      {
+       "flags": [
+        "-sys",
+        "--system-prompt"
+       ],
+       "value": "TEXT",
+       "default": null,
+       "env": null,
+       "text": "A system message.",
+       "tags": [
+        "chat"
+       ]
+      },
+      {
+       "flags": [
+        "--raw"
+       ],
+       "value": null,
+       "default": "off",
+       "env": null,
+       "text": "Send the prompt as it is, without the model’s chat template.",
+       "tags": [
+        "chat",
+        "template"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Thinking and chat template",
+     "options": [
+      {
+       "flags": [
+        "--think"
+       ],
+       "value": null,
+       "default": "off",
+       "env": null,
+       "text": "Let the model think before it answers (Gemma 4, Qwen, LFM3, Inkling 2).",
+       "tags": [
+        "thinking"
+       ]
+      },
+      {
+       "flags": [
+        "--reasoning-effort"
+       ],
+       "value": "LEVEL",
+       "default": "default (the chat template’s own)",
+       "env": null,
+       "text": "How much the model thinks, used with --think (Qwen3.8: xhigh, medium, low; Spark-X: high, low; Inkling 2: minimal .. max).",
+       "tags": [
+        "thinking"
+       ]
+      },
+      {
+       "flags": [
+        "--chat-template-kwargs"
+       ],
+       "value": "JSON",
+       "default": "{}",
+       "env": null,
+       "text": "Variables for the model’s chat template as a JSON object.",
+       "tags": [
+        "template"
+       ]
+      },
+      {
+       "flags": [
+        "--chat-template"
+       ],
+       "value": "JINJA_TEMPLATE",
+       "default": "the model file’s",
+       "env": null,
+       "text": "Use this Jinja chat template instead of the one in the model file.",
+       "tags": [
+        "template"
+       ]
+      },
+      {
+       "flags": [
+        "--chat-template-file"
+       ],
+       "value": "FILE",
+       "default": null,
+       "env": null,
+       "text": "The same as --chat-template, read from a file.",
+       "tags": [
+        "template"
+       ]
+      },
+      {
+       "flags": [
+        "--jinja"
+       ],
+       "value": null,
+       "default": null,
+       "env": null,
+       "text": "Accepted for llama-cli compatibility and ignored: chat templates always use Jinja.",
+       "tags": [
+        "template",
+        "compatibility"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Generation",
+     "options": [
+      {
+       "flags": [
+        "-n",
+        "--n-predict"
+       ],
+       "value": "N",
+       "default": "-1 (until the model stops or the context is full); a transcription: 64 + 8 per second of audio (MOSS-Transcribe-Diarize: 128 + 16); --tts: 512 frames of 80 ms",
+       "env": null,
+       "text": "How many tokens to generate. With --tts it is the number of 80 ms frames of speech at most.",
+       "tags": [
+        "output"
+       ]
+      },
+      {
+       "flags": [
+        "-c",
+        "--ctx-size"
+       ],
+       "value": "N",
+       "default": "prompt + -n tokens + 256, rounded up to a multiple of 4096",
+       "env": null,
+       "text": "How many tokens of conversation the model can hold (the KV cache). More takes more memory.",
+       "tags": [
+        "memory",
+        "context"
+       ]
+      },
+      {
+       "flags": [
+        "--temp"
+       ],
+       "value": "X",
+       "default": "the model’s",
+       "env": null,
+       "text": "Sampling temperature: higher is more varied; 0 always takes the most likely token.",
+       "tags": [
+        "sampling"
+       ]
+      },
+      {
+       "flags": [
+        "--top-k"
+       ],
+       "value": "N",
+       "default": "the model’s",
+       "env": null,
+       "text": "Sample only among the N most likely tokens.",
+       "tags": [
+        "sampling"
+       ]
+      },
+      {
+       "flags": [
+        "--top-p"
+       ],
+       "value": "X",
+       "default": "the model’s",
+       "env": null,
+       "text": "Nucleus sampling: sample only among the most likely tokens up to this total probability.",
+       "tags": [
+        "sampling"
+       ]
+      },
+      {
+       "flags": [
+        "--repeat-penalty"
+       ],
+       "value": "X",
+       "default": "the model’s",
+       "env": null,
+       "text": "Lower the chance of tokens that appeared recently, the prompt’s too; 1 means no penalty.",
+       "tags": [
+        "sampling"
+       ]
+      },
+      {
+       "flags": [
+        "--repeat-last-n"
+       ],
+       "value": "N",
+       "default": "the model’s, 64",
+       "env": null,
+       "text": "How many recent tokens the penalties look at; 0 means none.",
+       "tags": [
+        "sampling"
+       ]
+      },
+      {
+       "flags": [
+        "--presence-penalty"
+       ],
+       "value": "X",
+       "default": "the model’s, 0",
+       "env": null,
+       "text": "Lower the chance of every token that appeared recently by a fixed amount.",
+       "tags": [
+        "sampling"
+       ]
+      },
+      {
+       "flags": [
+        "--frequency-penalty"
+       ],
+       "value": "X",
+       "default": "the model’s, 0",
+       "env": null,
+       "text": "Lower the chance of recent tokens more the more often they appeared.",
+       "tags": [
+        "sampling"
+       ]
+      },
+      {
+       "flags": [
+        "--greedy"
+       ],
+       "value": null,
+       "default": "off",
+       "env": null,
+       "text": "Always take the most likely token (the same as --temp 0).",
+       "tags": [
+        "sampling"
+       ]
+      },
+      {
+       "flags": [
+        "-s",
+        "--seed"
+       ],
+       "value": "SEED",
+       "default": "1608560892 for text; MOSS-Image 42; Stable Diffusion 1.5 1608560892",
+       "env": null,
+       "text": "The random seed. For images it is the noise seed, and -1 picks a random one and reports it.",
+       "tags": [
+        "sampling"
+       ]
+      },
+      {
+       "flags": [
+        "--grammar"
+       ],
+       "value": "GRAMMAR",
+       "default": null,
+       "env": null,
+       "text": "The answer follows this GBNF grammar, after the model’s thought.",
+       "tags": [
+        "format",
+        "output"
+       ]
+      },
+      {
+       "flags": [
+        "--grammar-file"
+       ],
+       "value": "FILE",
+       "default": null,
+       "env": null,
+       "text": "The same as --grammar, read from a file.",
+       "tags": [
+        "format",
+        "output"
+       ]
+      },
+      {
+       "flags": [
+        "-j",
+        "--json-schema"
+       ],
+       "value": "SCHEMA",
+       "default": null,
+       "env": null,
+       "text": "The answer is JSON that follows this schema; {} allows any JSON object.",
+       "tags": [
+        "format",
+        "output"
+       ]
+      },
+      {
+       "flags": [
+        "-jf",
+        "--json-schema-file"
+       ],
+       "value": "FILE",
+       "default": null,
+       "env": null,
+       "text": "The same as --json-schema, read from a file.",
+       "tags": [
+        "format",
+        "output"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Speed and memory",
+     "options": [
+      {
+       "flags": [
+        "--no-prefill"
+       ],
+       "value": null,
+       "default": "off",
+       "env": null,
+       "text": "Turn off the separate prompt pass: the prompt runs as generation steps.",
+       "tags": [
+        "speed"
+       ]
+      },
+      {
+       "flags": [
+        "--no-lookup"
+       ],
+       "value": null,
+       "default": "off",
+       "env": null,
+       "text": "Do not guess the next tokens from repeated parts of the text. Guessing is there for speed: with --greedy the text is the same without it, except at near ties on Qwen3.6 35B-A3B and Occamy.",
+       "tags": [
+        "speed",
+        "drafter"
+       ]
+      },
+      {
+       "flags": [
+        "--spec-type"
+       ],
+       "value": "auto|none|draft-mtp|draft-dflash|draft-dspark",
+       "default": "auto",
+       "env": null,
+       "text": "Which drafter (a small helper model that guesses tokens to speed up generation) to use. “auto” takes the one found by its file name; “none” loads no drafter. Asking for one the model does not have is an error.",
+       "tags": [
+        "speed",
+        "drafter"
+       ]
+      },
+      {
+       "flags": [
+        "-md",
+        "--spec-draft-model",
+        "--model-draft"
+       ],
+       "value": "FILE",
+       "default": "the one found by its file name",
+       "env": null,
+       "text": "The drafter’s GGUF file, in place of the one found by name.",
+       "tags": [
+        "drafter",
+        "model"
+       ]
+      },
+      {
+       "flags": [
+        "--spec-draft-n-max"
+       ],
+       "value": "N",
+       "default": "the largest the model allows (3; 7 for Qwen3.8 27B, Spark-X, and Qwen4 with its DFlash2 drafter)",
+       "env": null,
+       "text": "The most tokens guessed per step; 0 turns guessing off and loads no drafter.",
+       "tags": [
+        "speed",
+        "drafter"
+       ]
+      },
+      {
+       "flags": [
+        "--kv-k"
+       ],
+       "value": "single|hilo",
+       "default": "Llama and LFM3: single; Qwen3, Gemma 4, Flint, Inkling 2 and MOSS-Transcribe-Diarize: hilo",
+       "env": null,
+       "text": "How precisely the conversation memory (KV cache) is stored: “single” takes less memory, “hilo” takes 1.5x the cache and its read time and is more precise. For Llama, Qwen3, Gemma 4, LFM3, Flint, Inkling 2 and MOSS-Transcribe-Diarize.",
+       "tags": [
+        "memory",
+        "quality"
+       ]
+      },
+      {
+       "flags": [
+        "--moe-slots"
+       ],
+       "value": "N",
+       "default": "all experts where the free memory holds them, else as many as fit",
+       "env": null,
+       "text": "For mixture-of-experts models (Qwen4, Qwen3.6 35B-A3B and Occamy 1.0): how many experts per layer stay loaded; 0 means all. It saves memory at the cost of speed. The text stays the same.",
+       "tags": [
+        "memory",
+        "moe"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Images, video and audio in the prompt",
+     "options": [
+      {
+       "flags": [
+        "--mmproj"
+       ],
+       "value": "FILE",
+       "default": null,
+       "env": null,
+       "text": "The model’s vision or speech encoder file (mmproj-*.gguf, or a checkpoint directory). You need it for images, video or audio, except with MOSS-Transcribe-Diarize, whose files hold it.",
+       "tags": [
+        "images",
+        "audio",
+        "model"
+       ]
+      },
+      {
+       "flags": [
+        "--image"
+       ],
+       "value": "FILE",
+       "default": null,
+       "env": null,
+       "text": "An image to ask about. Repeat it for several images.",
+       "tags": [
+        "images"
+       ]
+      },
+      {
+       "flags": [
+        "--video"
+       ],
+       "value": "FILE",
+       "default": null,
+       "env": null,
+       "text": "A video to ask about (LFM3-VL-2B, LFM3-Omni-2B). Repeat it for several. It needs FFmpeg’s ffmpeg and ffprobe on PATH.",
+       "tags": [
+        "images",
+        "video"
+       ]
+      },
+      {
+       "flags": [
+        "--max-slices"
+       ],
+       "value": "N",
+       "default": "the mmproj’s, 9",
+       "env": null,
+       "text": "The most slices one image is cut into (MiniCPM-V). The model card uses 36.",
+       "tags": [
+        "images"
+       ]
+      },
+      {
+       "flags": [
+        "--image-min-tokens"
+       ],
+       "value": "N",
+       "default": "the mmproj’s limit, else 8 (Qwen3-VL) or 64 (LFM3-VL)",
+       "env": null,
+       "text": "The fewest tokens an image becomes (Qwen3-VL’s and LFM3-VL’s mmproj).",
+       "tags": [
+        "images"
+       ]
+      },
+      {
+       "flags": [
+        "--image-max-tokens"
+       ],
+       "value": "N",
+       "default": "the mmproj’s limit, else 4096",
+       "env": null,
+       "text": "The most tokens an image becomes (Qwen3-VL’s, LFM3-VL’s and Inkling 2’s mmproj).",
+       "tags": [
+        "images",
+        "speed"
+       ]
+      },
+      {
+       "flags": [
+        "--audio"
+       ],
+       "value": "FILE",
+       "default": null,
+       "env": null,
+       "text": "An audio file (WAV, MP3, FLAC, Ogg Vorbis) for LFM3-Audio, LFM3-Omni or MOSS-Transcribe-Diarize. Without -p or -f the model transcribes it.",
+       "tags": [
+        "audio"
+       ]
+      },
+      {
+       "flags": [
+        "--language"
+       ],
+       "value": "LANG",
+       "default": "the model detects it",
+       "env": null,
+       "text": "The language of a transcription (a code such as en or de, or a name). With --tts it is the language to speak, default en.",
+       "tags": [
+        "audio"
+       ]
+      },
+      {
+       "flags": [
+        "--live"
+       ],
+       "value": "fast|realtime",
+       "default": "fast when the flag has no value",
+       "env": null,
+       "text": "Live transcription (English, LFM3-Audio) of the --audio files: the text appears while the audio streams in. “realtime” paces the audio like a microphone and reports the delay.",
+       "tags": [
+        "audio"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Speech output",
+     "options": [
+      {
+       "flags": [
+        "--tts"
+       ],
+       "value": "TEXT",
+       "default": null,
+       "env": null,
+       "text": "Speak this text into a WAV file (-o, default output.wav). It needs LFM3-Audio or LFM3-Omni with its mmproj.",
+       "tags": [
+        "audio",
+        "speech"
+       ]
+      },
+      {
+       "flags": [
+        "--voice"
+       ],
+       "value": "female|male",
+       "default": "female",
+       "env": null,
+       "text": "The voice for --tts and --speak.",
+       "tags": [
+        "audio",
+        "speech"
+       ]
+      },
+      {
+       "flags": [
+        "--speak"
+       ],
+       "value": "WAV",
+       "default": null,
+       "env": null,
+       "text": "Answer your message (and any image, video or audio files) in text and speech at once: the text is printed, the speech goes into this WAV file. It needs LFM3-Audio or LFM3-Omni with its mmproj.",
+       "tags": [
+        "audio",
+        "speech"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Image generation",
+     "options": [
+      {
+       "flags": [
+        "-W",
+        "--width"
+       ],
+       "value": "N",
+       "default": "MOSS-Image 1024; Stable Diffusion 1.5 512",
+       "env": null,
+       "text": "Image width. MOSS-Image takes any multiple of 16 up to 4 220 160 pixels in total; Stable Diffusion 1.5 makes 512 x 512 only.",
+       "tags": [
+        "images",
+        "image-generation"
+       ]
+      },
+      {
+       "flags": [
+        "-H",
+        "--height"
+       ],
+       "value": "N",
+       "default": "MOSS-Image 1024; Stable Diffusion 1.5 512",
+       "env": null,
+       "text": "Image height, with the same limits as -W.",
+       "tags": [
+        "images",
+        "image-generation"
+       ]
+      },
+      {
+       "flags": [
+        "--size"
+       ],
+       "value": "WxH|RATIO[@PIXELS]",
+       "default": "1M pixels for a ratio",
+       "env": null,
+       "text": "The image size in one value instead of -W and -H: 1184x1776, or a shape and megapixels such as 16:9@2M.",
+       "tags": [
+        "image-generation"
+       ]
+      },
+      {
+       "flags": [
+        "--negative-prompt"
+       ],
+       "value": "TEXT",
+       "default": "none",
+       "env": null,
+       "text": "What the image should not show.",
+       "tags": [
+        "image-generation"
+       ]
+      },
+      {
+       "flags": [
+        "--steps"
+       ],
+       "value": "N",
+       "default": "MOSS-Image 50; Stable Diffusion 1.5 20",
+       "env": null,
+       "text": "Sampling steps.",
+       "tags": [
+        "image-generation",
+        "speed",
+        "quality"
+       ]
+      },
+      {
+       "flags": [
+        "--cfg-scale"
+       ],
+       "value": "X",
+       "default": "MOSS-Image 3; Stable Diffusion 1.5 7",
+       "env": null,
+       "text": "How strongly the image follows the prompt (classifier-free guidance scale).",
+       "tags": [
+        "image-generation",
+        "quality"
+       ]
+      },
+      {
+       "flags": [
+        "--sampler"
+       ],
+       "value": "NAME",
+       "default": "Stable Diffusion 1.5: euler_a; MOSS-Image: euler",
+       "env": null,
+       "text": "The sampling method. Stable Diffusion 1.5 has euler_a, euler and ddim; MOSS-Image has euler only.",
+       "tags": [
+        "image-generation"
+       ]
+      },
+      {
+       "flags": [
+        "--shift",
+        "--flow-shift"
+       ],
+       "value": "X",
+       "default": "5",
+       "env": null,
+       "text": "MOSS-Image only: the shift of its sampling schedule.",
+       "tags": [
+        "image-generation"
+       ]
+      },
+      {
+       "flags": [
+        "-b",
+        "--batch-count"
+       ],
+       "value": "N",
+       "default": "1",
+       "env": null,
+       "text": "MOSS-Image only: how many images to make for the prompt from one noise draw.",
+       "tags": [
+        "image-generation"
+       ]
+      },
+      {
+       "flags": [
+        "--uncond-skip-layers"
+       ],
+       "value": "LIST",
+       "default": "22",
+       "env": null,
+       "text": "MOSS-Image only, an advanced guidance setting: the model blocks that the negative branch skips (an empty value for none).",
+       "tags": [
+        "image-generation",
+        "advanced"
+       ]
+      },
+      {
+       "flags": [
+        "--slg-layers"
+       ],
+       "value": "LIST",
+       "default": "none",
+       "env": null,
+       "text": "MOSS-Image only, skip-layer guidance: the model blocks that an extra third pass skips.",
+       "tags": [
+        "image-generation",
+        "advanced"
+       ]
+      },
+      {
+       "flags": [
+        "--slg-scale"
+       ],
+       "value": "X",
+       "default": "0 (off)",
+       "env": null,
+       "text": "MOSS-Image only: the strength of skip-layer guidance.",
+       "tags": [
+        "image-generation",
+        "advanced"
+       ]
+      },
+      {
+       "flags": [
+        "--slg-start"
+       ],
+       "value": "X",
+       "default": "0",
+       "env": null,
+       "text": "MOSS-Image only: where the block skipping starts, as a fraction of the steps.",
+       "tags": [
+        "image-generation",
+        "advanced"
+       ]
+      },
+      {
+       "flags": [
+        "--slg-stop"
+       ],
+       "value": "X",
+       "default": "1",
+       "env": null,
+       "text": "MOSS-Image only: where the block skipping ends, as a fraction of the steps.",
+       "tags": [
+        "image-generation",
+        "advanced"
+       ]
+      },
+      {
+       "flags": [
+        "--text-encoder"
+       ],
+       "value": "FILE",
+       "default": "the pipeline’s text_encoder/",
+       "env": null,
+       "text": "MOSS-Image only: a Qwen3.5-9B GGUF file to use as the text encoder.",
+       "tags": [
+        "image-generation",
+        "model",
+        "memory"
+       ]
+      },
+      {
+       "flags": [
+        "--cfg-reuse"
+       ],
+       "value": "N",
+       "default": "1",
+       "env": null,
+       "text": "MOSS-Image only: compute the negative prompt’s part in every N-th step only. 2 saves about a quarter of the time, and details can differ.",
+       "tags": [
+        "image-generation",
+        "speed"
+       ]
+      },
+      {
+       "flags": [
+        "--lora",
+        "--lora-scaled"
+       ],
+       "value": "FILE[:SCALE],...",
+       "default": null,
+       "env": null,
+       "text": "LoRA files (safetensors) for MOSS-Image, each with a strength (default 1), merged into the model at the load.",
+       "tags": [
+        "image-generation",
+        "model",
+        "style",
+        "speed"
+       ]
+      },
+      {
+       "flags": [
+        "-o",
+        "--output"
+       ],
+       "value": "FILE",
+       "default": "output.png (--tts: output.wav)",
+       "env": null,
+       "text": "The PNG file to write; several images get _1, _2 and so on. With --tts it is the WAV file.",
+       "tags": [
+        "output",
+        "image-generation",
+        "speech"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "artlite-bench",
+   "usage": "artlite-bench -m MODEL [-p N] [-n N] [options]",
+   "about": "Measures prompt and generation speed the way llama.cpp’s llama-bench does.",
+   "groups": [
+    {
+     "name": "Models and tests",
+     "options": [
+      {
+       "flags": [
+        "-m",
+        "--model"
+       ],
+       "value": "FILES",
+       "default": "required",
+       "env": null,
+       "text": "The models to measure: GGUF files or checkpoint directories, separated by commas or repeated.",
+       "tags": [
+        "model",
+        "benchmark"
+       ]
+      },
+      {
+       "flags": [
+        "-p",
+        "--n-prompt"
+       ],
+       "value": "N",
+       "default": "512",
+       "env": null,
+       "text": "Prompt length to measure, in tokens. It takes lists and ranges; 0 leaves the test out.",
+       "tags": [
+        "benchmark"
+       ]
+      },
+      {
+       "flags": [
+        "-n",
+        "--n-gen"
+       ],
+       "value": "N",
+       "default": "128",
+       "env": null,
+       "text": "Number of generated tokens to measure. It takes lists and ranges; 0 leaves the test out (needed for embedding, rerank and decision models).",
+       "tags": [
+        "benchmark"
+       ]
+      },
+      {
+       "flags": [
+        "-pg"
+       ],
+       "value": "PP,TG",
+       "default": null,
+       "env": null,
+       "text": "Time a prompt and the generation after it together, for example -pg 512,128. Repeatable.",
+       "tags": [
+        "benchmark"
+       ]
+      },
+      {
+       "flags": [
+        "-d",
+        "--n-depth"
+       ],
+       "value": "N",
+       "default": "0",
+       "env": null,
+       "text": "Put this many tokens in the conversation memory before each test, to measure speed deep in a context.",
+       "tags": [
+        "benchmark",
+        "context"
+       ]
+      },
+      {
+       "flags": [
+        "-r",
+        "--repetitions"
+       ],
+       "value": "N",
+       "default": "5",
+       "env": null,
+       "text": "How many times each test runs.",
+       "tags": [
+        "benchmark"
+       ]
+      },
+      {
+       "flags": [
+        "--delay"
+       ],
+       "value": "S",
+       "default": "0",
+       "env": null,
+       "text": "Seconds of pause before each test.",
+       "tags": [
+        "benchmark"
+       ]
+      },
+      {
+       "flags": [
+        "--no-warmup"
+       ],
+       "value": null,
+       "default": "off",
+       "env": null,
+       "text": "Skip the untimed run before each test.",
+       "tags": [
+        "benchmark"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Output",
+     "options": [
+      {
+       "flags": [
+        "-o",
+        "--output"
+       ],
+       "value": "md|csv|json|jsonl",
+       "default": "md",
+       "env": null,
+       "text": "Format of the results on standard output.",
+       "tags": [
+        "output"
+       ]
+      },
+      {
+       "flags": [
+        "-oe",
+        "--output-err"
+       ],
+       "value": "none|md|csv|json|jsonl",
+       "default": "none",
+       "env": null,
+       "text": "Format of a second copy of the results on standard error.",
+       "tags": [
+        "output"
+       ]
+      },
+      {
+       "flags": [
+        "--progress"
+       ],
+       "value": null,
+       "default": "off",
+       "env": null,
+       "text": "Print which test is running.",
+       "tags": [
+        "output",
+        "logging"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Drafter and memory",
+     "options": [
+      {
+       "flags": [
+        "--spec-type"
+       ],
+       "value": "auto|none|draft-mtp|draft-dflash|draft-dspark",
+       "default": "auto",
+       "env": null,
+       "text": "Which drafter (a helper model that guesses tokens) to load, as in artlite-cli.",
+       "tags": [
+        "drafter",
+        "speed"
+       ]
+      },
+      {
+       "flags": [
+        "-md",
+        "--spec-draft-model",
+        "--model-draft"
+       ],
+       "value": "FILE",
+       "default": "the one found by its file name",
+       "env": null,
+       "text": "The drafter’s GGUF file, in place of the one found by name.",
+       "tags": [
+        "drafter",
+        "model"
+       ]
+      },
+      {
+       "flags": [
+        "--moe-slots"
+       ],
+       "value": "N",
+       "default": "all experts where the free memory holds them, else as many as fit",
+       "env": null,
+       "text": "For mixture-of-experts models: how many experts per layer stay loaded, as in artlite-cli.",
+       "tags": [
+        "memory",
+        "moe"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "artlite-probe",
+   "usage": "artlite-probe [options]",
+   "about": "Measures your NPU’s clock and memory speeds and compares them with other machines; it takes about a minute and needs no model file.",
+   "groups": [
+    {
+     "name": "What to measure",
+     "options": [
+      {
+       "flags": [
+        "--pages"
+       ],
+       "value": null,
+       "default": "off",
+       "env": null,
+       "text": "Instead of the main table, measure what address translation of memory pages costs the NPU.",
+       "tags": [
+        "diagnosis",
+        "memory"
+       ]
+      },
+      {
+       "flags": [
+        "--kinds"
+       ],
+       "value": null,
+       "default": "off",
+       "env": null,
+       "text": "Instead, time each kind of operation of a model’s prompt and show which ones the laptop slows down (throttles). Needs -m.",
+       "tags": [
+        "diagnosis",
+        "speed"
+       ]
+      },
+      {
+       "flags": [
+        "--diagnose"
+       ],
+       "value": null,
+       "default": "off",
+       "env": null,
+       "text": "Instead, record everything that can make Artlite slower on this machine and write a JSON report to attach to an issue. On Linux run: sudo $(which artlite-probe) --diagnose. It takes about 5 minutes.",
+       "tags": [
+        "diagnosis"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Settings",
+     "options": [
+      {
+       "flags": [
+        "--seconds"
+       ],
+       "value": "S",
+       "default": "1",
+       "env": null,
+       "text": "How long each measurement runs, in seconds (--kinds: 1.5 times this per kind).",
+       "tags": [
+        "diagnosis"
+       ]
+      },
+      {
+       "flags": [
+        "-m",
+        "--model"
+       ],
+       "value": "FILE",
+       "default": "--diagnose: Llama 3.2 1B Q4_K_M in the models directory",
+       "env": null,
+       "text": "The GGUF file for --kinds, or the Llama 3.2 1B Q4_K_M file for --diagnose.",
+       "tags": [
+        "diagnosis",
+        "model"
+       ]
+      },
+      {
+       "flags": [
+        "-p",
+        "--n-prompt"
+       ],
+       "value": "N",
+       "default": "1024",
+       "env": null,
+       "text": "For --kinds: the number of prompt tokens in the measured block.",
+       "tags": [
+        "diagnosis"
+       ]
+      },
+      {
+       "flags": [
+        "--out-dir"
+       ],
+       "value": "DIR",
+       "default": "the current directory",
+       "env": null,
+       "text": "For --diagnose: where the JSON report goes.",
+       "tags": [
+        "diagnosis",
+        "output"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "artlite-cache",
+   "usage": "artlite-cache [status | list | clean | pack | unpack | path] [options]",
+   "about": "Shows and cleans the cache of files that Artlite compiles for your NPU. It is safe while models run, except clean with --all, --unused-for 0 or --other-toolchains.",
+   "groups": [
+    {
+     "name": "list",
+     "options": [
+      {
+       "flags": [
+        "--kind"
+       ],
+       "value": "K",
+       "default": "all kinds",
+       "env": null,
+       "text": "List only entries of this kind, such as rtc, fused, pch, render or vision. Repeatable.",
+       "tags": [
+        "cache"
+       ]
+      },
+      {
+       "flags": [
+        "--sort"
+       ],
+       "value": "used|size",
+       "default": "used",
+       "env": null,
+       "text": "Order the list by last use or by size.",
+       "tags": [
+        "cache"
+       ]
+      },
+      {
+       "flags": [
+        "--all"
+       ],
+       "value": null,
+       "default": "off",
+       "env": null,
+       "text": "Also list leftovers, locks and trash.",
+       "tags": [
+        "cache"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "clean",
+     "options": [
+      {
+       "flags": [
+        "-n",
+        "--dry-run"
+       ],
+       "value": null,
+       "default": "off",
+       "env": null,
+       "text": "Only print what would be removed.",
+       "tags": [
+        "cache"
+       ]
+      },
+      {
+       "flags": [
+        "--unused-for"
+       ],
+       "value": "D",
+       "default": "30 days",
+       "env": null,
+       "text": "Also remove entries not used during the last D (30m, 12h, 1d, 2w). 0 can also remove files that a running Artlite uses.",
+       "tags": [
+        "cache",
+        "memory"
+       ]
+      },
+      {
+       "flags": [
+        "--superseded-for"
+       ],
+       "value": "D",
+       "default": "1 day",
+       "env": null,
+       "text": "Remove older builds that a newer one replaced once they are unused for D.",
+       "tags": [
+        "cache"
+       ]
+      },
+      {
+       "flags": [
+        "--other-toolchains"
+       ],
+       "value": null,
+       "default": "off",
+       "env": null,
+       "text": "Remove the builds of every toolchain except the current environment’s. Do not use it while another Artlite installation runs.",
+       "tags": [
+        "cache"
+       ]
+      },
+      {
+       "flags": [
+        "--max-size"
+       ],
+       "value": "S",
+       "default": null,
+       "env": null,
+       "text": "Then remove the least recently used entries until the cache is at most this size (500M, 30G). An entry used in the last hour stays.",
+       "tags": [
+        "cache"
+       ]
+      },
+      {
+       "flags": [
+        "--legacy"
+       ],
+       "value": null,
+       "default": "off",
+       "env": null,
+       "text": "Remove the files of the older cache layout now.",
+       "tags": [
+        "cache"
+       ]
+      },
+      {
+       "flags": [
+        "--all"
+       ],
+       "value": null,
+       "default": "off",
+       "env": null,
+       "text": "Remove everything Artlite owns in the cache, including saved calibrations and the server’s model index. It can also remove files that a running Artlite uses.",
+       "tags": [
+        "cache"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "pack",
+     "options": [
+      {
+       "flags": [
+        "-n",
+        "--dry-run"
+       ],
+       "value": null,
+       "default": "off",
+       "env": null,
+       "text": "Only print what would be compressed.",
+       "tags": [
+        "cache"
+       ]
+      },
+      {
+       "flags": [
+        "--unused-for"
+       ],
+       "value": "D",
+       "default": "1 day",
+       "env": null,
+       "text": "Compress the intermediate files of builds not used during the last D; 0 means every build.",
+       "tags": [
+        "cache",
+        "memory"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "unpack",
+     "options": [
+      {
+       "flags": [
+        "PATH"
+       ],
+       "value": null,
+       "default": "required",
+       "env": null,
+       "text": "The build directory (or a path inside one) whose compressed files to restore. Several paths are allowed.",
+       "tags": [
+        "cache"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "path",
+     "options": [
+      {
+       "flags": [
+        "--common"
+       ],
+       "value": null,
+       "default": "off",
+       "env": null,
+       "text": "Print the directory of files that no toolchain builds, instead of the toolchain’s directory.",
+       "tags": [
+        "cache"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "route": "/",
+   "method": "GET",
+   "aliases": [],
+   "text": "The web chat in the browser. An image model’s server has no web chat: there the page lists the endpoints.",
+   "api": "llama-server"
+  },
+  {
+   "route": "/v1/chat/completions",
+   "method": "POST",
+   "aliases": [
+    "/chat/completions"
+   ],
+   "text": "Chat, streamed or not, with thoughts, tool calls, timings and token usage.",
+   "api": "OpenAI"
+  },
+  {
+   "route": "/v1/chat/completions/control",
+   "method": "POST",
+   "aliases": [],
+   "text": "Ends the thought of a running answer, so that the model starts to answer. The chat request must have set reasoning_control: true.",
+   "api": "llama-server"
+  },
+  {
+   "route": "/v1/messages",
+   "method": "POST",
+   "aliases": [],
+   "text": "Anthropic’s Messages API, for Claude Code and the Anthropic SDKs.",
+   "api": "Anthropic"
+  },
+  {
+   "route": "/v1/messages/count_tokens",
+   "method": "POST",
+   "aliases": [],
+   "text": "Counts the tokens of an Anthropic Messages request.",
+   "api": "Anthropic"
+  },
+  {
+   "route": "/v1/responses",
+   "method": "POST",
+   "aliases": [
+    "/responses"
+   ],
+   "text": "OpenAI’s Responses API, for Codex CLI and the OpenAI Agents SDK.",
+   "api": "OpenAI"
+  },
+  {
+   "route": "/v1/responses/input_tokens",
+   "method": "POST",
+   "aliases": [
+    "/responses/input_tokens"
+   ],
+   "text": "Counts the input tokens of a Responses request.",
+   "api": "OpenAI"
+  },
+  {
+   "route": "/v1/responses/{id}",
+   "method": "GET",
+   "aliases": [
+    "/responses/{id}"
+   ],
+   "text": "Reads one of the last 1024 stored responses.",
+   "api": "OpenAI"
+  },
+  {
+   "route": "/v1/responses/{id}",
+   "method": "DELETE",
+   "aliases": [
+    "/responses/{id}"
+   ],
+   "text": "Drops a stored response.",
+   "api": "OpenAI"
+  },
+  {
+   "route": "/v1/completions",
+   "method": "POST",
+   "aliases": [],
+   "text": "Continues a raw prompt (no chat template), in OpenAI’s shape.",
+   "api": "OpenAI"
+  },
+  {
+   "route": "/completion",
+   "method": "POST",
+   "aliases": [
+    "/completions"
+   ],
+   "text": "Continues a raw prompt, in llama-server’s shape.",
+   "api": "llama-server"
+  },
+  {
+   "route": "/v1/models",
+   "method": "GET",
+   "aliases": [
+    "/models"
+   ],
+   "text": "Lists the model, or in router mode every model with its status (unloaded, failed, loading, loaded). In router mode ?reload=1 reads the models directory again.",
+   "api": "OpenAI"
+  },
+  {
+   "route": "/props",
+   "method": "GET",
+   "aliases": [],
+   "text": "The server’s settings and what the model can take (images, audio, video).",
+   "api": "llama-server"
+  },
+  {
+   "route": "/health",
+   "method": "GET",
+   "aliases": [
+    "/v1/health"
+   ],
+   "text": "Says whether the server is ready; a server started with -m answers 503 while the model loads. It needs no API key.",
+   "api": "llama-server"
+  },
+  {
+   "route": "/slots",
+   "method": "GET",
+   "aliases": [],
+   "text": "Shows what each request slot is doing.",
+   "api": "llama-server"
+  },
+  {
+   "route": "/tokenize",
+   "method": "POST",
+   "aliases": [],
+   "text": "Turns text into the model’s tokens.",
+   "api": "llama-server"
+  },
+  {
+   "route": "/detokenize",
+   "method": "POST",
+   "aliases": [],
+   "text": "Turns tokens back into text.",
+   "api": "llama-server"
+  },
+  {
+   "route": "/apply-template",
+   "method": "POST",
+   "aliases": [],
+   "text": "Shows the prompt that the chat template makes from messages.",
+   "api": "llama-server"
+  },
+  {
+   "route": "/v1/embeddings",
+   "method": "POST",
+   "aliases": [],
+   "text": "Embeddings of texts or token ids. Needs --embedding.",
+   "api": "OpenAI"
+  },
+  {
+   "route": "/embeddings",
+   "method": "POST",
+   "aliases": [
+    "/embedding"
+   ],
+   "text": "Embeddings in llama-server’s own shape. Needs --embedding.",
+   "api": "llama-server"
+  },
+  {
+   "route": "/v1/rerank",
+   "method": "POST",
+   "aliases": [
+    "/rerank",
+    "/v1/reranking",
+    "/reranking"
+   ],
+   "text": "Scores documents against a query with a reranker model. Needs --rerank.",
+   "api": "Jina"
+  },
+  {
+   "route": "/classify",
+   "method": "POST",
+   "aliases": [],
+   "text": "Label probabilities from a classifier model. Needs --rerank.",
+   "api": "vLLM"
+  },
+  {
+   "route": "/v1/systemone",
+   "method": "POST",
+   "aliases": [],
+   "text": "A decision model’s answers to questions about a state, with probabilities.",
+   "api": "System One"
+  },
+  {
+   "route": "/v1/audio/transcriptions",
+   "method": "POST",
+   "aliases": [
+    "/audio/transcriptions"
+   ],
+   "text": "Speech to text from an audio file (LFM3-Audio, LFM3-Omni, MOSS-Transcribe-Diarize).",
+   "api": "OpenAI"
+  },
+  {
+   "route": "/v1/realtime",
+   "method": "WEBSOCKET",
+   "aliases": [],
+   "text": "Live transcription (?intent=transcription) and voice conversations over a websocket. LFM3-Audio transcribes live, in English; LFM3-Audio and LFM3-Omni hold voice conversations.",
+   "api": "OpenAI"
+  },
+  {
+   "route": "/tts",
+   "method": "POST",
+   "aliases": [],
+   "text": "Text to speech (LFM3-Audio, LFM3-Omni), in llama-server’s shape.",
+   "api": "llama-server"
+  },
+  {
+   "route": "/v1/audio/speech",
+   "method": "POST",
+   "aliases": [
+    "/audio/speech"
+   ],
+   "text": "Text to speech in OpenAI’s shape (LFM3-Audio, LFM3-Omni); Open WebUI can use it. The answer is WAV or PCM; mp3, opus, aac and flac are refused.",
+   "api": "OpenAI"
+  },
+  {
+   "route": "/v1/images/generations",
+   "method": "POST",
+   "aliases": [
+    "/images/generations"
+   ],
+   "text": "Makes images from a prompt (image model).",
+   "api": "OpenAI"
+  },
+  {
+   "route": "/sdapi/v1/txt2img",
+   "method": "POST",
+   "aliases": [],
+   "text": "Makes images from a prompt (image model).",
+   "api": "AUTOMATIC1111"
+  },
+  {
+   "route": "/sdapi/v1/progress",
+   "method": "GET",
+   "aliases": [],
+   "text": "The running image request’s step and estimated time left.",
+   "api": "AUTOMATIC1111"
+  },
+  {
+   "route": "/sdapi/v1/sd-models",
+   "method": "GET",
+   "aliases": [],
+   "text": "Lists the image models.",
+   "api": "AUTOMATIC1111"
+  },
+  {
+   "route": "/sdapi/v1/samplers",
+   "method": "GET",
+   "aliases": [],
+   "text": "Lists the image samplers.",
+   "api": "AUTOMATIC1111"
+  },
+  {
+   "route": "/sdapi/v1/schedulers",
+   "method": "GET",
+   "aliases": [],
+   "text": "Lists the image schedulers.",
+   "api": "AUTOMATIC1111"
+  },
+  {
+   "route": "/sdapi/v1/options",
+   "method": "GET",
+   "aliases": [],
+   "text": "Reads the selected image model.",
+   "api": "AUTOMATIC1111"
+  },
+  {
+   "route": "/sdapi/v1/options",
+   "method": "POST",
+   "aliases": [],
+   "text": "Selects the image model (sd_model_checkpoint) in router mode; a server started with -m accepts only the name of its own model.",
+   "api": "AUTOMATIC1111"
+  },
+  {
+   "route": "/models/load",
+   "method": "POST",
+   "aliases": [],
+   "text": "Router mode: loads a model.",
+   "api": "llama-server"
+  },
+  {
+   "route": "/models/unload",
+   "method": "POST",
+   "aliases": [],
+   "text": "Router mode: unloads a model and cancels its running request.",
+   "api": "llama-server"
+  },
+  {
+   "route": "/models/sse",
+   "method": "GET",
+   "aliases": [],
+   "text": "Router mode: a stream of model status changes.",
+   "api": "llama-server"
+  }
+ ],
+ "environment": [
+  {
+   "name": "ARTLITE_MODELS_DIR",
+   "default": "~/.artlite/models",
+   "text": "The directory where Artlite looks for models. Model paths can be relative to it."
+  },
+  {
+   "name": "ARTLITE_CACHE_DIR",
+   "default": "~/.cache/artlite",
+   "text": "Where Artlite keeps the files it compiles for the NPU. Set it to move the cache to another disk."
+  },
+  {
+   "name": "ARTLITE_CACHE_GC",
+   "default": "auto",
+   "text": "The rules of the automatic cache cleaning, which runs at most once a day. “off” turns it off; rules such as superseded=4h,unused=2w,pack=off,size=30G change it."
+  },
+  {
+   "name": "ARTLITE_BACKEND",
+   "default": "xdna on Linux, xrt on Windows",
+   "text": "How Artlite talks to the NPU: xdna (the amdxdna driver) or xrt (AMD’s XRT). Set xrt on Linux to use the same path as Windows; Artlite must have been built with XRT installed."
+  },
+  {
+   "name": "ARTLITE_COMPILE_JOBS",
+   "default": "automatic: the CPU count, as many as the free memory holds",
+   "text": "How many compile jobs run at once on the first run of a model. 1 compiles one at a time."
+  },
+  {
+   "name": "ARTLITE_IGNORE_CACHE",
+   "default": "off",
+   "text": "Set 1 to compile everything again instead of using the cache."
+  },
+  {
+   "name": "ARTLITE_PACE",
+   "default": "auto",
+   "text": "For laptops that slow down under load: Artlite can run part of the prompt work at a slower, steadier pace when that is faster. “auto” measures and remembers the best level, “off” disables it, “recalibrate” measures again."
+  },
+  {
+   "name": "ARTLITE_DIRECT_IO",
+   "default": "auto",
+   "text": "With --moe-slots, whether experts are read from the model file without the system’s file cache: auto, 1 (always) or 0 (never)."
+  },
+  {
+   "name": "ARTLITE_LM_SCREEN",
+   "default": "on",
+   "text": "A speed shortcut for the last step of some models (Q6_K output layers and others): the NPU reads part of the layer and the CPU computes the values that matter exactly. Set 0 to turn it off."
+  },
+  {
+   "name": "ARTLITE_HANG_DUMP",
+   "default": "1000",
+   "text": "If the NPU does not finish a job after this many milliseconds, Artlite records its state so that the error message can say where it stopped. 0 turns this off (Linux)."
+  },
+  {
+   "name": "ARTLITE_LARGE_PAGES",
+   "default": "off",
+   "text": "Windows only: set 1 to use 2 MB memory pages for large buffers. The account needs the “Lock pages in memory” right."
+  },
+  {
+   "name": "ARTLITE_ARG_<OPTION>",
+   "default": null,
+   "text": "Sets an artlite-server option from the environment, for example ARTLITE_ARG_CTX_SIZE=65536. The command line overrides it."
+  },
+  {
+   "name": "XILINX_XRT",
+   "default": null,
+   "text": "Windows build only: the directory of XRT. Set it while you build Artlite and remove it afterwards, or every run fails."
+  }
+ ],
+ "cache_commands": [
+  {
+   "cmd": "artlite-cache",
+   "text": "Shows each toolchain’s cache directory with its size and last use, and what a cleaning would remove. The same as artlite-cache status."
+  },
+  {
+   "cmd": "artlite-cache list [--kind K] [--sort size]",
+   "text": "Lists the cache entries, one per line."
+  },
+  {
+   "cmd": "artlite-cache clean [-n]",
+   "text": "Cleans now with the automatic rules; -n only shows what would be removed."
+  },
+  {
+   "cmd": "artlite-cache clean --unused-for 2d",
+   "text": "Also removes entries not used during the last two days."
+  },
+  {
+   "cmd": "artlite-cache clean --superseded-for 2h",
+   "text": "Removes replaced builds once they are unused for two hours."
+  },
+  {
+   "cmd": "artlite-cache clean --other-toolchains",
+   "text": "Removes the builds of every toolchain except the current environment’s."
+  },
+  {
+   "cmd": "artlite-cache clean --max-size 20G",
+   "text": "Also removes the least recently used entries until the cache is at most 20G."
+  },
+  {
+   "cmd": "artlite-cache clean --legacy",
+   "text": "Removes the files of the older cache layout now."
+  },
+  {
+   "cmd": "artlite-cache clean --all",
+   "text": "Removes everything Artlite owns in the cache."
+  },
+  {
+   "cmd": "artlite-cache pack [--unused-for 0]",
+   "text": "Compresses the intermediate files of builds not used for a day (0: of every build)."
+  },
+  {
+   "cmd": "artlite-cache unpack DIR",
+   "text": "Restores a build’s compressed intermediate files."
+  },
+  {
+   "cmd": "artlite-cache path",
+   "text": "Prints the current toolchain’s cache directory."
+  }
+ ]
+}

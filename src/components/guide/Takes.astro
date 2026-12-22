@@ -1,0 +1,9 @@
+---
+/** What a model takes in memory, as text: with its usual file, another `file`, or on a PC with `pc` GB. */
+import { modelOf } from '../../lib/catalog'
+import { MEMORY, fit, gbs, total } from '../../lib/memory'
+interface Props { model: string; file?: string; pc?: number }
+const { model, file, pc } = Astro.props, m = modelOf(model), mem = MEMORY[model]!
+if (file && !mem.files[file]) throw new Error(`${model} has no file ${file}`)
+---
+{gbs(pc ? fit(mem, m.start.id, pc).ram : file ? total(mem, file) : m.memory)}

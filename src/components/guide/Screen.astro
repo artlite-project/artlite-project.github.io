@@ -1,0 +1,13 @@
+---
+/** A screenshot of the web chat: a conversation, or the picker with every model on the disk. */
+import chatDark from '../../assets/shots/server-dark.png'
+import chat from '../../assets/shots/server.png'
+import modelsDark from '../../assets/shots/server-models-dark.png'
+import models from '../../assets/shots/server-models.png'
+import Shot from '../Shot.astro'
+interface Props { is: 'chat' | 'models' }
+const { is } = Astro.props
+---
+{is === 'chat'
+  ? <Shot light={chat} dark={chatDark} alt="The web chat: asked whether 391 is a prime number, Gemma 4 answers that it is 17 × 23" />
+  : <Shot light={models} dark={modelsDark} alt="The model picker of the web chat: the loaded model on top, below it every model on the disk by family, size and quantization" />}

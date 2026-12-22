@@ -1,0 +1,156 @@
+---
+title: Let it *think first*
+nav: Thinking
+description: A model can write notes to itself before it answers. Turn that on for hard questions, and set how long it may take.
+icon: think
+hue: 95
+group: tune
+order: 1
+next: [coding-agents, chat, speed]
+---
+
+A model that <Term is="thinking">thinks</Term> writes notes to itself first and then gives you its answer. This helps with questions of several steps: a sum, a puzzle, a bug in your code. For a plain fact or a short rewrite it mostly costs time.
+
+<Say you>Is 391 a prime number? Explain briefly.</Say>
+
+<Say who="Gemma 4 E4B, thinking" took="12 seconds">
+
+No, 391 is **not** a prime number.
+
+It is a composite number because it can be factored into:
+
+391 = 17 × 23
+
+</Say>
+
+The answer is three lines, yet the model wrote 637 <Term is="token">tokens</Term> to get there, most of them notes. The chat page folds them away under **Reasoning**.
+
+## Turn it on
+
+With most models, thinking is off until you ask for it. Pick the place where you use the model. If you have no model yet, start with [the chat](/guides/chat/).
+
+<Tabs tabs={['Chat page', 'Server', 'Terminal', 'Your program']} label="Where">
+<Fragment slot="a">
+
+Click the light bulb next to the model's name and pick a level. If you started the server without naming a model, click the model's name and open **Reasoning** at the bottom of the list.
+
+At **Default**, the model thinks only if you started the server with `-rea on`.
+
+While the model thinks, the **Skip reasoning** button ends its notes and starts the answer.
+
+</Fragment>
+<Fragment slot="b">
+
+`-rea on` makes the model think before every answer, on the chat page and in other programs:
+
+```bash
+artlite-server -m ggml-org/gemma-4-E4B-it-GGUF/gemma-4-E4B-it-Q4_0.gguf -rea on
+```
+
+</Fragment>
+<Fragment slot="c">
+
+Add `--think` to your question. You see the notes first, then the answer:
+
+```bash
+artlite-cli -m ggml-org/gemma-4-E4B-it-GGUF/gemma-4-E4B-it-Q4_0.gguf --think -p "Is 391 a prime number? Explain briefly."
+```
+
+</Fragment>
+<Fragment slot="d">
+
+A request asks for it with `reasoning_effort`. The server needs no `-rea on` for this. The notes arrive apart from the answer.
+
+Start the server with a model and open a second terminal where Artlite is active. Install OpenAI's package:
+
+```bash
+uv pip install openai
+```
+
+Save this as `ask.py` and run `python ask.py`:
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key="none")
+reply = client.chat.completions.create(
+    model="gemma",
+    messages=[{"role": "user", "content": "Is 391 a prime number?"}],
+    reasoning_effort="low",
+)
+message = reply.choices[0].message
+print(message.reasoning_content)  # the notes
+print(message.content)            # the answer
+```
+
+</Fragment>
+</Tabs>
+
+## See what your model can do
+
+Some models know levels of thinking. For the others, you set the most tokens that the notes may take.
+
+| Model | Thinks | How you limit it |
+|---|---|---|
+| Gemma 4 E4B | when you ask | in tokens |
+| Qwen3, Qwen3.5, Qwen3.6, Occamy 1.0 | when you ask | in tokens |
+| LFM3 1.7B, MiniCPM-V 4.7 | when you ask | in tokens |
+| Qwen4 35B-A3B | when you ask | low, high, extra high |
+| Qwen3.8 27B | when you ask | low, medium, extra high |
+| Spark-X2.6 | when you ask | low, high |
+| Inkling 2 Mini | briefly by itself, longer when you ask | minimal to max |
+| Flint | always | in tokens |
+| Llama 3.1 and 3.2 | never | |
+
+## Keep it short
+
+**On the chat page**, pick a lower level. For a model that you limit in tokens, the menu shows what each level allows, from 512 tokens for **Low** to no limit for **Max**.
+
+**On the server**, set a limit for every answer where nobody picked a level. There is none unless you do:
+
+```bash
+artlite-server -m ggml-org/gemma-4-E4B-it-GGUF/gemma-4-E4B-it-Q4_0.gguf -rea on --reasoning-budget 2048
+```
+
+When the notes reach 2,048 tokens, the server ends them and the model answers with what it has. This also works for Flint, which has no switch of its own.
+
+**For a model with levels**, name the level instead, here for [Qwen3.8 27B](/models/qwen3.8-27b/):
+
+```bash
+artlite-server -m lmstudio-community/Qwen3.8-27B-GGUF/Qwen3.8-27B-Q4_K_M.gguf -rea on --reasoning-effort low
+```
+
+Left alone, Qwen3.8 thinks at its highest level. Commands and programs write that level as `xhigh`.
+
+`artlite-cli` takes `--reasoning-effort` too, together with `--think`.
+
+## Set it in your own program
+
+`reasoning_effort` works with every model that thinks when you ask. A model with levels gets the level itself. For the others, the server turns the word into a limit. These limits belong to programs and differ from those on the chat page:
+
+| Level | The notes take at most |
+|---|---|
+| `none` | no thinking |
+| `low` | 1,024 tokens |
+| `medium` | 4,096 tokens |
+| `high` | the server's limit, if you set one |
+
+For a limit of your own, add `extra_body={"reasoning_budget_tokens": 2048}` to the call, next to `reasoning_effort`.
+
+In a longer conversation, send each answer's `reasoning_content` back with it. Gemma 4, LFM3, Qwen3.6, Qwen3.8 and Occamy keep their earlier notes, and the server then has less to read again. The chat page does this by itself.
+
+## What it costs
+
+You wait for the notes as you wait for the answer. Gemma 4 E4B wrote the ones above at about 50 tokens a second on a Ryzen AI Max+ 395. On other text it writes about 33, so 1,000 tokens of notes, about a page and a half, add 20 to 30 seconds. Qwen3.8 27B writes about 8 tokens a second. There, the same notes take about two minutes.
+
+A coding agent thinks before each of its steps, so the setting matters most there. Each agent has its own: see [coding agents](/guides/coding-agents/).
+
+## When something goes wrong
+
+### You see a light bulb and the model does not think
+
+The menu stands at **Default**. Pick a level, or start the server with `-rea on`.
+
+### It thinks for minutes
+
+Press **Skip reasoning** and pick a lower level for the next question.

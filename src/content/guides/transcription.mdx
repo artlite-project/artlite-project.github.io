@@ -1,0 +1,162 @@
+---
+title: Turn a recording *into text*
+nav: Transcription
+description: Get a written transcript of a meeting or an interview with who said what and when, or see your words appear while you speak.
+icon: listen
+group: do
+order: 7
+next: [voice, chat, several-models]
+---
+
+Give Artlite a recording and you get the words, who said them and when. Or speak into your microphone and watch English text appear. Your recordings stay on your PC.
+
+MOSS-Transcribe wrote down the 89 seconds of speech below in 6.9 seconds. Every word and every speaker is right. Press play to follow along.
+
+<Minutes />
+
+## The model to use
+
+<Model slug="moss-transcribe" why="For recordings: who said what, with times, in many languages." task="listen" />
+
+<Model slug="lfm3-audio-2b" why="For live text while you speak, in English." task="listen" />
+
+## Transcribe a recording
+
+Download MOSS-Transcribe:
+
+<Get model="moss-transcribe" />
+
+Go to the folder with your recording and give the model its name. The first run takes longer, because Artlite prepares the model for your NPU.
+
+```bash
+artlite-cli -m OpenMOSS-Team/MOSS-Transcribe-Diarize --audio talk.wav
+```
+
+Each sentence comes with its start time in seconds, the speaker, the words and its end time:
+
+<Say who="MOSS-Transcribe">[0.39][S01] Yet these thoughts affected Hester Prynne less with hope than apprehension.[4.63][5.83][S02] Saturday, August fifteenth.[7.75]</Say>
+
+Speakers get numbers, because the model does not know their names. It finds the language by itself, and its maker counts more than 50.
+
+To keep the transcript, add `> transcript.txt` to the end of the command. On Windows, do this for English only: other alphabets can break on the way into the file. The program under [Make subtitles](#make-subtitles) saves every language correctly.
+
+### Use a phone recording or a video
+
+Artlite reads WAV, MP3, FLAC and Ogg Vorbis files. Convert anything else first, such as the M4A files of many phones. [FFmpeg](https://ffmpeg.org/) does that, and it also takes the sound out of a video:
+
+```bash
+ffmpeg -i video.mp4 -vn talk.wav
+```
+
+## Long recordings
+
+On a Ryzen AI Max+ 395, 30 seconds of speech take 2.3 seconds, and ten minutes take 1 minute and 43 seconds. The model slows down as a recording gets longer, so an hour takes more than six times as long as ten minutes. The longest recording it was made for is 90 minutes, says its maker.
+
+An hour also needs about 13 GB of memory. Add `--kv-k single` to the command to bring that down to about 10 GB. It is quicker too: ten minutes then take 83 seconds, with slightly more mistakes.
+
+In a long recording, one person can get a second number. In our ten-minute test, that happened at the start of each chapter. Check who is who after a break.
+
+## Make subtitles
+
+A short Python program can turn a recording into a subtitle file for your video player. It sends the recording to Artlite's <Term is="server">server</Term>. Start that and leave its window open:
+
+```bash
+artlite-server -m OpenMOSS-Team/MOSS-Transcribe-Diarize
+```
+
+Open a second window with Artlite's environment active, and install OpenAI's Python package. Here it talks to your own server, and nothing goes to OpenAI.
+
+```bash
+uv pip install openai
+```
+
+Save this as `subtitles.py` next to your recording. It reads `talk.wav` and writes `talk.srt`:
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key="none")
+with open("talk.wav", "rb") as audio:
+    result = client.audio.transcriptions.create(
+        model="moss", file=audio, response_format="diarized_json")
+
+def stamp(seconds):
+    ms = int(seconds * 1000)
+    h, m, s = ms // 3600000, ms // 60000 % 60, ms // 1000 % 60
+    return f"{h:02}:{m:02}:{s:02},{ms % 1000:03}"
+
+with open("talk.srt", "w", encoding="utf-8") as srt:
+    for number, part in enumerate(result.segments, 1):
+        times = f"{stamp(part.start)} --> {stamp(part.end)}"
+        srt.write(f"{number}\n{times}\n{part.speaker}: {part.text}\n\n")
+```
+
+Then run it:
+
+```bash
+python subtitles.py
+```
+
+If the model misspells names or special terms, tell it what to expect: add `prompt="Hester Prynne"`, with your own words, after `file=audio,`.
+
+Use this program for recordings of up to about 20 minutes. For a longer one, cut it into parts, or go back to `artlite-cli`, which makes as much room as the recording needs.
+
+Programs made for OpenAI's Whisper API send recordings to the same address, `/v1/audio/transcriptions`, so they can use your server too. The [server documentation](https://github.com/artlite-project/artlite/blob/main/docs/server.md#speech) lists the other forms a transcript can come in.
+
+## See your words as you speak
+
+LFM3-Audio writes while you talk, in English. It comes as two files:
+
+<Get model="lfm3-audio-2b" />
+
+If another Artlite server is running, stop it with Ctrl+C. Then start this one with both files:
+
+```bash
+artlite-server -m LiquidAI/LFM3-Audio-2B-GGUF/LFM3-Audio-2B-Q4_K_M.gguf --mmproj LiquidAI/LFM3-Audio-2B-GGUF/mmproj-LFM3-Audio-2B-Q8_0.gguf
+```
+
+<Steps>
+<Step title="Open the web chat">
+
+Go to `http://127.0.0.1:8080` in your browser, on the same PC.
+
+</Step>
+<Step title="Switch to dictation">
+
+In the settings, under **Voice**, set **Voice input** to **Always dictate**.
+
+</Step>
+<Step title="Speak">
+
+Press the microphone beside the send button and talk. Your words appear in the message box, about a second behind you.
+
+</Step>
+</Steps>
+
+You can talk for as long as you like. Your own program can get live text too, from `/v1/realtime?intent=transcription`. The [server documentation](https://github.com/artlite-project/artlite/blob/main/docs/server.md#speech) describes it.
+
+## How accurate it is
+
+These are the wrong, missing and extra words in every 100, for people reading English books aloud:
+
+| Model | Clear recordings | Harder ones |
+|---|---|---|
+| MOSS-Transcribe | about 2 | not measured |
+| LFM3-Audio, from a file | about 2 | about 4.5 |
+| LFM3-Audio, live | 3 | 7.5 |
+
+We have no figures for a noisy room or for people talking over each other. Read through a transcript before you rely on it.
+
+## When something goes wrong
+
+### The file cannot be decoded
+
+It is in a format that Artlite does not read. Convert it to WAV with FFmpeg, as above.
+
+### LFM3-Audio repeats the same words
+
+It learned from clips of up to 30 seconds, and in a file longer than about 3 minutes it starts to repeat itself. Use MOSS-Transcribe for such a file.
+
+### The microphone button does not work
+
+Browsers allow the microphone only on the PC itself or over HTTPS. Open the web chat on the PC that runs Artlite, at `http://127.0.0.1:8080`.

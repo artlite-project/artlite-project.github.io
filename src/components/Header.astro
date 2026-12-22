@@ -1,0 +1,80 @@
+---
+import { NAV, SITE } from '../lib/site'
+import Logo from './Logo.astro'
+const path = Astro.url.pathname
+const here = (href: string) => path.startsWith(href)
+---
+<header>
+  <div class="wrap bar">
+    <a class="home" href="/" aria-label="Artlite, home"><Logo height={31} /></a>
+    <nav aria-label="Main">
+      <ul class="links">
+        {NAV.map((n) => <li><a href={n.href} data-text={n.label} aria-current={here(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="tools">
+      <button type="button" class="tool" data-search aria-label="Search (press /)">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+      </button>
+      <button type="button" class="tool" data-theme-toggle aria-label="Switch between light and dark">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 5.6a6.4 6.4 0 0 1 0 12.8z" fill="currentColor" /></svg>
+      </button>
+      <a class="tool" href={SITE.repo} aria-label="Artlite on GitHub">
+        <svg viewBox="0 0 16 16" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" /></svg>
+      </a>
+      <button type="button" class="tool menu" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
+      </button>
+    </div>
+  </div>
+  <div id="menu" class="sheet" hidden>
+    <ul class="wrap">
+      {NAV.map((n) => <li><a href={n.href} aria-current={here(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+      <li><a href="/help/">Help</a></li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  import { isDark } from '../lib/theme'
+  const menu = document.querySelector<HTMLButtonElement>('.menu')!, sheet = document.getElementById('menu')!
+  const open = (on: boolean) => { sheet.hidden = !on; menu.setAttribute('aria-expanded', String(on)) }
+  menu.addEventListener('click', () => open(!!sheet.hidden))
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) { open(false); menu.focus() } })
+  document.querySelector('[data-theme-toggle]')!.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark', system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    if (next === system) { delete document.documentElement.dataset.theme } else document.documentElement.dataset.theme = next
+    try { if (next === system) localStorage.removeItem('theme'); else localStorage.setItem('theme', next) } catch {}
+  })
+</script>
+
+<style>
+  header { position: sticky; top: 0; z-index: 20; background: color-mix(in oklab, var(--bg) 86%, transparent); backdrop-filter: blur(14px) saturate(1.4); }
+  .bar { display: flex; align-items: center; gap: 28px; height: 72px; }
+  .home { color: var(--ink); flex: none; }
+  nav { margin-left: auto; }
+  .links { display: flex; gap: 6px; }
+  .links a {
+    display: inline-grid; padding: 8px 12px; color: var(--ink-2); text-decoration: none; font-size: 1.03rem; font-weight: 420; text-align: center;
+    transition: font-weight 0.18s, color 0.18s;
+  }
+  /* the bold copy keeps the link's width while its weight changes */
+  .links a::after { content: attr(data-text); font-weight: 700; height: 0; overflow: hidden; visibility: hidden; user-select: none; }
+  .links a:hover, .links a[aria-current] { font-weight: 700; color: var(--ink); }
+  .tools { display: flex; gap: 2px; margin-right: -9px; }
+  .tool { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 9px; color: var(--ink-2); }
+  .tool:hover { background: var(--bg-deep); color: var(--ink); }
+  .menu { display: none; }
+  .sheet { position: absolute; inset-inline: 0; top: 72px; background: var(--bg); border-bottom: 1px solid var(--line); padding-block: 8px 28px; max-height: calc(100dvh - 72px); overflow: auto; }
+  .sheet ul { list-style: none; margin: 0 auto; }
+  .sheet a { display: block; padding: 12px 0; font-size: 1.9rem; font-weight: 780; letter-spacing: -0.03em; line-height: 1.15; color: var(--ink); text-decoration: none; }
+  .sheet a:not([aria-current]) { font-weight: 300; }
+  @media (max-width: 900px) {
+    nav { display: none; }
+    .tools { margin-left: auto; }
+    .menu { display: grid; }
+    .bar { height: 64px; }
+    .sheet { top: 64px; }
+  }
+  @media (min-width: 901px) { .sheet { display: none; } }
+</style>

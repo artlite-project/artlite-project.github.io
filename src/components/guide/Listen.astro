@@ -1,0 +1,12 @@
+---
+/** A recording made by Artlite: an id of src/data/audio.json. */
+import audio from '../../data/audio.json'
+import Voice from '../Voice.svelte'
+interface Props { id: keyof typeof audio; label: string; hue?: number }
+const { id, label, hue = 215 } = Astro.props
+if (!(id in audio)) throw new Error(`no recording ${id}: ${Object.keys(audio).join(', ')}`)
+---
+<div class="tint box" style={`--h:${hue}`}><Voice client:visible {id} {hue} {label} /></div>
+<style>
+  .box { padding: 20px 24px; border-radius: var(--r); --off: oklch(var(--tint-off-l) var(--tint-off-c) var(--h)); }
+</style>

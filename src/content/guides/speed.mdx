@@ -1,0 +1,118 @@
+---
+title: Make answers *come faster*
+nav: Speed
+description: What decides how long you wait for an answer, and the changes that shorten the wait, starting with the ones that help most.
+icon: fast
+hue: 40
+group: tune
+order: 3
+next: [thinking, memory, share]
+---
+
+You wait twice for an answer. First the model reads your prompt, then it writes. The model you choose sets how fast it writes, and the length of the prompt sets how long it reads.
+
+On a Ryzen AI Max+ 395, Gemma 4 E4B reads a page and a half in 0.4 seconds and then writes 33 <Term is="token">tokens</Term> a second. You read about five tokens a second.
+
+## Take a quicker model
+
+This is how many tokens a second each model writes after a prompt of about a page and a half. All were measured on the same PC, so yours will differ.
+
+| Model | On its own | With its drafter |
+|---|---|---|
+| [LFM3 1.7B](/models/lfm3-1.7b/) | 50.0 | it has none |
+| [Gemma 4 E4B](/models/gemma-4-e4b/) | 16.7 | 33.0 |
+| [Qwen3.5 9B](/models/qwen3.5-9b/) | 11.4 | 30.0 |
+| [Qwen3.6 35B-A3B](/models/qwen3.6-35b-a3b/) | 27.4 | 35.8 |
+| [Qwen4 35B-A3B](/models/qwen4-35b-a3b/) | 21.3 | 27.7 |
+| [Qwen3.8 27B](/models/qwen3.8-27b/) | 3.5 | 8.6 |
+
+The two 35B models are quick for their size because each is a <Term is="moe">mixture of experts</Term>: only a small part of it works on each word. They need a PC with more memory, and [the memory guide](/guides/memory/) shows which models fit yours.
+
+## Keep the drafter
+
+A <Term is="drafter">drafter</Term> is a small helper that guesses the next few words. The model checks all the guesses in one go and keeps only the ones it agrees with.
+
+The download commands on this site fetch the drafter with the model, and Artlite uses it by itself. Qwen3.6 27B, Occamy, Flint, Spark-X and Inkling 2 Mini have one too.
+
+How much you gain depends on what the model writes. Code and data follow patterns, so they are easy to guess. This is Spark-X2.6 4B, in tokens a second:
+
+| It writes | On its own | With its drafter |
+|---|---|---|
+| Code | 16.6 | 61.6 |
+| Math | 16.7 | 56.5 |
+| JSON data | 16.7 | 44.5 |
+| A summary | 17.3 | 24.7 |
+
+Qwen4 has two drafters. The one in a file of its own, DFlash2, is quicker for math and data. The one inside the model, MTP, is quicker for essays and summaries: it continued an essay at 30.4 tokens a second instead of 25.0. Artlite uses DFlash2, or MTP when you add the picture file. This picks MTP without pictures:
+
+```bash
+artlite-server -m unsloth/Qwen4-35B-A3B-GGUF/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf --spec-type draft-mtp
+```
+
+## Ask for less thinking
+
+A model that <Term is="thinking">thinks</Term> writes notes to itself first, and you wait for those too. With thinking on, Gemma 4 E4B took 12 seconds and 637 tokens to explain in three lines that 391 is not a prime number.
+
+Thinking is off until you turn it on. Flint and Inkling 2 think even then. [The thinking guide](/guides/thinking/) shows how to limit it.
+
+## Give it less to read
+
+This is the wait before the first word:
+
+| Your prompt | Gemma 4 E4B | Qwen3.6 35B-A3B |
+|---|---|---|
+| 1.5 pages | 0.4 s | 0.8 s |
+| 13 pages | 2.6 s | 4.3 s |
+| 50 pages | 12.9 s | 21.8 s |
+
+`artlite-server` remembers what it has read. In the same chat, it reads only what is new, so ask all your questions about a long document in one chat.
+
+It has to read the text again when:
+
+- you restart the server or switch to another model,
+- you change something near the start of the conversation,
+- you come back to an old chat that the server dropped to save memory.
+
+Pictures take reading time too. Qwen4 needs 1.3 seconds before its first word about a 720p photo, and 6.7 seconds for a 4K one. Shrink a large photo before you send it.
+
+## Take a smaller file
+
+The same model comes in files of different sizes. The <Term is="quant">quantization</Term> in the name tells you which: Q4 is small, Q8 is larger and closer to the original. For every word, the NPU goes through the model again, so a smaller file writes faster. Llama 3.2 1B writes 81 tokens a second from a Q4_0 file, 58 from a Q6_K file and 40 from the full 16-bit one.
+
+## Check that your NPU runs at full speed
+
+If answers are slower than you expect, plug the PC in and run this. It takes about a minute and needs no model:
+
+```bash
+artlite-probe
+```
+
+The first line of the table, "array clock", should be close to 1,800 MHz, as on the three PCs it prints beside yours.
+
+On Linux you have nothing to set. On Windows, a lower number can come from the NPU's power mode: the modes "balanced" and "powersaver" slow it down by 30% or more. This sets the fast one:
+
+```powershell
+C:\Windows\System32\AMD\xrt-smi.exe configure --pmode performance
+```
+
+`artlite-cli` and `artlite-server` do this by themselves when they start, unless someone has chosen another mode.
+
+Reading is slower on Windows: a long prompt can take about twice as long as it does on Linux. Writing loses much less.
+
+## Measure your own speed
+
+This times a model you have downloaded. On Windows, set the power mode with the command above first.
+
+```bash
+artlite-bench -m ggml-org/gemma-4-E4B-it-GGUF/gemma-4-E4B-it-Q4_0.gguf
+```
+
+It prints two lines, both in tokens a second. `pp512` is how fast the model reads, and `tg128` is how fast it writes on its own. To see the speed with the drafter, look under an answer in the web chat.
+
+If it warns about "PROCHOT", your laptop slowed the whole chip down during the test. Artlite adjusts its own pace to lose less.
+
+The first run of a model takes longer, up to a few minutes, while Artlite builds its programs for the NPU. Later runs use them again.
+
+## Answer several people at once
+
+With `-np 4`, the server works on four requests at the same time. Each person gets the words more slowly, but together they get more. Llama 3.1 8B writes 14.7 tokens a second for one person, and 44.2 in total for four. [The sharing guide](/guides/share/) names the models that can do this.

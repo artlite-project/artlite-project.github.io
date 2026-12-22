@@ -1,0 +1,7 @@
+---
+/** Numbered steps: wrap <Step title="…"> elements. */
+---
+<ol class="steps"><slot /></ol>
+<style>
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 40px; }
+</style>

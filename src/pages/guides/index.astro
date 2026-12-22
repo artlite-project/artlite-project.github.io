@@ -1,0 +1,44 @@
+---
+import TileIcon from '../../components/TileIcon.astro'
+import Base from '../../layouts/Base.astro'
+import { GROUPS, guides, hueOfGuide, thin } from '../../lib/guides'
+import type { ArtName } from '../../lib/tiles'
+const all = await guides()
+---
+<Base title="Guides" description="How to chat, code, look, paint, listen, speak, search and decide with models on your own NPU, step by step." search={false}>
+  <div class="wrap page">
+    <header>
+      <h1>What would you <em>like to do?</em></h1>
+      <p class="lead">Each guide starts from nothing and ends with something that works.</p>
+    </header>
+    {GROUPS.map(([id, name]) => (
+      <section>
+        {id !== 'do' && <h2>{name}</h2>}
+        <ul class:list={['cards', id]}>
+          {all.filter((g) => g.data.group === id).map((g) => (
+            <li style={`--h:${hueOfGuide(g)}`}>
+              <a class="tint" href={`/guides/${g.id}/`}>
+                <TileIcon name={g.data.icon as ArtName} hue={hueOfGuide(g)} width={id === 'do' ? 128 : 76} />
+                <span class="say"><b set:html={thin(g.data.title)} /><span>{g.data.description}</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+  .page { padding-block: clamp(28px, 5vw, 72px) var(--band); display: grid; gap: clamp(48px, 6vw, 88px); }
+  header { display: grid; gap: 20px; }
+  section { display: grid; gap: 26px; }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 16px); }
+  .share { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  a { display: grid; align-content: start; gap: 26px; height: 100%; padding: clamp(20px, 2vw, 28px); border-radius: var(--r-l); }
+  .say { display: grid; gap: 9px; }
+  .say b { font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.6rem); line-height: 1.1; font-weight: 780; letter-spacing: -0.028em; text-wrap: balance; font-variation-settings: 'FLAR' 100; }
+  .say b :global(em) { font-style: normal; font-weight: 180; }
+  .say span { font-size: var(--t-small); line-height: 1.5; color: var(--ink-2); }
+  @media (max-width: 1040px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .cards, .share { grid-template-columns: minmax(0, 1fr); } }
+</style>

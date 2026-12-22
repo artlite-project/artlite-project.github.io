@@ -1,0 +1,18 @@
+---
+/** One turn of a conversation. `you`: the person's; `who`: the model that says it; `took`: how long it took. */
+interface Props { you?: boolean; who?: string; took?: string }
+const { you = false, who, took } = Astro.props
+---
+<div class:list={['say', { you }]}>
+  <p class="who">{you ? 'You' : who}{took && <span>{took}</span>}</p>
+  <div class="text"><slot /></div>
+</div>
+<style>
+  .say { display: grid; gap: 5px; padding: 15px 20px; border-radius: 14px 14px 14px 4px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); max-width: 38rem; }
+  .you { background: var(--ink); color: var(--bg); box-shadow: none; border-radius: 14px 14px 4px 14px; justify-self: end; margin-left: auto; width: fit-content; max-width: min(36rem, 92%); }
+  .who { font-size: var(--t-tiny); font-weight: 700; margin: 0; display: flex; gap: 12px; }
+  .who span { font-weight: 400; color: var(--ink-3); }
+  .you .who { opacity: 0.72; }
+  .text > :global(* + p), .text > :global(* + ul), .text > :global(* + ol), .text > :global(* + figure) { margin-top: 10px; }
+  .you :global(code) { background: color-mix(in oklab, var(--bg) 16%, transparent); }
+</style>

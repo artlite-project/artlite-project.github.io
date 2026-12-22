@@ -1,0 +1,17 @@
+---
+/** An aside. `kind="warn"` is for what can go wrong or be seen by others. */
+interface Props { title?: string; kind?: 'tip' | 'warn' }
+const { title, kind = 'tip' } = Astro.props
+---
+<div class:list={['note', kind]} role="note">
+  {title && <p class="t">{title}</p>}
+  <slot />
+</div>
+<style>
+  .note { display: grid; gap: 8px; padding: 18px 22px; border-radius: var(--r); background: oklch(0.965 0.018 var(--h)); --h: var(--h-chat); }
+  .warn { --h: 75; background: oklch(0.965 0.035 var(--h)); }
+  :global(:root[data-theme='dark']) .note { background: oklch(0.24 0.028 var(--h)); }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) .note { background: oklch(0.24 0.028 var(--h)); } }
+  .t { font-weight: 700; }
+  .note > :global(*) { margin: 0; }
+</style>

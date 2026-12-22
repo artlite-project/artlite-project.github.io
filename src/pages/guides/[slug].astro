@@ -1,0 +1,51 @@
+---
+import { render } from 'astro:content'
+import Cmd from '../../components/Cmd.astro'
+import Get from '../../components/guide/Get.astro'
+import Listen from '../../components/guide/Listen.astro'
+import Minutes from '../../components/guide/Minutes.astro'
+import Model from '../../components/guide/Model.astro'
+import Note from '../../components/guide/Note.astro'
+import Options from '../../components/guide/Options.astro'
+import Say from '../../components/guide/Say.astro'
+import Screen from '../../components/guide/Screen.astro'
+import Step from '../../components/guide/Step.astro'
+import Steps from '../../components/guide/Steps.astro'
+import Table from '../../components/guide/Table.astro'
+import Takes from '../../components/guide/Takes.astro'
+import Term from '../../components/guide/Term.astro'
+import Pool from '../../components/Pool.astro'
+import Tabs from '../../components/Tabs.astro'
+import TileIcon from '../../components/TileIcon.astro'
+import Guide from '../../layouts/Guide.astro'
+import { guides, hueOfGuide } from '../../lib/guides'
+import { SITE } from '../../lib/site'
+import type { ArtName } from '../../lib/tiles'
+export async function getStaticPaths() {
+  const all = await guides()
+  return all.map((guide) => ({ params: { slug: guide.id }, props: { guide, all } }))
+}
+const { guide, all } = Astro.props
+const { Content, headings } = await render(guide)
+const next = guide.data.next.flatMap((id) => all.filter((x) => x.id === id))
+---
+<Guide title={guide.data.title} description={guide.data.description} icon={guide.data.icon as ArtName} hue={hueOfGuide(guide)} {headings} current={guide.id} crumb={{ href: '/guides/', label: 'Guides' }}>
+  <Content components={{ Cmd, Get, Listen, Minutes, Model, Note, Options, Pool, Say, Screen, Step, Steps, Tabs, Takes, Term, table: Table }} />
+  <div slot="after" class="after">
+    {next.length > 0 && (
+      <ul class="next" data-pagefind-ignore>
+        {next.map((g) => (
+          <li style={`--h:${hueOfGuide(g)}`}><a class="tint" href={`/guides/${g.id}/`}><TileIcon name={g.data.icon as ArtName} hue={hueOfGuide(g)} width={72} /><b>{g.data.nav}</b><span>{g.data.description}</span></a></li>
+        ))}
+      </ul>
+    )}
+    <p class="small">Something missing or wrong here? <a href={`${SITE.repo}/issues/new`}>Tell us on GitHub</a>.</p>
+  </div>
+</Guide>
+<style>
+  .after { display: grid; gap: 28px; margin-top: clamp(48px, 6vw, 88px); }
+  .next { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 14px; }
+  .next a { display: grid; gap: 6px; height: 100%; align-content: start; padding: 22px; border-radius: var(--r-l); }
+  .next b { margin-top: 14px; font-size: 1.2rem; font-weight: 740; letter-spacing: -0.02em; }
+  .next span { font-size: var(--t-small); line-height: 1.45; color: var(--ink-2); }
+</style>

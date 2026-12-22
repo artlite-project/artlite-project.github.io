@@ -1,0 +1,157 @@
+---
+/** The way of a question through the NPU, a step at a time, each with a small figure. The numbers: Artlite's docs (design, npu-vs-igpu, paging) and its benchmarks. */
+import TileIcon from '../components/TileIcon.astro'
+import Ask from '../components/how/Ask.svelte'
+import Chip from '../components/how/Chip.svelte'
+import Guess from '../components/how/Guess.svelte'
+import Made from '../components/how/Made.svelte'
+import Read from '../components/how/Read.svelte'
+import Write from '../components/how/Write.svelte'
+import answer from '../data/answer.json'
+import Base from '../layouts/Base.astro'
+import { mainRun } from '../lib/bench'
+import { SITE } from '../lib/site'
+import type { ArtName } from '../lib/tiles'
+
+const TOKENS: [string, number][] = [['Ex', 814], ['plain', 20139], [' in', 303], [' three', 2250], [' sentences', 22157], [' why', 3069], [' the', 279], [' sky', 12515], [' is', 369], [' blue', 6105], ['.', 13]]
+const CHUNK = 2048, GB = 4.6, READS = 53, LIMIT = 57
+const q9 = mainRun('Qwen3.5 9B')!, q27 = mainRun('Qwen3.6 27B')!, q35 = mainRun('Qwen3.6 35B-A3B')!
+const alone = q9.decode[1024]!, helped = q9.drafters[0]!.decode[1024]!, times = Math.round((q35.decode[1024] ?? 0) / (q27.decode[1024] ?? 1))
+const parts = [
+  { name: '32 cores', text: 'Each holds 64 KB of numbers and 16 KB of program.', rows: 4 },
+  { name: '8 memory tiles', text: '512 KB each', rows: 1 },
+  { name: '8 doors', text: 'to your PC’s memory', rows: 1 },
+]
+const words = answer.pieces.slice(0, 26)
+const chain: { icon: ArtName; name: string; text: string }[] = [
+  { icon: 'chat', name: 'Your app', text: 'the web chat, an editor, your own script' },
+  { icon: 'a', name: 'Artlite', text: 'cuts the text into tokens and hands out the work' },
+  { icon: 'down', name: 'The driver', text: 'amdxdna on Linux, XRT on Windows' },
+  { icon: 'all', name: 'The NPU', text: 'does the arithmetic' },
+]
+const STEPS = 7
+---
+<Base title="How it works" description="What happens on the NPU of your PC when you ask an AI model something: how it reads, why it writes one word at a time, and what makes it faster.">
+  <section class="hero wrap">
+    <div class="say">
+      <h1>What happens <em>when you ask</em></h1>
+      <p class="lead">You type a question, press Enter, and words appear. In between, the question runs through 32 small cores. This is the way it takes, and why some parts of it are quick and others are not.</p>
+    </div>
+    <Chip client:load {parts} />
+  </section>
+
+  <ol class="way wrap">
+    {[0, 1, 2, 3, 4, 5, 6].map((n) => (
+      <li id={['tokens', 'reading', 'writing', 'helper', 'experts', 'programs', 'home'][n]} style={`--h:${[255, 215, 255, 80, 300, 350, 172][n]}`}>
+        <div class="say">
+          <span class="pos" aria-hidden="true">{Array.from({ length: STEPS }, (_, i) => <i class:list={{ on: i <= n }}></i>)}</span>
+          {n === 0 && <Fragment>
+            <h2>Words become <em>numbers</em></h2>
+            <p>A model does not see letters. Your question is cut into pieces called tokens, and every token has a number. Most short words are one token, longer ones are two or three.</p>
+            <p>This is how Qwen3.5 sees a question of nine words.</p>
+          </Fragment>}
+          {n === 1 && <Fragment>
+            <h2>It reads <em>all at once</em></h2>
+            <p>The model reads your question together with everything before it: the conversation, a document, your code. That is a lot of arithmetic, but it can be shared out, so all 32 cores work on it together. Artlite gives them thousands of tokens in one go. Here it is 2,048, about three pages.</p>
+            <p>The NPU is at its best here. It often reads faster than the graphics chip next to it, on a third of the energy.</p>
+            <p class="ref">Here: Qwen3.5 9B, at its real speed</p>
+          </Fragment>}
+          {n === 2 && <Fragment>
+            <h2>It writes <em>one by one</em></h2>
+            <p>Writing has no such shortcut. Each token depends on the one before it, and for each one the NPU reads the whole model from your PC’s memory. For Qwen3.5 9B that is {GB} GB, more than {Math.floor(alone)} times a second.</p>
+            <p>So the speed of writing is the speed of memory. Artlite moves {READS} of the {LIMIT} GB a second that this NPU can read, so there is little left to win there. The next step is to read less.</p>
+            <p class="ref">Here: Qwen3.5 9B, ten times slower than real</p>
+          </Fragment>}
+          {n === 3 && <Fragment>
+            <h2>A helper <em>guesses ahead</em></h2>
+            <p>Checking four tokens takes hardly longer than writing one, because the model passes by once either way. So a small second model guesses the next few. The big one checks them all in one go, keeps the right ones and corrects the first wrong one.</p>
+            <p>The words are still the big model’s own. They only come sooner: Qwen3.5 9B goes from {alone.toFixed(0)} tokens a second to {helped.toFixed(0)}.</p>
+          </Fragment>}
+          {n === 4 && <Fragment>
+            <h2>It asks <em>the right experts</em></h2>
+            <p>Some models are built from many small parts, called experts. Qwen4 has 256 of them in each of its layers and asks 8 for each token. The others can sit still, and nobody has to read them.</p>
+            <p>Qwen3.6 35B is built this way too. On its own, without a helper, it writes almost {times} times as fast as Qwen3.6 27B, although it is the larger of the two.</p>
+            <p><a class="more" href="/models/qwen4-35b-a3b/">Qwen4 on a small PC</a></p>
+          </Fragment>}
+          {n === 5 && <Fragment>
+            <h2>Its programs are <em>made for you</em></h2>
+            <p>The cores have no program for your model yet. On the first start Artlite writes one in C++, with this model’s own numbers in it, and compiles it on your PC. That takes from a few seconds to a few minutes, once.</p>
+            <p>A core has room for 16 KB of program. When a job needs more, the core loads the next page of it while it works.</p>
+            <p class="ref">Here: a piece that tells the model which word came first</p>
+          </Fragment>}
+          {n === 6 && <Fragment>
+            <h2>And it <em>stays home</em></h2>
+            <p>There is no cloud on this way and no account. Your question goes from the app to the NPU and back, and all of it happens inside your PC.</p>
+            <p>Artlite fetches one thing from the internet by itself: the page of its web chat, when the server starts for the first time. After that it works without a connection.</p>
+          </Fragment>}
+        </div>
+        <div class:list={['fig tint', { bare: n === 6 }]}>
+          {n === 0 && <ul class="tokens">{TOKENS.map(([t, id], i) => <li style={`--i:${i}`}><b>{t.trim()}</b><span>{id}</span></li>)}</ul>}
+          {n === 1 && <Read client:visible tokens={CHUNK} seconds={+(CHUNK / q9.prefill[1024]!).toFixed(1)} />}
+          {n === 2 && <Fragment>
+            <Write client:visible gb={GB} tps={alone} {words} />
+            <div class="pipe" role="img" aria-label={`Artlite reads ${READS} of the ${LIMIT} gigabytes a second that are possible`}><p><b>{READS} GB</b> of {LIMIT} GB a second</p><i><u style={`width:${(100 * READS) / LIMIT}%`}></u></i></div>
+          </Fragment>}
+          {n === 3 && <Guess client:visible />}
+          {n === 4 && <Ask client:visible experts={256} ask={8} {words} />}
+          {n === 5 && <Made client:visible models={[{ name: 'Llama 3.2 1B', n: 32 }, { name: 'Llama 3.1 8B', n: 64 }, { name: 'Gemma 4 E4B', n: 128 }]} />}
+          {n === 6 && <div class="pc"><p>Your PC</p><ol>{chain.map((c) => <li><TileIcon name={c.icon} hue="var(--h)" width={92} play /><div><b>{c.name}</b><span>{c.text}</span></div></li>)}</ol></div>}
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <section class="band wrap end">
+    <h2>Look <em>deeper</em></h2>
+    <ul class="links">
+      <li><a href={`${SITE.docs}docs/design.md`}><b>Design</b><span>The runtime, the array and how a model becomes a program</span></a></li>
+      <li><a href={`${SITE.docs}docs/paging.md`}><b>Universal programs</b><span>Cores that load their own code</span></a></li>
+      <li><a href={`${SITE.docs}docs/npu-vs-igpu.md`}><b>Where the NPU fits</b><span>Memory, speed and energy next to the graphics chip</span></a></li>
+      <li><a href={SITE.repo}><b>Source code</b><span>All of it, down to the programs of the cores</span></a></li>
+    </ul>
+    <p><a class="btn" href="/start/">Try it on your PC</a></p>
+  </section>
+</Base>
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; padding-block: clamp(20px, 3.4vw, 52px) clamp(40px, 6vw, 90px); }
+  .say { display: grid; gap: 18px; align-content: start; }
+  .way { list-style: none; margin-block: 0; padding-block: 0; display: grid; gap: clamp(64px, 9vw, 136px); }
+  .way > li { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 28px clamp(28px, 5vw, 80px); align-items: center; }
+  .way .say p { color: var(--ink-2); max-width: 36em; }
+  .way h2 { margin-bottom: 4px; }
+  .way .ref { font-size: var(--t-small); color: var(--ink-3); }
+  /* where on the way: a tile per step */
+  .pos { display: flex; gap: 4px; }
+  .pos i { width: 13px; height: 13px; border-radius: 3px; background: var(--tile-off); }
+  .pos .on { background: oklch(var(--tile-l) var(--tile-c) var(--h)); }
+  .fig { border-radius: var(--r-l); padding: clamp(22px, 3.4vw, 48px); min-width: 0; display: grid; gap: 30px; align-content: center; }
+
+  .tokens { display: flex; flex-wrap: wrap; gap: 12px 8px; }
+  .tokens li { display: grid; gap: 7px; }
+  .tokens b { display: block; padding: 9px 14px; border-radius: 9px; background: oklch(0.57 0.17 calc(var(--h) + 4 * (var(--i) - 5))); color: #fff; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 720; letter-spacing: -0.02em; line-height: 1.25; }
+  .tokens span { font-family: var(--mono); font-size: var(--t-small); color: var(--ink-3); padding-left: 3px; }
+
+  .pipe { display: grid; gap: 8px; }
+  .pipe p { font-size: 1.1875rem; color: var(--ink-2); }
+  .pipe b { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.035em; color: var(--ink); }
+  .pipe i { display: block; height: 16px; border-radius: 8px; background: var(--tile-off); overflow: hidden; }
+  .pipe u { display: block; height: 100%; background: oklch(var(--tile-l) var(--tile-c) var(--h)); }
+
+  .fig.bare { background: none; padding: 0; }
+  .pc { border-radius: var(--r-l); box-shadow: inset 0 0 0 2.5px var(--line-strong); padding: clamp(22px, 3.4vw, 44px); display: grid; gap: 26px; }
+  .pc > p { font-size: 1.5rem; font-weight: 780; letter-spacing: -0.03em; }
+  .pc ol { list-style: none; margin: 0; padding: 0; display: grid; }
+  .pc li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: center; }
+  .pc li + li { margin-top: 13px; padding-top: 13px; position: relative; }
+  .pc li + li::before { content: ''; position: absolute; left: 45px; top: -7px; height: 14px; width: 2.5px; background: var(--line-strong); border-radius: 2px; }
+  .pc b { display: block; font-size: 1.1875rem; font-weight: 740; letter-spacing: -0.015em; }
+  .pc span { color: var(--ink-2); font-size: var(--t-small); }
+
+  .end { display: grid; gap: 34px; }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 0 40px; }
+  .links a { display: grid; gap: 3px; padding: 16px 0; border-top: 1.5px solid var(--line-strong); color: inherit; text-decoration: none; height: 100%; align-content: start; }
+  .links b { font-size: 1.1875rem; font-weight: 720; letter-spacing: -0.015em; color: var(--accent); }
+  .links span { color: var(--ink-2); font-size: var(--t-small); }
+  .links a:hover b { text-decoration: underline; text-underline-offset: 0.18em; }
+  @media (max-width: 900px) { .hero, .way > li { grid-template-columns: minmax(0, 1fr); } }
+</style>

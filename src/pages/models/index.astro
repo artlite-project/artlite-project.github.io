@@ -1,0 +1,50 @@
+---
+/** All models on one board: what each does, what it takes of the visitor's memory, its files. */
+import Board from '../../components/Board.svelte'
+import TileIcon from '../../components/TileIcon.astro'
+import Base from '../../layouts/Base.astro'
+import { groups, mainTask } from '../../lib/board'
+import { MODELS, modelOf } from '../../lib/catalog'
+import { MEMORY, least, range } from '../../lib/memory'
+import { hueOf } from '../../lib/tiles'
+const picks = [
+  ['gemma-4-e4b', 'Not sure? Start here'], ['qwen4-35b-a3b', 'It knows the most'], ['qwen3.6-35b-a3b', 'For coding agents'], ['llama-3.2-1b', 'A quick first try'],
+].map(([slug, why]) => ({ m: modelOf(slug!), why: why! }))
+---
+<Base title="Models" description={`${MODELS.length} models that run on the NPU of an AMD Ryzen AI PC with Artlite: chat, coding agents, pictures, painting, decisions, search and speech, with the memory each one takes.`} search={false}>
+  <div class="wrap page">
+    <header>
+      <h1>{MODELS.length} <em>models</em></h1>
+      <p class="lead">Each is made for something. Say what you need and how much memory your PC has, and see which ones fit.</p>
+    </header>
+    <ul class="picks">
+      {picks.map(({ m, why }) => { const task = mainTask(m), hue = hueOf(task); return (
+        <li style={`--h:${hue}`}><a class="tint" href={`/models/${m.slug}/`}><TileIcon name={task} hue={hue} width={72} /><small>{why}</small><b>{m.name}</b><span>{range(least(MEMORY[m.slug]!, m.start.id), m.memory)} of memory</span></a></li>
+      ) })}
+    </ul>
+    <section aria-label="All models"><Board client:load groups={groups()} open /></section>
+    <section class="other">
+      <h2>Another <em>file?</em></h2>
+      <p>Artlite reads GGUF files, the format of llama.cpp and LM Studio, and some folders of original weights. A file of one of these models with another size or from another maker often works too. Files named with Q or IQ and a number are safe picks, except the old Q5_0 and Q5_1. The number says how many bits each weight has, so a smaller one takes less memory and loses a little quality.</p>
+    </section>
+  </div>
+</Base>
+<style>
+  .page { padding-block: clamp(20px, 3.4vw, 52px) var(--band); display: grid; gap: clamp(40px, 5vw, 72px); }
+  .page > * { min-width: 0; }
+  header { display: grid; gap: 20px; }
+  .picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 14px; }
+  .picks a { display: grid; gap: 3px; height: 100%; align-content: start; padding: 22px; border-radius: var(--r-l); }
+  .picks small { margin-top: 16px; font-size: var(--t-small); color: var(--ink-2); }
+  .picks b { font-size: 1.35rem; font-weight: 760; letter-spacing: -0.025em; line-height: 1.2; }
+  .picks span { font-size: var(--t-small); color: var(--ink-2); }
+  @media (max-width: 560px) {
+    .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .picks a { padding: 16px; border-radius: var(--r); }
+    .picks :global(svg) { width: 56px; height: auto; }
+    .picks b { font-size: 1.125rem; }
+  }
+  .other { display: grid; gap: 14px; }
+  .other h2 { font-size: clamp(1.75rem, 1.45rem + 1.2vw, 2.3rem); }
+  .other p { max-width: 44rem; color: var(--ink-2); }
+</style>

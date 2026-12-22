@@ -1,0 +1,172 @@
+---
+title: One server for *all your models*
+nav: Several models
+description: Start one server, pick any of your models in the web chat or in a program, and let a small helper model work beside the one you chat with.
+icon: models
+hue: 270
+group: share
+order: 1
+next: [memory, search, decisions]
+---
+
+One <Term is="server">server</Term> can offer every model you have downloaded. You pick one in the web chat, or a program asks for it by name, and the server loads it. You change models without a restart.
+
+## Start the server
+
+Any two models will do. The examples here use a small one for quick answers and a large one for hard work:
+
+<Model slug="gemma-4-e4b" why="Quick, and fits a PC with 16 GB of memory." task="chat" />
+
+<Model slug="qwen3.6-35b-a3b" why="For long and difficult tasks, on a PC with 32 GB." task="code" />
+
+<Get model="gemma-4-e4b" />
+
+<Get model="qwen3.6-35b-a3b" with={['drafter']} />
+
+With less memory, take a smaller second model from the [model list](/models/).
+
+Start the server without naming a model:
+
+```bash
+artlite-server
+```
+
+Open `http://127.0.0.1:8080` in your browser and choose a model in the web chat's model picker. The first answer takes longer, because the server loads the model. The first time you ever use a model, Artlite also prepares it for your NPU, which can take a few minutes.
+
+<Screen is="models" />
+
+Some models come with extra files, for pictures or for quicker answers. Leave them where the download put them, and the server finds them.
+
+## Choose a model from a program
+
+A program puts the model's name in its request. To see the names, open `http://127.0.0.1:8080/v1/models` in your browser. The same page shows which model is loaded.
+
+A name is the model's folder and the last part of its file name, such as `ggml-org/gemma-4-E4B-it-GGUF:Q4_0`. You can add a shorter one in a settings file, as shown below.
+
+## Keep two models loaded
+
+The server keeps one model loaded. When you ask for another, it finishes what the first one is doing, unloads it and loads the new one.
+
+With enough memory, two can stay loaded, and you switch without waiting:
+
+```bash
+artlite-server --models-max 2
+```
+
+Add up what they need, and leave about 4 GB for your other programs. Gemma 4 E4B and Qwen3.6 35B-A3B take about 32 GB together, so this pair is for a PC with 64 GB. The server counts models and does not check that they fit. The [memory guide](/guides/memory/) helps you choose.
+
+## Give each model its own settings
+
+An option on the command line applies to all your chat models. For different settings per model, write a text file called `models.ini`:
+
+```ini
+[*]
+reasoning = auto
+
+[ggml-org/gemma-4-E4B-it-GGUF:Q4_0]
+alias = gemma
+reasoning = off
+load-on-startup = true
+
+[lmstudio-community/Qwen3.6-35B-A3B-GGUF:Q4_K_M]
+alias = qwen3.6-35b-a3b
+ctx-size = 131072
+```
+
+Start the server in the same folder:
+
+```bash
+artlite-server --models-preset models.ini
+```
+
+`[*]` holds the settings for all models. A section with a model's name is for that model and wins over `[*]`. The command line wins over both.
+
+| Line | What it does |
+|---|---|
+| `reasoning = auto` | every model that can <Term is="thinking">think</Term> does so before it answers |
+| `alias = gemma` | adds a short name |
+| `load-on-startup = true` | loads the model when the server starts |
+| `ctx-size = 131072` | room for a conversation of about 200 pages; normally about 50 |
+
+Other settings work the same way: write an option's long name without the dashes. The [reference](/reference/) lists them all.
+
+The second model is ready for [coding agents](/guides/coding-agents/). Its short name is the one that Codex and opencode ask for in that guide. Claude Code asks for models of its own, which this server does not know. Start it with two more settings in front, `ANTHROPIC_MODEL=qwen3.6-35b-a3b ANTHROPIC_DEFAULT_HAIKU_MODEL=qwen3.6-35b-a3b`.
+
+## Run a small helper beside your chat model
+
+A second, small model can work while you chat. An <Term is="embedding">embedding</Term> model lets a program [search your documents](/guides/search/). A [decision model](/guides/decisions/) picks an answer from a fixed set.
+
+This example puts an embedding model beside Gemma 4 E4B. Together they take about 9 GB, which fits a PC with 16 GB.
+
+<Get model="qwen3-embedding-0.6b" />
+
+Save this as `side.ini`:
+
+```ini
+[ggml-org/gemma-4-E4B-it-GGUF:Q4_0]
+alias = chat
+load-on-startup = true
+
+[Qwen/Qwen3-Embedding-0.6B-GGUF:Q8_0]
+alias = embed
+embedding = true
+ctx-size = 8192
+load-on-startup = true
+```
+
+Then start both:
+
+```bash
+artlite-server --models-preset side.ini --models-max 2
+```
+
+Your programs now ask for `chat` or `embed`. The search program in the [search guide](/guides/search/) already uses the name `embed`.
+
+The two models take turns on the <Term is="npu">NPU</Term>, in steps too short to notice. With Llama 3.2 3B as the chat model, a short search query took this long:
+
+| The chat model is | The query takes |
+|---|---|
+| idle | 25 to 27 ms |
+| writing an answer | 43 ms |
+| reading a very long text | 62 ms |
+
+One query for each chat message does not slow the chat down. While the helper works without a pause, for example on a large pile of documents, the chat model writes at about half its speed.
+
+## Add picture models
+
+[Picture models](/guides/image-generation/) in your models folder are offered too, under names such as `OpenMOSS-Team/MOSS-Image-SFT`. The web chat lists them but cannot use them. You need a program that makes pictures.
+
+With one model loaded at a time, a picture request unloads the chat model, and your next chat message loads it again. `--models-max 2` keeps both. MOSS-Image and Gemma 4 E4B take about 23 GB together, which fits a PC with 32 GB.
+
+If you have both picture models, choose one in your program's model list first.
+
+## When something goes wrong
+
+### A model is missing from the list
+
+If you added it while the server was running, open `http://127.0.0.1:8080/v1/models?reload=1`. If Artlite cannot run the file, the server's window says why.
+
+A model in several numbered files, such as Qwen4, needs a section in your settings file that names the first one:
+
+```ini
+[qwen4]
+model = unsloth/Qwen4-35B-A3B-GGUF/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
+```
+
+If you also downloaded its picture file, add the line `mmproj = unsloth/Qwen4-35B-A3B-GGUF/mmproj-BF16.gguf`, and it can look at pictures.
+
+### A program gets "model not found"
+
+It asked for a name that the server does not have. Copy one from `/v1/models`, or add the name it uses as an `alias`. A server for one model, started with `-m`, answers to any name.
+
+### A model does not load
+
+The page `/v1/models` shows `failed` for it, with the reason.
+
+### A section of your settings file has no effect
+
+Its name matches no model. Copy the name from `/v1/models`.
+
+### The server refuses an option
+
+`--alias`, `--mmproj`, `--spec-draft-model` and `--text-encoder` belong to one model. Put them into that model's section of the settings file.

@@ -1,0 +1,1693 @@
+{
+"chips": [
+{
+"name": "Ryzen AI 5 330",
+"family": "Krackan Point",
+"gpu": "820M",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI 5 340",
+"family": "Krackan Point",
+"gpu": "840M",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI 7 345",
+"family": "Krackan Point",
+"gpu": "840M",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI 7 350",
+"family": "Krackan Point",
+"gpu": "860M",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI 7 H 350",
+"family": "Krackan Point",
+"gpu": "860M",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI 9 365",
+"family": "Strix Point",
+"gpu": "880M",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI 9 HX 370",
+"family": "Strix Point",
+"gpu": "890M",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI 9 HX 375",
+"family": "Strix Point",
+"gpu": "890M",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI 5 430",
+"family": "Gorgon Point",
+"gpu": "840M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 5 435",
+"family": "Gorgon Point",
+"gpu": "840M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 5 435G",
+"family": "Gorgon Point",
+"gpu": "840M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 5 435GE",
+"family": "Gorgon Point",
+"gpu": "840M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 5 440G",
+"family": "Gorgon Point",
+"gpu": "840M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 5 440GE",
+"family": "Gorgon Point",
+"gpu": "840M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 7 445",
+"family": "Gorgon Point",
+"gpu": "840M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 7 450",
+"family": "Gorgon Point",
+"gpu": "860M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 7 450G",
+"family": "Gorgon Point",
+"gpu": "860M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 7 450GE",
+"family": "Gorgon Point",
+"gpu": "860M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 9 465",
+"family": "Gorgon Point",
+"gpu": "880M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 9 HX 470",
+"family": "Gorgon Point",
+"gpu": "890M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 9 HX 475",
+"family": "Gorgon Point",
+"gpu": "890M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Embedded P121",
+"family": "Ryzen AI Embedded P100",
+"gpu": "",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Embedded P121i",
+"family": "Ryzen AI Embedded P100",
+"gpu": "",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Embedded P122a",
+"family": "Ryzen AI Embedded P100",
+"gpu": "",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Embedded P132",
+"family": "Ryzen AI Embedded P100",
+"gpu": "",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Embedded P132a",
+"family": "Ryzen AI Embedded P100",
+"gpu": "",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Embedded P132i",
+"family": "Ryzen AI Embedded P100",
+"gpu": "",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Embedded P164",
+"family": "Ryzen AI Embedded P100",
+"gpu": "",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Embedded P164i",
+"family": "Ryzen AI Embedded P100",
+"gpu": "",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Embedded P174",
+"family": "Ryzen AI Embedded P100",
+"gpu": "",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Embedded P174i",
+"family": "Ryzen AI Embedded P100",
+"gpu": "",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Embedded P185",
+"family": "Ryzen AI Embedded P100",
+"gpu": "",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Embedded P185i",
+"family": "Ryzen AI Embedded P100",
+"gpu": "",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Embedded X168",
+"family": "Strix Halo",
+"gpu": "",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Embedded X168i",
+"family": "Strix Halo",
+"gpu": "",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Embedded X188",
+"family": "Strix Halo",
+"gpu": "",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Embedded X188i",
+"family": "Strix Halo",
+"gpu": "",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Embedded X199",
+"family": "Strix Halo",
+"gpu": "",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Embedded X199i",
+"family": "Strix Halo",
+"gpu": "",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Max 385",
+"family": "Strix Halo",
+"gpu": "8050S",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI Max 390",
+"family": "Strix Halo",
+"gpu": "8050S",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI Max+ 388",
+"family": "Strix Halo",
+"gpu": "8060S",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI Max+ 392",
+"family": "Strix Halo",
+"gpu": "8060S",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI Max+ 395",
+"family": "Strix Halo",
+"gpu": "8060S",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI Max+ 495",
+"family": "Gorgon Halo",
+"gpu": "8065S",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Max PRO 380",
+"family": "Strix Halo",
+"gpu": "8040S",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI Max PRO 385",
+"family": "Strix Halo",
+"gpu": "8050S",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI Max PRO 390",
+"family": "Strix Halo",
+"gpu": "8050S",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI Max+ PRO 395",
+"family": "Strix Halo",
+"gpu": "8060S",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI Max PRO 485",
+"family": "Gorgon Halo",
+"gpu": "8050S",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Max PRO 490",
+"family": "Gorgon Halo",
+"gpu": "8050S",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Max+ PRO 495",
+"family": "Gorgon Halo",
+"gpu": "8065S",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 5 PRO 340",
+"family": "Krackan Point",
+"gpu": "840M",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI 7 PRO 350",
+"family": "Krackan Point",
+"gpu": "860M",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI 7 PRO 360",
+"family": "Strix Point",
+"gpu": "880M",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI 9 HX PRO 370",
+"family": "Strix Point",
+"gpu": "890M",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI 9 HX PRO 375",
+"family": "Strix Point",
+"gpu": "890M",
+"verdict": "yes"
+},
+{
+"name": "Ryzen AI 5 PRO 435",
+"family": "Gorgon Point",
+"gpu": "840M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 5 PRO 435G",
+"family": "Gorgon Point",
+"gpu": "840M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 5 PRO 435GE",
+"family": "Gorgon Point",
+"gpu": "840M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 5 PRO 440",
+"family": "Gorgon Point",
+"gpu": "840M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 5 PRO 440G",
+"family": "Gorgon Point",
+"gpu": "840M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 5 PRO 440GE",
+"family": "Gorgon Point",
+"gpu": "840M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 7 PRO 450",
+"family": "Gorgon Point",
+"gpu": "860M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 7 PRO 450G",
+"family": "Gorgon Point",
+"gpu": "860M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 7 PRO 450GE",
+"family": "Gorgon Point",
+"gpu": "860M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 9 HX PRO 470",
+"family": "Gorgon Point",
+"gpu": "890M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 9 HX PRO 475",
+"family": "Gorgon Point",
+"gpu": "890M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI 9 PRO 465",
+"family": "Gorgon Point",
+"gpu": "880M",
+"verdict": "same"
+},
+{
+"name": "Ryzen AI Z2 Extreme",
+"family": "Strix Point",
+"gpu": "",
+"verdict": "same"
+},
+{
+"name": "Ryzen 7 165",
+"family": "Hawk Point",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 9 180",
+"family": "Hawk Point",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 224",
+"family": "Hawk Point",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 225",
+"family": "Hawk Point",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 230",
+"family": "Hawk Point",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 240",
+"family": "Hawk Point",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 249",
+"family": "Hawk Point",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 250",
+"family": "Hawk Point",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 253",
+"family": "Hawk Point",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 260",
+"family": "Hawk Point",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 9 270",
+"family": "Hawk Point",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 7640H",
+"family": "Phoenix",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 7640HS",
+"family": "Phoenix",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 7640U",
+"family": "Phoenix",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 7840H",
+"family": "Phoenix",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 7840HS",
+"family": "Phoenix",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 7840U",
+"family": "Phoenix",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 9 7940H",
+"family": "Phoenix",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 9 7940HS",
+"family": "Phoenix",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 8695F",
+"family": "Phoenix",
+"gpu": "",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 8700F",
+"family": "Phoenix",
+"gpu": "",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 8595G",
+"family": "Phoenix",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 8600G",
+"family": "Phoenix",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 8605G",
+"family": "Phoenix",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 8695G",
+"family": "Phoenix",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 8700G",
+"family": "Phoenix",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 8705G",
+"family": "Phoenix",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 8640HS",
+"family": "Hawk Point",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 8640U",
+"family": "Hawk Point",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 8645HS",
+"family": "Hawk Point",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 8840HS",
+"family": "Hawk Point",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 8840U",
+"family": "Hawk Point",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 8845HS",
+"family": "Hawk Point",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 9 8945HS",
+"family": "Hawk Point",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen Embedded 8640U",
+"family": "Hawk Point",
+"gpu": "",
+"verdict": "old"
+},
+{
+"name": "Ryzen Embedded 8645HS",
+"family": "Hawk Point",
+"gpu": "",
+"verdict": "old"
+},
+{
+"name": "Ryzen Embedded 8840U",
+"family": "Hawk Point",
+"gpu": "",
+"verdict": "old"
+},
+{
+"name": "Ryzen Embedded 8845HS",
+"family": "Hawk Point",
+"gpu": "",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 PRO 224",
+"family": "Hawk Point",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 PRO 225",
+"family": "Hawk Point",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 PRO 230",
+"family": "Hawk Point",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 PRO 249",
+"family": "Hawk Point",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 PRO 250",
+"family": "Hawk Point",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 PRO 253",
+"family": "Hawk Point",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 PRO 7640HS",
+"family": "Phoenix",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 PRO 7640U",
+"family": "Phoenix",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 PRO 7840HS",
+"family": "Phoenix",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 PRO 7840U",
+"family": "Phoenix",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 9 PRO 7940HS",
+"family": "Phoenix",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 PRO 8595G",
+"family": "Phoenix",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 PRO 8600G",
+"family": "Phoenix",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 PRO 8600GE",
+"family": "Phoenix",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 PRO 8605G",
+"family": "Phoenix",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 PRO 8605GE",
+"family": "Phoenix",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 PRO 8695G",
+"family": "Phoenix",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 PRO 8695GE",
+"family": "Phoenix",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 PRO 8700G",
+"family": "Phoenix",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 PRO 8700GE",
+"family": "Phoenix",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 PRO 8705G",
+"family": "Phoenix",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 PRO 8705GE",
+"family": "Phoenix",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 PRO 8640HS",
+"family": "Hawk Point",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 PRO 8640U",
+"family": "Hawk Point",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 PRO 8645HS",
+"family": "Hawk Point",
+"gpu": "760M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 PRO 8840HS",
+"family": "Hawk Point",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 PRO 8840U",
+"family": "Hawk Point",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 7 PRO 8845HS",
+"family": "Hawk Point",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 9 PRO 8945HS",
+"family": "Hawk Point",
+"gpu": "780M",
+"verdict": "old"
+},
+{
+"name": "Ryzen 5 125",
+"family": "Hawk Point",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 126",
+"family": "Hawk Point",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 7 155",
+"family": "Hawk Point",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 7 156",
+"family": "Hawk Point",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 3 205",
+"family": "Hawk Point",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 3 210",
+"family": "Hawk Point",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 216",
+"family": "Hawk Point",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 220",
+"family": "Hawk Point",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 7 255",
+"family": "Hawk Point",
+"gpu": "780M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 7 H 255",
+"family": "Hawk Point",
+"gpu": "780M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 7 217",
+"family": "Hawk Point",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 439",
+"family": "Gorgon Point",
+"gpu": "840M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 7 449",
+"family": "Gorgon Point",
+"gpu": "860M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 3 7440U",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 7540U",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 7545U",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 7 7445HS",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 8395F",
+"family": "Phoenix",
+"gpu": "",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 8400F",
+"family": "Phoenix",
+"gpu": "",
+"verdict": "none"
+},
+{
+"name": "Ryzen 3 8295GE",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 3 8300G",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 3 8300GE",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 3 8305G",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 3 8305GE",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 8495G",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 8495GE",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 8500G",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 8500GE",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 8505G",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 8505GE",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 3 8440U",
+"family": "Hawk Point",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 8540U",
+"family": "Hawk Point",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 7 8745H",
+"family": "Hawk Point",
+"gpu": "780M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 7 8745HS",
+"family": "Hawk Point",
+"gpu": "780M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 3 PRO 205",
+"family": "Hawk Point",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 3 PRO 210",
+"family": "Hawk Point",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 PRO 215",
+"family": "Hawk Point",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 PRO 216",
+"family": "Hawk Point",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 PRO 220",
+"family": "Hawk Point",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 7 PRO 217",
+"family": "Hawk Point",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 PRO 7540U",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 PRO 7545U",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 3 PRO 8295GE",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 3 PRO 8300G",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 3 PRO 8300GE",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 3 PRO 8305G",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 3 PRO 8305GE",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 PRO 8495G",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 PRO 8495GE",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 PRO 8500G",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 PRO 8500GE",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 PRO 8505G",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 PRO 8505GE",
+"family": "Phoenix",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen 5 PRO 8540U",
+"family": "Hawk Point",
+"gpu": "740M",
+"verdict": "none"
+},
+{
+"name": "Ryzen Z1",
+"family": "Ryzen Z1",
+"gpu": "",
+"verdict": "none"
+},
+{
+"name": "Ryzen Z1 Extreme",
+"family": "Ryzen Z1",
+"gpu": "",
+"verdict": "none"
+},
+{
+"name": "Ryzen Z2",
+"family": "Hawk Point",
+"gpu": "",
+"verdict": "none"
+},
+{
+"name": "Ryzen Z2 A",
+"family": "Van Gogh",
+"gpu": "",
+"verdict": "none"
+},
+{
+"name": "Ryzen Z2 Extreme",
+"family": "Strix Point",
+"gpu": "",
+"verdict": "none"
+},
+{
+"name": "Ryzen Z2 Go",
+"family": "Rembrandt",
+"gpu": "",
+"verdict": "none"
+}
+],
+"gpus": {
+"8065S": {
+"verdict": "same",
+"families": [
+"Gorgon Halo"
+],
+"except": []
+},
+"8060S": {
+"verdict": "yes",
+"families": [
+"Strix Halo"
+],
+"except": []
+},
+"8050S": {
+"verdict": "yes",
+"families": [
+"Strix Halo",
+"Gorgon Halo"
+],
+"except": []
+},
+"8040S": {
+"verdict": "yes",
+"families": [
+"Strix Halo"
+],
+"except": []
+},
+"890M": {
+"verdict": "yes",
+"families": [
+"Strix Point",
+"Gorgon Point"
+],
+"except": [
+"Ryzen Z2 Extreme"
+]
+},
+"880M": {
+"verdict": "yes",
+"families": [
+"Strix Point",
+"Gorgon Point"
+],
+"except": []
+},
+"860M": {
+"verdict": "yes",
+"families": [
+"Krackan Point",
+"Gorgon Point"
+],
+"except": [
+"Ryzen 7 449"
+]
+},
+"840M": {
+"verdict": "yes",
+"families": [
+"Krackan Point",
+"Gorgon Point"
+],
+"except": [
+"Ryzen 5 439"
+]
+},
+"820M": {
+"verdict": "yes",
+"families": [
+"Krackan Point"
+],
+"except": []
+},
+"780M": {
+"verdict": "old",
+"families": [
+"Hawk Point",
+"Phoenix"
+],
+"except": []
+},
+"760M": {
+"verdict": "old",
+"families": [
+"Hawk Point",
+"Phoenix"
+],
+"except": []
+},
+"740M": {
+"verdict": "none",
+"families": [
+"Hawk Point",
+"Phoenix"
+],
+"except": []
+},
+"680M": {
+"verdict": "none",
+"families": [
+"Rembrandt"
+],
+"except": []
+},
+"660M": {
+"verdict": "none",
+"families": [
+"Rembrandt"
+],
+"except": []
+},
+"610M": {
+"verdict": "none",
+"families": [
+"Dragon Range, Fire Range, Mendocino"
+],
+"except": []
+}
+},
+"pcs": [
+{
+"name": "Framework Desktop",
+"chips": [
+"Ryzen AI Max+ 395",
+"Ryzen AI Max 385",
+"Ryzen AI Max+ PRO 495"
+]
+},
+{
+"name": "GMKtec EVO-X2",
+"chips": [
+"Ryzen AI Max+ 395"
+]
+},
+{
+"name": "GMKtec EVO-X3",
+"chips": [
+"Ryzen AI Max+ 395"
+]
+},
+{
+"name": "Beelink GTR9 Pro",
+"chips": [
+"Ryzen AI Max+ 395",
+"Ryzen AI Max+ 495"
+]
+},
+{
+"name": "Bosgame M5",
+"chips": [
+"Ryzen AI Max+ 395"
+]
+},
+{
+"name": "Minisforum MS-S1 MAX",
+"chips": [
+"Ryzen AI Max+ 395",
+"Ryzen AI Max+ 495"
+]
+},
+{
+"name": "GEEKOM A9 Mega",
+"chips": [
+"Ryzen AI Max+ 395"
+]
+},
+{
+"name": "ACEMAGIC M1A Pro+",
+"chips": [
+"Ryzen AI Max+ 395"
+]
+},
+{
+"name": "NIMO Mini PC (Ryzen AI Max+ 395)",
+"chips": [
+"Ryzen AI Max+ 395"
+]
+},
+{
+"name": "HP Z2 Mini G1a",
+"chips": [
+"Ryzen AI Max+ PRO 395",
+"Ryzen AI Max PRO 390",
+"Ryzen AI Max PRO 385",
+"Ryzen AI Max PRO 380"
+]
+},
+{
+"name": "Corsair AI Workstation 300",
+"chips": [
+"Ryzen AI Max+ 395",
+"Ryzen AI Max 385"
+]
+},
+{
+"name": "AMD Ryzen AI Halo",
+"chips": [
+"Ryzen AI Max+ 395",
+"Ryzen AI Max+ PRO 495"
+]
+},
+{
+"name": "ZOTAC ZBOX MAGNUS EAMAX395C",
+"chips": [
+"Ryzen AI Max+ 395"
+]
+},
+{
+"name": "FEVM FA-EX9",
+"chips": [
+"Ryzen AI Max+ 395"
+]
+},
+{
+"name": "HP ZBook Ultra G1a 14",
+"chips": [
+"Ryzen AI Max+ PRO 395",
+"Ryzen AI Max PRO 390",
+"Ryzen AI Max PRO 385",
+"Ryzen AI Max PRO 380"
+]
+},
+{
+"name": "ASUS ROG Flow Z13 (2025)",
+"chips": [
+"Ryzen AI Max+ 395",
+"Ryzen AI Max 390"
+]
+},
+{
+"name": "ASUS ProArt PX13 (HN7306)",
+"chips": [
+"Ryzen AI Max+ 395",
+"Ryzen AI Max+ 388",
+"Ryzen AI 9 HX 370",
+"Ryzen AI 9 365"
+]
+},
+{
+"name": "ASUS TUF Gaming A14 (2026, FA401EA)",
+"chips": [
+"Ryzen AI Max+ 392",
+"Ryzen AI Max+ 388"
+]
+},
+{
+"name": "OneXPlayer Super X",
+"chips": [
+"Ryzen AI Max+ 395",
+"Ryzen AI Max 385"
+]
+},
+{
+"name": "GPD Win 5",
+"chips": [
+"Ryzen AI Max+ 395",
+"Ryzen AI Max 385"
+]
+},
+{
+"name": "OneXFly Apex",
+"chips": [
+"Ryzen AI Max+ 395",
+"Ryzen AI Max 385"
+]
+},
+{
+"name": "AYANEO NEXT II",
+"chips": [
+"Ryzen AI Max+ 395",
+"Ryzen AI Max 385"
+]
+},
+{
+"name": "GMKtec EVO-X5 Pro",
+"chips": [
+"Ryzen AI Max+ PRO 495"
+]
+},
+{
+"name": "Minisforum MS-S1 MAX-P495",
+"chips": [
+"Ryzen AI Max+ PRO 495",
+"Ryzen AI Max+ 495"
+]
+},
+{
+"name": "Bosgame M5 Max",
+"chips": [
+"Ryzen AI Max+ PRO 495"
+]
+},
+{
+"name": "ACEMAGIC F9A PRO 495",
+"chips": [
+"Ryzen AI Max+ PRO 495"
+]
+},
+{
+"name": "Lenovo ThinkCentre X Ultra",
+"chips": [
+"Ryzen AI Max+ 388",
+"Ryzen AI Max+ PRO 495"
+]
+},
+{
+"name": "Framework Laptop 13 (Ryzen AI 300)",
+"chips": [
+"Ryzen AI 9 HX 370",
+"Ryzen AI 7 350",
+"Ryzen AI 5 340"
+]
+},
+{
+"name": "Framework Laptop 16 (Ryzen AI 300)",
+"chips": [
+"Ryzen AI 9 HX 370",
+"Ryzen AI 7 350"
+]
+},
+{
+"name": "ASUS Zenbook S 16 (UM5606)",
+"chips": [
+"Ryzen AI 9 HX 370",
+"Ryzen AI 9 365",
+"Ryzen AI 7 350",
+"Ryzen AI 9 HX 470",
+"Ryzen AI 9 465",
+"Ryzen AI 7 445"
+]
+},
+{
+"name": "ASUS Zenbook 14 OLED (UM3406KA, UM3406GA)",
+"chips": [
+"Ryzen AI 7 350",
+"Ryzen AI 5 340",
+"Ryzen AI 7 445",
+"Ryzen AI 5 430"
+],
+"note": "The older UM3406HA has a Ryzen 7 8840HS. Artlite does not support that version."
+},
+{
+"name": "ASUS ProArt P16 (H7606)",
+"chips": [
+"Ryzen AI 9 HX 370"
+]
+},
+{
+"name": "ASUS ROG Zephyrus G14 (2025, GA403)",
+"chips": [
+"Ryzen AI 9 HX 370"
+],
+"note": "Also sold with a Ryzen 9 270. Artlite does not support that version."
+},
+{
+"name": "ASUS ROG Zephyrus G16 (2024, GA605)",
+"chips": [
+"Ryzen AI 9 HX 370"
+]
+},
+{
+"name": "ASUS TUF Gaming A16 (FA608)",
+"chips": [
+"Ryzen AI 9 HX 370"
+],
+"note": "Only the FA608W models. The other FA608 models have Ryzen 7 or Ryzen 9 chips without an XDNA 2 NPU, which Artlite does not support."
+},
+{
+"name": "Lenovo Yoga Pro 7 14 (Gen 10)",
+"chips": [
+"Ryzen AI 7 350",
+"Ryzen AI 9 365"
+]
+},
+{
+"name": "Lenovo IdeaPad Pro 5 14 (Gen 10, 14AKP10)",
+"chips": [
+"Ryzen AI 7 350",
+"Ryzen AI 5 340"
+]
+},
+{
+"name": "Lenovo ThinkPad T14s Gen 6 AMD",
+"chips": [
+"Ryzen AI 7 PRO 360",
+"Ryzen AI 7 PRO 350",
+"Ryzen AI 5 PRO 340"
+]
+},
+{
+"name": "HP OmniBook Ultra 14",
+"chips": [
+"Ryzen AI 9 HX 375",
+"Ryzen AI 9 365"
+]
+},
+{
+"name": "HP EliteBook X G1a 14",
+"chips": [
+"Ryzen AI 9 HX PRO 375",
+"Ryzen AI 7 PRO 360"
+]
+},
+{
+"name": "MSI Stealth A16 AI+",
+"chips": [
+"Ryzen AI 9 HX 370",
+"Ryzen AI 9 365"
+]
+},
+{
+"name": "Minisforum AI X1 Pro",
+"chips": [
+"Ryzen AI 9 HX 370",
+"Ryzen AI 9 HX 470"
+]
+},
+{
+"name": "GEEKOM A9 Max",
+"chips": [
+"Ryzen AI 9 HX 370",
+"Ryzen AI 9 HX 470"
+]
+},
+{
+"name": "GMKtec EVO-X1",
+"chips": [
+"Ryzen AI 9 HX 370"
+]
+},
+{
+"name": "Beelink SER9",
+"chips": [
+"Ryzen AI 9 HX 370"
+],
+"note": "SER9 models are also sold with a Ryzen AI 7 H 350 (supported) and a Ryzen 7 H 255 (not supported): check the processor."
+},
+{
+"name": "Beelink SER9 Max",
+"chips": [
+"Ryzen AI 7 H 350"
+],
+"note": "Also sold with a Ryzen 7 H 255, which has no NPU. Artlite does not support that version."
+},
+{
+"name": "Bosgame M6",
+"chips": [
+"Ryzen AI 9 HX 370"
+]
+},
+{
+"name": "PELADN HO5",
+"chips": [
+"Ryzen AI 9 HX 370"
+]
+},
+{
+"name": "Beelink SER10 MAX",
+"chips": [
+"Ryzen AI 9 HX 470"
+]
+},
+{
+"name": "GMKtec EVO-X1 Pro",
+"chips": [
+"Ryzen AI 9 HX 470"
+]
+},
+{
+"name": "GPD Win Mini 2025",
+"chips": [
+"Ryzen AI 9 HX 370",
+"Ryzen AI 9 365"
+],
+"note": "A Ryzen 7 8840U version is sold too. Artlite does not support that version."
+},
+{
+"name": "GPD Win 4 2025",
+"chips": [
+"Ryzen AI 9 HX 370"
+],
+"note": "A Ryzen 7 7840U or 8840U version is sold too. Artlite does not support that version."
+},
+{
+"name": "GPD Pocket 4",
+"chips": [
+"Ryzen AI 9 HX 370"
+],
+"note": "A Ryzen 7 8840U version is sold too. Artlite does not support that version."
+},
+{
+"name": "AYANEO 3",
+"chips": [
+"Ryzen AI 9 HX 370"
+],
+"note": "A Ryzen 7 8840U version is sold too. Artlite does not support that version."
+},
+{
+"name": "ROG Xbox Ally X",
+"chips": [
+"Ryzen AI Z2 Extreme"
+],
+"note": "The cheaper ROG Xbox Ally (without the X) has a Ryzen Z2 A and no NPU."
+}
+]
+}

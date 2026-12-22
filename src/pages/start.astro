@@ -1,0 +1,205 @@
+---
+/** From nothing to a chat: the PC, Artlite, a model, the first question. The facts: Artlite's docs/install.md. */
+import chatDark from '../assets/shots/server-dark.png'
+import chat from '../assets/shots/server.png'
+import Cmd from '../components/Cmd.astro'
+import Pick from '../components/Pick.astro'
+import Shot from '../components/Shot.astro'
+import Tabs from '../components/Tabs.astro'
+import TileIcon from '../components/TileIcon.astro'
+import { answer } from '../data/help'
+import Base from '../layouts/Base.astro'
+import { gb, kitFile, modelOf, type Model } from '../lib/catalog'
+import { guides, hueOfGuide } from '../lib/guides'
+import { downloadSize, downloads, pathOf } from '../lib/setup'
+import { SITE } from '../lib/site'
+import type { ArtName } from '../lib/tiles'
+
+const FIRST: { m: Model; label: string; why: string }[] = [
+  { m: modelOf('gemma-4-e4b'), label: 'Gemma 4 E4B', why: 'Quick, good at everyday questions, and at home on any PC with 16 GB of memory.' },
+  { m: modelOf('qwen4-35b-a3b'), label: 'Qwen4', why: 'Knows much more, looks at pictures and can think before it answers. For PCs with 24 GB of memory or more.' },
+  { m: modelOf('llama-3.2-1b'), label: 'Llama 3.2 1B', why: 'The smallest download, to see that everything works.' },
+]
+const kits = FIRST.map(({ m }) => { const k = kitFile(m.start), all = k.beside.map((e) => e.role); return { k, all, eyes: k.beside.find((e) => e.role === 'vision') } })
+const NEXT = ['chat', 'coding-agents', 'image-generation', 'transcription']
+const next = (await guides()).filter((g) => NEXT.includes(g.id))
+/** The first aid of help.ts that belongs to an installation. */
+const AID = ['no-accel0', 'permission', 'memlock', 'iommu', 'xrt-missing', 'xrt-core', 'first-start', 'timeout'].map(answer)
+---
+<Base title="Get started" description="Install Artlite on Linux or Windows 11, download a model and chat with it on the NPU of your Ryzen AI PC.">
+  <div class="wrap page">
+    <header>
+      <div class="say">
+        <h1>Get <em>started</em></h1>
+        <p class="lead">Four steps from an idle NPU to your first answer. You need a PC with <a href="/#check">an XDNA 2 NPU</a>, 16 GB of memory or more, and a terminal.</p>
+        <Pick group="os" names={['Linux', 'Windows 11']} label="Operating system" big />
+      </div>
+      <TileIcon name="down" width={300} play />
+    </header>
+
+    <ol class="steps">
+      <li id="prepare">
+        <div class="name"><h2>Get your PC <em>ready</em></h2><p>Once per PC.</p></div>
+        <div class="do" data-when="os=Linux">
+          <h3>Find the NPU</h3>
+          <p>Linux 6.14 and newer bring its driver along. This should list <code>accel0</code>:</p>
+          <Cmd code="ls /dev/accel" />
+          <h3>Give yourself access</h3>
+          <p>The NPU belongs to the group <code>render</code>, and a model needs more locked memory than Linux allows by default. These two lines settle both. Log out and in again afterwards.</p>
+          <Cmd code={`sudo usermod -aG render $USER
+printf '* soft memlock unlimited\\n* hard memlock unlimited\\n' | sudo tee /etc/security/limits.d/99-memlock.conf`} />
+          <h3>Get the tools</h3>
+          <p>Artlite is built on your PC. That takes a recent C++ compiler (GCC 14 or Clang 19), CMake, libdrm and <a href="https://docs.astral.sh/uv/">uv</a>, which brings Python and everything else.</p>
+          <Tabs tabs={['Ubuntu 26.04', 'Ubuntu 24.04', 'Fedora', 'Arch', 'NixOS']} sync="distro" label="Distribution">
+            <Cmd slot="a" code={`sudo apt install git g++ cmake pkg-config libdrm-dev curl
+curl -LsSf https://astral.sh/uv/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"`} />
+            <Fragment slot="b">
+              <Cmd code={`sudo apt install git g++-14 cmake pkg-config libdrm-dev curl
+curl -LsSf https://astral.sh/uv/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+export CC=gcc-14 CXX=g++-14`} />
+              <p class="hint">The last line picks the newer compiler. Run it in the terminal that builds Artlite.</p>
+            </Fragment>
+            <Cmd slot="c" code={`sudo dnf install git gcc-c++ cmake libdrm-devel uv\nuv python install 3.14`} />
+            <Cmd slot="d" code="sudo pacman -S --needed git gcc cmake pkgconf libdrm uv" />
+            <Fragment slot="e">
+              <p>Skip the two lines above. On NixOS, <a href={`${SITE.docs}docs/install.md#nixos`}>your system’s configuration</a> sets the group, the locked memory and nix-ld. The tools are in Artlite’s <code>flake.nix</code>: run <code>nix develop</code> after the first line of step 2, and again in every new terminal.</p>
+            </Fragment>
+          </Tabs>
+        </div>
+        <div class="do" data-when="os=Windows 11">
+          <h3>Find the NPU</h3>
+          <p>Open the Task Manager, then Performance, then NPU. Its driver should be version 32.0.203.304 or newer. A newer one comes with AMD’s software or from the maker of your PC.</p>
+          <h3>Get the tools</h3>
+          <p>Artlite is built on your PC. In PowerShell, these lines install Git, CMake, uv and Microsoft’s C++ compiler. The last one allows PowerShell to run scripts, which Artlite’s environment needs. Open a new window afterwards.</p>
+          <Cmd lang="powershell" code={`winget install Git.Git
+winget install Kitware.CMake
+winget install astral-sh.uv
+winget install Microsoft.VisualStudio.2022.BuildTools --override "--passive --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned -Force`} />
+          <h3>Get AMD’s XRT</h3>
+          <p>On Windows, Artlite reaches the NPU through XRT. This puts its developer files in <code>C:\Xilinx\XRT</code>.</p>
+          <Cmd lang="powershell" code={`curl.exe -Lo xrt.zip https://github.com/Xilinx/XRT/releases/download/2.21.75/xrt_windows_sdk.zip
+tar -xf xrt.zip
+mkdir C:\\Xilinx -Force
+move xrt_sdk\\xrt C:\\Xilinx\\XRT`} />
+        </div>
+      </li>
+
+      <li id="install">
+        <div class="name"><h2>Build <em>Artlite</em></h2><p>The last line also fetches the compilers for the NPU, which take more than a gigabyte.</p></div>
+        <div class="do">
+          <div data-when="os=Linux" class="do">
+            <Cmd code={`git clone https://github.com/artlite-project/artlite && cd artlite
+uv venv --managed-python && source .venv/bin/activate
+uv sync --no-dev`} />
+            <p class="hint">Artlite lives in this folder. In every new terminal, go there and run <code>source .venv/bin/activate</code> first.</p>
+          </div>
+          <div data-when="os=Windows 11" class="do">
+            <Cmd lang="powershell" code={`git clone https://github.com/artlite-project/artlite; cd artlite
+uv venv --managed-python; .venv\\Scripts\\activate
+$env:XILINX_XRT = "C:\\Xilinx\\XRT"
+uv sync --no-dev
+Remove-Item Env:XILINX_XRT`} />
+            <p class="hint">Artlite lives in this folder. In every new terminal, go there and run <code>.venv\Scripts\activate</code> first.</p>
+          </div>
+        </div>
+      </li>
+
+      <li id="model">
+        <div class="name"><h2>Download <em>a model</em></h2><p>One is enough to begin with. <a href="/models/">All models</a></p></div>
+        <div class="do">
+          <Pick group="first" names={FIRST.map((f) => f.label)} label="Model" />
+          {FIRST.map(({ m, label, why }, i) => (
+            <div class="do" data-when={`first=${label}`}>
+              <p>{why}</p>
+              {downloads(kits[i]!.k, kits[i]!.all).map((code) => <Cmd {code} />)}
+              <p class="hint">{gb(downloadSize(kits[i]!.k, kits[i]!.all))} to download. <a href={`/models/${m.slug}/`}>More about {m.name}</a></p>
+            </div>
+          ))}
+        </div>
+      </li>
+
+      <li id="hello">
+        <div class="name"><h2>Say <em>hello</em></h2><p>The first start makes the programs for your model, which takes from a few seconds to a few minutes. After that it is quick.</p></div>
+        <div class="do">
+          {FIRST.map(({ label }, i) => { const { k, eyes } = kits[i]!; return <div data-when={`first=${label}`}><Cmd code={`artlite-server -m ${pathOf(k)}${eyes ? ` --mmproj ${eyes.repo}/${eyes.file}` : ''}`} /></div> })}
+          <p>Wait for the line with <code>ready:</code>, then open <a href="http://127.0.0.1:8080">127.0.0.1:8080</a> in your browser. Ctrl+C in the terminal stops the server.</p>
+          <Shot light={chat} dark={chatDark} alt="The web chat: asked whether 391 is a prime number, Gemma 4 answers that it is 17 × 23" />
+          <p>Rather stay in the terminal? Ask there:</p>
+          {FIRST.map(({ label }, i) => <div data-when={`first=${label}`}><Cmd code={`artlite-cli -m ${pathOf(kits[i]!.k)} -p "Why is the sky blue?"`} /></div>)}
+        </div>
+      </li>
+    </ol>
+
+    <section class="next" data-pagefind-ignore id="next">
+      <h2>And <em>now?</em></h2>
+      <ul>
+        {next.map((g) => <li><a class="tint" href={`/guides/${g.id}/`} style={`--h:${hueOfGuide(g)}`}><TileIcon name={g.data.icon as ArtName} hue={hueOfGuide(g)} width={92} /><b>{g.data.nav}</b><span>{g.data.description}</span></a></li>)}
+      </ul>
+      <p><a class="more" href="/guides/">All guides</a></p>
+    </section>
+
+    <section class="two">
+      <div id="trouble">
+        <h2>If it does <em>not work</em></h2>
+        <div class="list">
+          {AID.map((x) => <details data-when={x.os && `os=${x.os}`}><summary>{x.q}</summary><p set:html={x.a} /></details>)}
+        </div>
+        <p><a class="more" href="/help/">More answers</a></p>
+      </div>
+      <div id="update">
+        <h2>Stay <em>up to date</em></h2>
+        <p>New models and more speed arrive often. In Artlite’s folder, with the environment active:</p>
+        <div data-when="os=Linux"><Cmd code={`git pull
+uv sync --no-dev`} /></div>
+        <div data-when="os=Windows 11"><Cmd lang="powershell" code={`git pull
+$env:XILINX_XRT = "C:\\Xilinx\\XRT"
+uv sync --no-dev
+Remove-Item Env:XILINX_XRT`} /></div>
+        <p>To remove it, delete three folders: Artlite’s own, <code>~/.cache/artlite</code> with the programs it made, and <code>~/.artlite</code> with your models.</p>
+      </div>
+    </section>
+  </div>
+</Base>
+<style>
+  .page { padding-block: clamp(20px, 3.4vw, 52px) var(--band); display: grid; gap: clamp(56px, 7vw, 104px); }
+  .page > * { min-width: 0; }
+  header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px clamp(28px, 5vw, 80px); align-items: center; }
+  .say { display: grid; gap: 20px; }
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: clamp(52px, 6vw, 88px); }
+  .steps > li { counter-increment: s; display: grid; grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr); gap: 24px clamp(28px, 5vw, 80px); align-items: start; }
+  .name { display: grid; gap: 12px; position: sticky; top: 104px; }
+  .name::before { content: counter(s); font-weight: 100; font-size: clamp(4rem, 3rem + 4vw, 7rem); line-height: 0.78; letter-spacing: -0.05em; color: var(--c-artlite); }
+  .name h2 { font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem); }
+  .name p { color: var(--ink-2); max-width: 24em; }
+  .do { display: grid; gap: 16px; min-width: 0; }
+  .do h3 { font-size: 1.35rem; margin-top: 18px; }
+  .do > h3:first-child { margin-top: 0; }
+  .hint { font-size: var(--t-small); color: var(--ink-2); }
+
+  .next { display: grid; gap: 26px; }
+  .next ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 14px; }
+  .next li a { display: grid; gap: 6px; height: 100%; align-content: start; padding: 22px; border-radius: var(--r-l); }
+  .next b { margin-top: 14px; font-size: 1.2rem; font-weight: 740; letter-spacing: -0.02em; }
+  .next span { font-size: var(--t-small); line-height: 1.45; color: var(--ink-2); }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 56px clamp(40px, 7vw, 104px); align-items: start; }
+  .two > div { display: grid; gap: 18px; min-width: 0; }
+  .two h2 { font-size: clamp(1.75rem, 1.45rem + 1.2vw, 2.3rem); }
+  .two p { color: var(--ink-2); }
+  details { border-bottom: 1px solid var(--line); }
+  .list { border-top: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 13px 0; font-weight: 640; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; flex: none; width: 9px; height: 9px; margin: 7px 4px 0 0; border: solid var(--ink-3); border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate 0.2s; }
+  details[open] summary::after { rotate: 225deg; margin-top: 11px; }
+  details p { padding: 0 32px 16px 0; font-size: var(--t-small); line-height: 1.55; }
+  @media (max-width: 900px) {
+    .steps > li { grid-template-columns: minmax(0, 1fr); }
+    .name { position: static; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; align-items: center; }
+    .name::before { grid-row: span 2; align-self: start; }
+  }
+  @media (max-width: 700px) { header { grid-template-columns: minmax(0, 1fr); } header > :global(svg) { width: 148px; order: -1; } }
+</style>

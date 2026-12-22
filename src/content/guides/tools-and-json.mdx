@@ -1,0 +1,166 @@
+---
+title: Answers your *program can read*
+nav: Tools and JSON
+description: Get answers as JSON in the exact shape you set, and let the model call your own Python functions. It works with OpenAI’s Python package, on your PC.
+icon: shape
+hue: 200
+group: tune
+order: 2
+next: [decisions, coding-agents, thinking]
+---
+
+A program cannot do much with a friendly paragraph. Artlite can give it JSON in the shape you set. It can also let the model call functions that you wrote, to look something up or to do something.
+
+We asked Gemma 4 E4B "What's the weather and the local time in Tokyo and in Lima?" and gave it two functions, one for the weather and one for the time. It asked for all four results at once, in 1.2 seconds.
+
+## Set up
+
+<Model slug="gemma-4-e4b" why="Small and good at calling functions. The examples use it." task="code" />
+
+For longer jobs with many steps, take [Qwen3.6 35B-A3B](/models/qwen3.6-35b-a3b/). It is best on a PC with 32 GB of memory.
+
+<Get model="gemma-4-e4b" />
+
+Start the <Term is="server">server</Term> and leave it running:
+
+```bash
+artlite-server -m ggml-org/gemma-4-E4B-it-GGUF/gemma-4-E4B-it-Q4_0.gguf
+```
+
+The first start prepares the model for your NPU, which takes from a few seconds to a few minutes. Wait until the window says `ready`.
+
+Open a second window with Artlite's environment active, and install OpenAI's Python package. The examples use it to talk to your own server. Nothing goes to OpenAI.
+
+```bash
+uv pip install openai
+```
+
+## Get JSON in your shape
+
+You describe the shape with a JSON schema: which fields there are, and what type each one has. Artlite then lets the model write only text that fits. Save this as `booking.py` and run it with `python booking.py`:
+
+```python
+import json
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key="none")
+
+schema = {"type": "object",
+          "properties": {"name": {"type": "string"},
+                         "date": {"type": "string"},
+                         "people": {"type": "integer"}},
+          "required": ["name", "date", "people"]}
+messages = [{"role": "user", "content":
+             "Give the name, date and number of people of this booking as JSON: "
+             "Hi, it's Ana, a table for four on 3 March please."}]
+
+reply = client.chat.completions.create(
+    model="local", messages=messages,
+    response_format={"type": "json_schema",
+                     "json_schema": {"name": "booking", "schema": schema}})
+print(json.loads(reply.choices[0].message.content))
+```
+
+The answer is the JSON alone, with the fields in your order. The shape is always right. The content can still be wrong, so check what matters.
+
+The model does not see the schema, so say in your message which fields you want.
+
+If you prefer Python classes, add these lines to the end:
+
+```python
+from pydantic import BaseModel
+
+class Booking(BaseModel):
+    name: str
+    date: str
+    people: int
+
+reply = client.chat.completions.parse(
+    model="local", messages=messages, response_format=Booking)
+print(reply.choices[0].message.parsed)
+```
+
+For harder questions, start the server with `-rea on`. The model then <Term is="thinking">thinks</Term> freely first and writes the JSON after that. Its thoughts arrive separately, in `reasoning_content`.
+
+### Other shapes
+
+For an answer that is not JSON, replace `response_format=...` with `extra_body={"structured_outputs": ...}` and one of these values:
+
+| You want | Value |
+|---|---|
+| One of a few texts | `{"choice": ["yes", "no"]}` |
+| A pattern, here a date | `{"regex": "[0-9]{4}-[0-9]{2}-[0-9]{2}"}` |
+
+The answer is then plain text. In the last line of the program, print it without `json.loads`.
+
+To get the chance of each choice as a number, see [decisions](/guides/decisions/).
+
+## Let the model call your functions
+
+You send a list of your functions, called "tools", with your question. The model answers with the name of a function and its arguments. Your program runs the function and sends back the result, and the model writes its answer from that. Save this as `weather.py` and run it with `python weather.py`:
+
+```python
+import json
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key="none")
+
+def get_weather(city):  # your own code goes here
+    return {"city": city, "forecast": "light rain", "high_c": 14}
+
+functions = {"get_weather": get_weather}
+tools = [{"type": "function", "function": {
+    "name": "get_weather",
+    "description": "Tomorrow's weather forecast for a city",
+    "parameters": {"type": "object",
+                   "properties": {"city": {"type": "string"}},
+                   "required": ["city"]}}}]
+messages = [{"role": "user", "content": "What will the weather be like in Paris tomorrow?"}]
+
+while True:
+    reply = client.chat.completions.create(
+        model="local", messages=messages, tools=tools)
+    message = reply.choices[0].message
+    if not message.tool_calls:
+        break
+    messages.append(message)
+    for call in message.tool_calls:  # there can be several at once
+        function = functions[call.function.name]
+        result = function(**json.loads(call.function.arguments))
+        messages.append({"role": "tool", "tool_call_id": call.id,
+                         "content": json.dumps(result)})
+
+print(message.content)
+```
+
+We gave Qwen4 35B-A3B the same question and a function that returns the same forecast. It called the function and then answered:
+
+<Say you>What will the weather be like in Paris tomorrow?</Say>
+
+<Say who="Qwen4 35B-A3B" took="3.4 seconds for both steps">The weather forecast for Paris tomorrow is light rain with a high of 14°C.</Say>
+
+A call always names one of your functions, and its arguments have the types you gave. The model decides whether to call at all. To force a call, add `tool_choice="required"` to the first request only. With it in every request, the model can never stop calling and write its answer.
+
+On 150 function-calling tests, Gemma 4 E4B made the right call 134 times and Qwen3.6 35B-A3B 131 times. [LFM3 1.7B](/models/lfm3-1.7b/), which needs only about 2.5 GB of memory, made 140.
+
+<Note kind="warn" title="Check before you act">
+A well-formed call can still be the wrong one. Before your program deletes, sends or pays anything, check the arguments or ask the person.
+</Note>
+
+## Use another package
+
+JSON schemas and functions also work through OpenAI's Responses API and Anthropic's Messages API, with the Python packages of both companies. For Anthropic's, the address is `http://127.0.0.1:8080`, without the `/v1`. The [server's documentation](https://github.com/artlite-project/artlite/blob/main/docs/server.md#structured-output) lists every field, and also grammars, for shapes that a schema cannot describe.
+
+## When something goes wrong
+
+### The JSON stops in the middle
+
+The answer reached your `max_tokens` limit, and `finish_reason` says `length`. Raise the limit or leave it out.
+
+### Error 400 names a word from your schema
+
+Artlite cannot hold the answer to that rule. Remove the rule, or put `"strict": False` next to `"schema"` to have it skipped.
+
+### The model never calls a function
+
+Say more clearly in the function's `description` what it is for. Qwen3 0.6B ignores functions altogether, so take another model.

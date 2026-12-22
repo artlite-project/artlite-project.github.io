@@ -1,0 +1,78 @@
+---
+/** Questions and answers, errors by their message, and the words a newcomer meets. */
+import Sift from '../components/Sift.astro'
+import { WORDS } from '../data/glossary'
+import { HELP } from '../data/help'
+import Base from '../layouts/Base.astro'
+import { SITE } from '../lib/site'
+---
+<Base title="Help" description="Answers to common questions about Artlite, what its errors mean and how to fix them, and the words of local AI in plain English.">
+  <div class="wrap page">
+    <header>
+      <h1>How can we <em>help?</em></h1>
+      <Sift target="#answers" label="Search the answers" placeholder="Describe it, or paste the error" />
+    </header>
+
+    <div id="answers">
+      {HELP.map((t) => (
+        <section id={t.id} data-group>
+          <h2>{t.name}</h2>
+          <div class="list">
+            {t.items.map((x) => (
+              <details data-item={x.os ?? ''}>
+                <summary><h3 id={x.id}>{x.q}</h3>{x.os && <small>{x.os}</small>}</summary>
+                <p set:html={x.a} />
+              </details>
+            ))}
+          </div>
+        </section>
+      ))}
+      <p class="none" data-sift-none hidden>Nothing here fits. Try fewer words, or ask people: the links are below.</p>
+    </div>
+
+    <section class="ask">
+      <h2>Ask <em>people</em></h2>
+      <ul>
+        <li><a href={`${SITE.repo}/issues`}><b>Something is broken</b><span>Open an issue on GitHub. Say which PC, system and model you have, and paste the error.</span></a></li>
+        <li><a href={`${SITE.repo}/discussions`}><b>I have a question or an idea</b><span>Start a discussion on GitHub.</span></a></li>
+        <li><a href={`${SITE.repo}/issues/5`}><b>It works, and this is how fast</b><span>Share your speeds. Results from other PCs help everyone.</span></a></li>
+      </ul>
+    </section>
+
+    <section class="words" id="words">
+      <h2>Words, <em>in plain English</em></h2>
+      <dl>{Object.values(WORDS).map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+    </section>
+  </div>
+</Base>
+<style>
+  .page { padding-block: clamp(20px, 3.4vw, 52px) var(--band); display: grid; gap: clamp(56px, 7vw, 104px); }
+  .page > * { min-width: 0; }
+  header { display: grid; gap: 28px; }
+  #answers { display: grid; gap: clamp(40px, 5vw, 68px); }
+  #answers > section { display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); gap: 12px clamp(28px, 5vw, 80px); align-items: start; }
+  section > h2 { font-size: clamp(1.75rem, 1.45rem + 1.2vw, 2.3rem); }
+  #answers h2 { position: sticky; top: 104px; }
+  details { border-bottom: 1px solid var(--line); }
+  details:first-child { border-top: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 15px 0; list-style: none; display: flex; align-items: baseline; gap: 12px; }
+  summary h3 { font-weight: 640; font-size: 1.125rem; line-height: 1.35; letter-spacing: -0.005em; font-variation-settings: 'FLAR' 0; scroll-margin-top: 130px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; flex: none; align-self: start; width: 10px; height: 10px; margin: 6px 5px 0 auto; border: solid var(--ink-3); border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate 0.2s; }
+  details[open] summary::after { rotate: 225deg; margin-top: 11px; }
+  summary:hover { color: var(--accent); }
+  small { font-size: var(--t-tiny); font-weight: 500; color: var(--ink-3); white-space: nowrap; }
+  details p { padding: 0 44px 20px 0; color: var(--ink-2); max-width: 44em; }
+  .none { font-size: var(--t-lead); color: var(--ink-2); }
+  .ask, .words { display: grid; gap: 30px; }
+  .ask ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 0 40px; }
+  .ask a { display: grid; gap: 4px; height: 100%; align-content: start; padding: 18px 0; border-top: 1.5px solid var(--line-strong); color: inherit; text-decoration: none; }
+  .ask b { font-size: 1.1875rem; font-weight: 720; letter-spacing: -0.015em; color: var(--accent); }
+  .ask a:hover b { text-decoration: underline; text-underline-offset: 0.18em; }
+  .ask span { color: var(--ink-2); font-size: var(--t-small); }
+  dl { columns: 3 19rem; column-gap: clamp(28px, 4vw, 64px); }
+  dl > div { break-inside: avoid; padding-bottom: 24px; }
+  dt { font-weight: 720; font-size: 1.125rem; letter-spacing: -0.01em; }
+  dd { color: var(--ink-2); font-size: var(--t-small); line-height: 1.55; margin-top: 3px; }
+  @media (max-width: 900px) { #answers > section { grid-template-columns: minmax(0, 1fr); } #answers h2 { position: static; } }
+</style>

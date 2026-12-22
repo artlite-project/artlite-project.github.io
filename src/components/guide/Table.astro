@@ -1,0 +1,6 @@
+---
+/** A guide's table: named after its columns, scrolls by itself, an empty corner is no header. */
+const html = (await Astro.slots.render('default')).replace(/<th([^>]*)>\s*<\/th>/g, '<td$1></td>')
+const columns = [...html.matchAll(/<th[^>]*>(.*?)<\/th>/gs)].map((m) => m[1]!.replace(/<[^>]+>/g, '').trim())
+---
+<div class="table" tabindex="0" role="region" aria-label={`Table: ${columns.join(', ')}`}><table set:html={html} /></div>

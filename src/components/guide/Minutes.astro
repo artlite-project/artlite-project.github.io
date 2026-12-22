@@ -1,0 +1,12 @@
+---
+/** The transcript of a conversation between three people, playing along with its recording. */
+import Transcript from '../Transcript.svelte'
+---
+<div class="tint box">
+  <Transcript client:visible limit={10} />
+  <p>Three people reading aloud, from <a href="https://www.openslr.org/12">LibriSpeech</a> (CC BY 4.0)</p>
+</div>
+<style>
+  .box { --h: var(--h-listen); display: grid; gap: 16px; padding: clamp(18px, 3vw, 28px); border-radius: var(--r); --off: oklch(var(--tint-off-l) var(--tint-off-c) var(--h)); }
+  p { font-size: var(--t-tiny); color: var(--ink-3); }
+</style>

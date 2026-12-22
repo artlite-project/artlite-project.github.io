@@ -1,0 +1,164 @@
+---
+title: Let an agent *write the code*
+nav: Coding agents
+description: Claude Code, Codex and opencode can work with a model that runs on your own NPU, on your own files, with no bill at the end.
+icon: code
+group: do
+order: 2
+next: [thinking, tools-and-json, memory]
+---
+
+A coding agent reads your files, changes them and runs your tests. A language model tells it what to do next, and with Artlite that model runs on your NPU.
+
+We gave Claude Code, Codex and opencode a Python package with a failing test. Each of them found the bug, fixed it and ran the tests again. Codex needed 3 minutes and 47 seconds.
+
+## The model to use
+
+<Model slug="qwen3.6-35b-a3b" why="The one that Claude Code, Codex and opencode each finished a whole task with." task="code" />
+
+A PC with 32 GB of memory holds it whole. With 24 GB, a part of it stays on the disk and it writes more slowly. Take Occamy 1.0 there, the same model trained further for agents, in a smaller file.
+
+<Model slug="occamy-1.0" why="Smaller, and tuned for work with tools." task="code" />
+
+<Get model="qwen3.6-35b-a3b" with={['drafter']} />
+
+## Start the server
+
+```bash
+artlite-server -m lmstudio-community/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-Q4_K_M.gguf -rea on -c 131072
+```
+
+`-rea on` lets the model <Term is="thinking">think</Term> before every step. `-c 131072` gives it room for a long job: agents send 7,000 to 12,000 <Term is="token">tokens</Term> of instructions before your first word, and one task can outgrow the 32,768 tokens you get without it.
+
+Leave the server running in its window and open a second one for the agent.
+
+## Connect your agent
+
+<Tabs tabs={['Claude Code', 'Codex', 'opencode', 'Another one']} sync="agent" label="Coding agent">
+<Fragment slot="a">
+
+Go to your project's folder and start Claude Code with two settings in front:
+
+```bash
+ANTHROPIC_BASE_URL=http://127.0.0.1:8080 ANTHROPIC_AUTH_TOKEN=none claude
+```
+
+In PowerShell on Windows:
+
+```powershell
+$env:ANTHROPIC_BASE_URL = "http://127.0.0.1:8080"; $env:ANTHROPIC_AUTH_TOKEN = "none"
+claude
+```
+
+A plain `claude` in a new terminal window goes back to Anthropic's own models.
+
+</Fragment>
+<Fragment slot="b">
+
+Try it once from your project's folder. In PowerShell, use the file below instead.
+
+```bash
+codex -m qwen3.6-35b-a3b -c model_provider=artlite -c 'model_providers.artlite={name="artlite", base_url="http://127.0.0.1:8080/v1", wire_api="responses"}'
+```
+
+To keep it, put the same settings into `~/.codex/config.toml`:
+
+```toml
+model = "qwen3.6-35b-a3b"
+model_provider = "artlite"
+
+[model_providers.artlite]
+name = "artlite"
+base_url = "http://127.0.0.1:8080/v1"
+wire_api = "responses"
+```
+
+Keep the model's name as it is here. For the names of OpenAI's own models, Codex sends a tool that other models cannot use.
+
+</Fragment>
+<Fragment slot="c">
+
+Put this into `~/.config/opencode/opencode.json` and start `opencode` in your project's folder:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "artlite": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Artlite",
+      "options": {"baseURL": "http://127.0.0.1:8080/v1", "timeout": false},
+      "models": {
+        "qwen3.6-35b-a3b": {"name": "Qwen3.6 35B-A3B", "tool_call": true, "reasoning": true,
+                            "limit": {"context": 131072, "output": 32768}},
+        "title": {"id": "qwen3.6-35b-a3b", "name": "Titles", "tool_call": false, "reasoning": false,
+                  "options": {"chat_template_kwargs": {"enable_thinking": false}}}
+      }
+    }
+  },
+  "model": "artlite/qwen3.6-35b-a3b",
+  "small_model": "artlite/title"
+}
+```
+
+Two lines matter most. `"timeout": false` lets a step take longer than five minutes. The second model, `title`, names your sessions without thinking about it first, which saves minutes at every start.
+
+</Fragment>
+<Fragment slot="d">
+
+Most agents have a setting for an "OpenAI-compatible" provider. Give it this:
+
+| Setting | Value |
+|---|---|
+| Base URL | `http://127.0.0.1:8080/v1` |
+| API key | anything, for example `none` |
+| Model | any name |
+
+An agent made for Anthropic's API takes `http://127.0.0.1:8080` instead, without the `/v1`.
+
+</Fragment>
+</Tabs>
+
+## What to expect
+
+The first step is the slowest. The agent sends all its instructions, and the NPU reads 8,000 tokens in a little over 4 seconds. After that the server remembers them and reads only what is new.
+
+Then the model writes about 36 tokens a second, and about 30 once the conversation is long. Most of what it writes is thinking, so that is where the time goes.
+
+<Say you>The test suite fails: python -m pytest tests/test_metadata.py. Find the bug in the package and fix it (do not change the tests). Run the tests to confirm.</Say>
+
+<Say who="Qwen3.6 35B-A3B in Codex" took="3 min 47 s, 9 requests">“This checked the set size before removing `"basename"`, so a part with only `{"basename"}` would still pass, get its basename stripped, and the loop would continue.”</Say>
+
+## Make it quicker
+
+Let it think less. Every agent has a setting for that:
+
+| Agent | Less thinking | None at all |
+|---|---|---|
+| Claude Code | `claude --effort low` | `CLAUDE_CODE_DISABLE_THINKING=1` in front of `claude` |
+| Codex | add `-c model_reasoning_effort=low` | add `-c model_reasoning_effort=none` |
+| opencode | `"reasoningEffort": "low"` in the model's `options` | start the server with `-rea off` |
+
+`low` allows about 1,000 tokens of thought before every answer.
+
+## When something goes wrong
+
+### It says that the prompt is too long
+
+The conversation has outgrown its room. Start the server with a larger `-c`, or start a new session in the agent. Claude Code notices by itself and shortens the conversation.
+
+### opencode stops after five minutes
+
+The line `"timeout": false` is missing in its settings.
+
+### The first answer in opencode takes minutes
+
+The model is thinking about a title for the session. Add the `title` model and the `small_model` line from the settings above.
+
+### Codex reports an error at once
+
+Look at the model's name. It has to be one that Codex does not know, such as `qwen3.6-35b-a3b`.
+
+<Note kind="warn" title="An agent runs commands on your PC">
+That is true for every model, in the cloud or at home. Let it ask before it runs something, and keep your project under version control so that you can undo what it did.
+</Note>

@@ -1,0 +1,33 @@
+{
+  "name": "artlite-website",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist --silent",
+    "preview": "astro preview",
+    "check": "node scripts/check-site.mjs",
+    "types": "astro check --minimumSeverity warning && svelte-check --threshold error",
+    "data": "node scripts/sync-data.mjs",
+    "og": "node scripts/og.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/svelte": "^9.1.7",
+    "@fontsource-variable/commissioner": "^5.3.1",
+    "@fontsource-variable/reddit-mono": "^5.3.1",
+    "astro": "^7.5.3",
+    "pagefind": "^1.6.0",
+    "sharp": "^0.35.6",
+    "svelte": "^5.63.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "svelte-check": "^4.8.2",
+    "typescript": "^6.0.3"
+  }
+}

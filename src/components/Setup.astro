@@ -1,0 +1,60 @@
+---
+/** Three steps from nothing to a chat in the browser. */
+import chatDark from '../assets/shots/server-dark.png'
+import chat from '../assets/shots/server.png'
+import { gb, kitFile, modelOf } from '../lib/catalog'
+import { downloadSize, downloads, pathOf } from '../lib/setup'
+import Cmd from './Cmd.astro'
+import Shot from './Shot.astro'
+import Tabs from './Tabs.astro'
+const m = modelOf('gemma-4-e4b'), kit = kitFile(m.start), all = kit.beside.map((e) => e.role)
+---
+<ol class="steps">
+  <li>
+    <div class="say">
+      <h3>Install</h3>
+      <p>Artlite builds itself from source with Git, CMake, a C++ compiler and <a href="https://docs.astral.sh/uv/">uv</a>, on Windows also with AMD’s XRT. The full guide gets them for you. On Linux, do <a href="/start/#prepare">its first step</a> before you begin. It gives you access to the NPU.</p>
+      <p><a class="more" href="/start/">The full guide</a></p>
+    </div>
+    <div class="do">
+      <Tabs tabs={['Linux', 'Windows 11']} sync="os" label="Operating system">
+        <Cmd slot="a" code={`git clone https://github.com/artlite-project/artlite && cd artlite
+uv venv --managed-python && source .venv/bin/activate
+uv sync --no-dev`} />
+        <Cmd slot="b" lang="powershell" code={`git clone https://github.com/artlite-project/artlite; cd artlite
+uv venv --managed-python; .venv\\Scripts\\activate
+$env:XILINX_XRT = "C:\\Xilinx\\XRT"
+uv sync --no-dev
+Remove-Item Env:XILINX_XRT`} />
+      </Tabs>
+    </div>
+  </li>
+  <li>
+    <div class="say">
+      <h3>Download a model</h3>
+      <p>{m.name} is a good first one: {gb(downloadSize(kit, all))}, quick, and at home on any Ryzen AI PC.</p>
+      <p><a class="more" href="/models/">Pick another</a></p>
+    </div>
+    <div class="do">{downloads(kit, all).map((code) => <Cmd {code} />)}</div>
+  </li>
+  <li>
+    <div class="say">
+      <h3>Say hello</h3>
+      <p>Start the server and open <a href="http://127.0.0.1:8080">127.0.0.1:8080</a>. The first start prepares the model for your NPU, which takes from a few seconds to a few minutes. After that it is quick.</p>
+    </div>
+    <div class="do">
+      <Cmd code={`artlite-server -m ${pathOf(kit)}`} />
+      <Shot light={chat} dark={chatDark} alt="The web chat: asked whether 391 is a prime number, Gemma 4 answers that it is 17 × 23" />
+    </div>
+  </li>
+</ol>
+<style>
+  .steps { list-style: none; counter-reset: s; display: grid; gap: clamp(40px, 5vw, 72px); }
+  .steps > li { counter-increment: s; display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); gap: 20px clamp(28px, 5vw, 80px); align-items: start; }
+  .say { display: grid; gap: 12px; }
+  h3 { display: flex; align-items: baseline; gap: 0.5em; font-size: clamp(1.6rem, 1.3rem + 1.1vw, 2.15rem); }
+  h3::before { content: counter(s); font-weight: 100; font-size: 1.6em; line-height: 0.8; letter-spacing: -0.04em; color: var(--c-artlite); }
+  .say p { color: var(--ink-2); max-width: 34em; }
+  .do { display: grid; gap: 22px; min-width: 0; }
+  @media (max-width: 860px) { .steps > li { grid-template-columns: minmax(0, 1fr); } }
+</style>

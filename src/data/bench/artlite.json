@@ -1,0 +1,314 @@
+{
+  "runtime": "Artlite",
+  "about": "Artlite's measured models; docs/charts.py draws docs/images/charts from this file and the other runtimes' files. Keys of ttft_s / prefill_tps / decode_tps are prompt lengths in tokens; image_ttft_s holds per vision encoder (an mmproj file, or how the image is sized) and image the time to the first token of an image prompt (image_prompts: per chart the question, the encoders, the images). How to measure a model: the artlite-bench skill; the file each row measured (Hugging Face repository, file, sha256), the test system and the toolchain: docs/methodology.md.",
+  "machine": "Ryzen AI Max+ 395 (Strix Halo, XDNA 2 NPU)",
+  "method": {
+    "ttft_s": "artlite-bench -p 1024,8192,32768,65536 -n 0: avg_ns of pp<n> (the prompt's chunks and the last token's logits)",
+    "prefill_tps": "the same run: avg_ts",
+    "decode_tps": "artlite-cli -n 256 --greedy --no-lookup on a Paul Graham essays prompt of 1023 / 32767 tokens",
+    "mtp": "decode with the model's drafter, at the best tokens per step S for that length",
+    "image_ttft_s": "artlite-server --mmproj FILE, a streaming /v1/chat/completions request of the image and the question, thinking off, greedy, 16 tokens: the client's time to the first token, median of 3 after a warmup, the image's pixels new on every request (no kept embeddings); Qwen4: --image-max-tokens 16384 (every image at its own size); NPU power mode default"
+  },
+  "image_prompts": [
+    {
+      "chart": "minicpm-v-image",
+      "title": "MiniCPM-V 4.7 1B: seconds to the first token after an image",
+      "about": "The vision encoder reads the whole image and then each of its slices, so the time grows with their number.",
+      "question": "Describe this image in detail.",
+      "encoders": {"16x": "16x encoder", "4x": "4x encoder"},
+      "images": {
+        "sd15-astronaut.jpg": {"label": "2 slices", "size": [512, 512], "slices": [2, 1], "source": "Artlite docs/images"},
+        "airplane.jpeg": {"label": "9 slices", "size": [1920, 1440], "slices": [3, 3], "source": "OpenBMB/MiniCPM-V assets"},
+        "test-1.jpeg": {"label": "2 slices", "size": [640, 488], "slices": [1, 2], "source": "llama.cpp tools/mtmd"},
+        "hk_OCR.jpg": {"label": "6 slices", "size": [1300, 858], "slices": [2, 3], "source": "OpenBMB/MiniCPM-V assets"}
+      }
+    },
+    {
+      "chart": "qwen4-image",
+      "title": "Qwen4 35B-A3B: seconds to the first token after an image",
+      "about": "The vision encoder reads the image at its own size, so the time grows with its pixels.",
+      "question": "Describe this image in detail.",
+      "encoders": {"own size": ""},
+      "images": {
+        "airplane-720p.jpg": {"label": "720p", "size": [1280, 720], "source": "airplane.jpeg's middle 1920 × 1080, resized (bicubic)"},
+        "airplane-1080p.jpg": {"label": "1080p", "size": [1920, 1080], "source": "airplane.jpeg's middle 1920 × 1080"},
+        "airplane-2k.jpg": {"label": "2K", "size": [2560, 1440], "source": "airplane.jpeg's middle 1920 × 1080, resized (bicubic)"},
+        "airplane-4k.jpg": {"label": "4K", "size": [3840, 2160], "source": "airplane.jpeg's middle 1920 × 1080, resized (bicubic)"}
+      }
+    }
+  ],
+  "results": [
+    {
+      "model": "Qwen3 0.6B",
+      "quant": "Q4_1",
+      "ttft_s": {"1024": 0.095, "8192": 1.41, "32768": 16.7},
+      "prefill_tps": {"1024": 10773, "32768": 1958},
+      "decode_tps": {"1024": 116.3, "32768": 14.5},
+      "notes": {"decode_tps": {"1024": "stopped at an end-of-sequence token after 138 to 159 of the 256 tokens"}}
+    },
+    {
+      "model": "Llama 3.2 1B Instruct",
+      "quant": "Q4_0",
+      "ttft_s": {"1024": 0.11, "8192": 1.07, "32768": 8.59, "65536": 28.7},
+      "prefill_tps": {"1024": 9345, "32768": 3815},
+      "decode_tps": {"1024": 81.2, "32768": 43.5}
+    },
+    {
+      "model": "Llama 3.2 1B Instruct",
+      "quant": "Q4_1",
+      "ttft_s": {"1024": 0.11, "8192": 1.07, "32768": 8.6, "65536": 28.8},
+      "prefill_tps": {"1024": 9344, "32768": 3810},
+      "decode_tps": {"1024": 75.1, "32768": 40.0}
+    },
+    {
+      "model": "Llama 3.2 1B Instruct",
+      "quant": "Q4_K_M",
+      "ttft_s": {"1024": 0.124, "8192": 1.16, "32768": 8.96, "65536": 29.5},
+      "prefill_tps": {"1024": 8236, "32768": 3658},
+      "decode_tps": {"1024": 77.1, "32768": 42.1}
+    },
+    {
+      "model": "Llama 3.2 1B Instruct",
+      "quant": "Q3_K_L",
+      "ttft_s": {"1024": 0.137, "8192": 1.28, "32768": 9.44, "65536": 30.5},
+      "prefill_tps": {"1024": 7469, "32768": 3471},
+      "decode_tps": {"1024": 82.8, "32768": 42.2},
+      "notes": {"decode_tps": {"1024": "stopped at an end-of-sequence token after 138 to 159 of the 256 tokens"}}
+    },
+    {
+      "model": "Llama 3.2 1B Instruct",
+      "quant": "BF16",
+      "ttft_s": {"1024": 0.129, "8192": 1.21, "32768": 9.19, "65536": 29.9},
+      "prefill_tps": {"1024": 7915, "32768": 3567},
+      "decode_tps": {"1024": 39.5, "32768": 27.9}
+    },
+    {
+      "model": "Llama 3.2 1B Instruct",
+      "quant": "Q6_K",
+      "ttft_s": {"1024": 0.141, "8192": 1.31, "32768": 9.55, "65536": 30.7},
+      "prefill_tps": {"1024": 7254, "32768": 3430},
+      "decode_tps": {"1024": 58.3, "32768": 34.6}
+    },
+    {
+      "model": "Llama 3.2 1B Instruct",
+      "quant": "Q5_K_M",
+      "ttft_s": {"1024": 0.141, "8192": 1.29, "32768": 9.49, "65536": 30.6},
+      "prefill_tps": {"1024": 7283, "32768": 3452},
+      "decode_tps": {"1024": 64.2, "32768": 38.4}
+    },
+    {
+      "model": "Llama 3.2 3B Instruct",
+      "quant": "Q4_K_M",
+      "ttft_s": {"1024": 0.296, "8192": 2.77, "32768": 19.1, "65536": 59.5},
+      "prefill_tps": {"1024": 3454, "32768": 1719},
+      "decode_tps": {"1024": 28.5, "32768": 14.1}
+    },
+    {
+      "model": "Llama 3.2 3B Instruct",
+      "quant": "BF16",
+      "ttft_s": {"1024": 0.32, "8192": 2.95, "32768": 19.8},
+      "prefill_tps": {"1024": 3201, "32768": 1658},
+      "decode_tps": {"1024": 15.2, "32768": 9.8}
+    },
+    {
+      "model": "Llama 3.2 3B Instruct",
+      "quant": "Q4_0",
+      "ttft_s": {"1024": 0.268, "8192": 2.54, "32768": 18.1},
+      "prefill_tps": {"1024": 3826, "32768": 1810},
+      "decode_tps": {"1024": 29.8, "32768": 14.4}
+    },
+    {
+      "model": "Llama 3.2 3B Instruct",
+      "quant": "Q5_K_M",
+      "ttft_s": {"1024": 0.339, "8192": 3.1, "32768": 20.4},
+      "prefill_tps": {"1024": 3016, "32768": 1607},
+      "decode_tps": {"1024": 24.4, "32768": 13.0}
+    },
+    {
+      "model": "Llama 3.2 3B Instruct",
+      "quant": "Q2_K",
+      "ttft_s": {"1024": 0.35, "8192": 3.16, "32768": 20.6},
+      "prefill_tps": {"1024": 2922, "32768": 1590},
+      "decode_tps": {"1024": 41.2, "32768": 16.5}
+    },
+    {
+      "model": "Llama 3.2 3B Instruct",
+      "quant": "Q3_K_M",
+      "ttft_s": {"1024": 0.302, "8192": 2.78, "32768": 19.1},
+      "prefill_tps": {"1024": 3389, "32768": 1716},
+      "decode_tps": {"1024": 30.3, "32768": 14.1}
+    },
+    {
+      "model": "Llama 3.1 8B Instruct",
+      "quant": "Q4_K_M",
+      "ttft_s": {"1024": 0.648, "8192": 6.16, "32768": 40.9},
+      "prefill_tps": {"1024": 1579, "32768": 802},
+      "decode_tps": {"1024": 12.5, "32768": 8.2}
+    },
+    {
+      "model": "Llama 3.1 8B Instruct",
+      "quant": "Q4_K_S",
+      "ttft_s": {"1024": 0.614, "8192": 5.89, "32768": 39.9},
+      "prefill_tps": {"1024": 1668, "32768": 822},
+      "decode_tps": {"1024": 13.2, "32768": 8.5}
+    },
+    {
+      "model": "Gemma 4 E4B it",
+      "quant": "Q4_0",
+      "ttft_s": {"1024": 0.38, "8192": 2.63, "32768": 12.9, "65536": 33.7},
+      "prefill_tps": {"1024": 2716, "32768": 2530},
+      "decode_tps": {"1024": 16.7, "32768": 13.7},
+      "mtp": {
+        "decode_tps": {"1024": 33.0, "32768": 20.4},
+        "tokens_per_step": {"1024": 4, "32768": 2}
+      }
+    },
+    {
+      "model": "Gemma 4 E4B it",
+      "quant": "PARO int4",
+      "ttft_s": {"1024": 0.341, "8192": 2.5, "32768": 12.4, "65536": 31.6},
+      "prefill_tps": {"1024": 3001, "32768": 2644},
+      "decode_tps": {"1024": 17.8, "32768": 14.3},
+      "notes": {"decode_tps": {"1024": "stopped at an end-of-sequence token after 234 of the 256 tokens"}}
+    },
+    {
+      "model": "Qwen3.5 9B",
+      "quant": "Q4_K_M",
+      "ttft_s": {"1024": 0.698, "8192": 5.68, "32768": 27.1, "65536": 65.0},
+      "prefill_tps": {"1024": 1468, "32768": 1210},
+      "decode_tps": {"1024": 11.4, "32768": 10.1},
+      "mtp": {"decode_tps": {"1024": 30.0, "32768": 21.6}, "tokens_per_step": {"1024": 8, "32768": 8}}
+    },
+    {
+      "model": "Qwen3.6 27B",
+      "quant": "Q4_K_M",
+      "ttft_s": {"1024": 2.16, "8192": 17.9, "32768": 84.4, "65536": 203},
+      "prefill_tps": {"1024": 475, "32768": 388},
+      "decode_tps": {"1024": 3.5, "32768": 3.3},
+      "mtp": {"decode_tps": {"1024": 9.4, "32768": 6.8}, "tokens_per_step": {"1024": 8, "32768": 8}},
+      "notes": {"decode_tps": {"1024": "stopped at an end-of-sequence token after 250 of the 256 tokens"}}
+    },
+    {
+      "model": "Qwen3.8 27B",
+      "quant": "Q4_K_M",
+      "ttft_s": {"1024": 2.25, "8192": 18.4, "32768": 86.4, "65536": 207},
+      "prefill_tps": {"1024": 455, "32768": 379},
+      "decode_tps": {"1024": 3.5, "32768": 3.3},
+      "mtp": [
+        {"drafter": "DFlash2", "decode_tps": {"1024": 8.6, "32768": 6.6}, "tokens_per_step": {"1024": 8, "32768": 8}},
+        {"drafter": "MTP", "decode_tps": {"1024": 8.1, "32768": 6.5}, "tokens_per_step": {"1024": 8, "32768": 5}}
+      ]
+    },
+    {
+      "model": "Qwen3.8 27B",
+      "quant": "PARO int5",
+      "ttft_s": {"1024": 3.27, "8192": 26.7, "32768": 120, "65536": 273},
+      "prefill_tps": {"1024": 313, "32768": 274},
+      "decode_tps": {"1024": 3.0, "32768": 2.8},
+      "mtp": {"drafter": "DFlash2", "decode_tps": {"1024": 8.9, "32768": 6.4}, "tokens_per_step": {"1024": 8, "32768": 8}}
+    },
+    {
+      "model": "Qwen3.6 35B-A3B",
+      "quant": "Q4_K_M",
+      "ttft_s": {"1024": 0.811, "8192": 4.34, "32768": 21.8, "65536": 55.4},
+      "prefill_tps": {"1024": 1263, "32768": 1503},
+      "decode_tps": {"1024": 27.4, "32768": 23.5},
+      "mtp": {"decode_tps": {"1024": 35.8, "32768": 30.5}, "tokens_per_step": {"1024": 3, "32768": 3}}
+    },
+    {
+      "model": "Qwen3.6 35B-A3B",
+      "quant": "PARO int4",
+      "ttft_s": {"1024": 0.825, "8192": 4.62, "32768": 21.4, "65536": 50.5},
+      "prefill_tps": {"1024": 1242, "32768": 1531},
+      "decode_tps": {"1024": 25.6, "32768": 21.5},
+      "mtp": {"decode_tps": {"1024": 35.0, "32768": 29.9}, "tokens_per_step": {"1024": 4, "32768": 2}}
+    },
+    {
+      "model": "Occamy 1.0 (35B-A3B)",
+      "quant": "APEX-I-MiniPlus",
+      "ttft_s": {"1024": 0.932, "8192": 4.93, "32768": 24.1, "65536": 60.1},
+      "prefill_tps": {"1024": 1098, "32768": 1358},
+      "decode_tps": {"1024": 24.8, "32768": 21.2},
+      "mtp": {"decode_tps": {"1024": 30.1, "32768": 26.7}, "tokens_per_step": {"1024": 2, "32768": 3}}
+    },
+    {
+      "model": "Qwen4 35B-A3B",
+      "quant": "UD-IQ4_XS",
+      "ttft_s": {"1024": 0.861, "8192": 5.12, "32768": 23.8, "65536": 56.4},
+      "prefill_tps": {"1024": 1189, "32768": 1374},
+      "decode_tps": {"1024": 21.3, "32768": 20.3},
+      "mtp": [
+        {"drafter": "DFlash2", "decode_tps": {"1024": 27.7, "32768": 27.0}, "tokens_per_step": {"1024": 8, "32768": 8}},
+        {"drafter": "MTP", "decode_tps": {"1024": 32.2, "32768": 26.4}, "tokens_per_step": {"1024": 4, "32768": 3}}
+      ],
+      "image_ttft_s": {
+        "own size": {"airplane-720p.jpg": 1.34, "airplane-1080p.jpg": 2.80, "airplane-2k.jpg": 5.58, "airplane-4k.jpg": 19.0}
+      }
+    },
+    {
+      "model": "MiniCPM-V 4.7 1B",
+      "quant": "Q4_K_M",
+      "ttft_s": {"1024": 0.104, "8192": 0.804, "32768": 3.90, "65536": 9.74, "131072": 27.3},
+      "prefill_tps": {"1024": 9802, "32768": 8398},
+      "decode_tps": {"1024": 102.8, "32768": 72.5},
+      "notes": {"decode_tps": {"32768": "stopped at an end-of-sequence token after 138 to 159 of the 256 tokens"}},
+      "image_ttft_s": {
+        "16x": {"sd15-astronaut.jpg": 0.290, "airplane.jpeg": 0.517, "test-1.jpeg": 0.240, "hk_OCR.jpg": 0.403},
+        "4x": {"sd15-astronaut.jpg": 0.598, "airplane.jpeg": 1.06, "test-1.jpeg": 0.429, "hk_OCR.jpg": 0.814}
+      }
+    },
+    {
+      "model": "LFM3 1.7B",
+      "quant": "QAD-Q4_0",
+      "ttft_s": {"1024": 0.153, "8192": 1.19, "32768": 5.93, "65536": 15.0},
+      "prefill_tps": {"1024": 6674, "32768": 5525},
+      "decode_tps": {"1024": 50.0, "32768": 41.5}
+    },
+    {
+      "model": "LFM3 1.7B",
+      "quant": "Q4_K_M",
+      "ttft_s": {"1024": 0.174, "8192": 1.35, "32768": 6.58, "65536": 16.3},
+      "prefill_tps": {"1024": 5896, "32768": 4981},
+      "decode_tps": {"1024": 47.6, "32768": 39.8}
+    },
+    {
+      "model": "Spark-X2.6 4B",
+      "quant": "Q4_K_M",
+      "ttft_s": {"1024": 0.462, "8192": 3.80, "32768": 19.9, "65536": 51.8},
+      "prefill_tps": {"1024": 2217, "32768": 1648},
+      "decode_tps": {"1024": 17.3, "32768": 14.2},
+      "mtp": {"drafter": "DSpark", "decode_tps": {"1024": 24.7, "32768": 20.4}, "tokens_per_step": {"1024": 8, "32768": 4}}
+    },
+    {
+      "model": "Spark-X2.6 4B",
+      "quant": "bartowski Q4_K_M",
+      "ttft_s": {"1024": 0.443, "8192": 3.67, "32768": 19.4, "65536": 50.7},
+      "prefill_tps": {"1024": 2312, "32768": 1692},
+      "decode_tps": {"1024": 18.6, "32768": 15.1},
+      "mtp": {"drafter": "DSpark", "decode_tps": {"1024": 25.8, "32768": 22.0}, "tokens_per_step": {"1024": 4, "32768": 4}}
+    },
+    {
+      "model": "Spark-X2.6 1.7B",
+      "quant": "Q4_K_M",
+      "ttft_s": {"1024": 0.209, "8192": 1.60, "32768": 7.48, "65536": 18.3},
+      "prefill_tps": {"1024": 4905, "32768": 4383},
+      "decode_tps": {"1024": 39.5, "32768": 28.7},
+      "mtp": {"drafter": "DSpark", "decode_tps": {"1024": 53.6, "32768": 36.5}, "tokens_per_step": {"1024": 6, "32768": 6}}
+    },
+    {
+      "model": "Flint",
+      "quant": "int4",
+      "ttft_s": {"1024": 0.811, "8192": 3.76, "32768": 21.5, "65536": 61.4},
+      "prefill_tps": {"1024": 1262, "32768": 1525},
+      "decode_tps": {"1024": 31.4, "32768": 19.3},
+      "mtp": {"drafter": "DFlash2", "decode_tps": {"1024": 36.5, "32768": 21.6}, "tokens_per_step": {"1024": 4, "32768": 4}}
+    },
+    {
+      "model": "Inkling 2 Mini",
+      "quant": "UD-Q4_K_XL",
+      "ttft_s": {"1024": 2.17, "8192": 12.8, "32768": 56.7, "65536": 132},
+      "prefill_tps": {"1024": 472, "32768": 578},
+      "decode_tps": {"1024": 11.5, "32768": 9.7}
+    }
+  ]
+}

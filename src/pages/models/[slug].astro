@@ -1,0 +1,219 @@
+---
+/** A model's page: what it is good at, a setup for the visitor's PC with its commands, its speed, advice. */
+import { Image } from 'astro:assets'
+import astronaut from '../../assets/gallery/astronaut.jpg'
+import Cmd from '../../components/Cmd.astro'
+import Configure from '../../components/Configure.svelte'
+import Listen from '../../components/guide/Listen.astro'
+import Minutes from '../../components/guide/Minutes.astro'
+import Painted from '../../components/Painted.astro'
+import Pool from '../../components/Pool.astro'
+import Speeds from '../../components/Speeds.svelte'
+import TileIcon from '../../components/TileIcon.astro'
+import texts from '../../data/pages.json'
+import type { ComponentProps } from 'astro/types'
+import Base from '../../layouts/Base.astro'
+import { fastest, mainRun, seconds, speedsOf } from '../../lib/bench'
+import { mainTask } from '../../lib/board'
+import { MODELS, SKILLS, fill, gb, kitOf, pages } from '../../lib/catalog'
+import { MEMORY, least, range } from '../../lib/memory'
+import { hueOf } from '../../lib/tiles'
+import { takes } from '../../lib/options'
+import { related } from '../../lib/related'
+import { SITE } from '../../lib/site'
+interface Text { about: string; good: string[]; tips: { title: string; text: string; code?: string }[]; numbers: { what: string; value: string }[]; stats: { value: string; label: string }[] | null; sample: { you: string; text: string; took: string } | null }
+export function getStaticPaths() { return MODELS.map((m) => ({ params: { slug: m.slug }, props: { m } })) }
+const { m } = Astro.props
+const text = (texts as unknown as Record<string, Text>)[m.slug]!
+const task = mainTask(m), hue = hueOf(task), kit = kitOf(m)
+const speeds = m.benchKey ? speedsOf(m.benchKey) : null, run = m.benchKey ? mainRun(m.benchKey)! : null
+const thin = (name: string) => (name.includes(' ') ? name.replace(/ (\S+)$/, ' <em>$1</em>') : name.replace(/-([^-]+)$/, '-<em>$1</em>'))
+const quick = run && fastest(run, 1024), memory = range(least(MEMORY[m.slug]!, kit.start), m.memory)
+const stats = text.stats ?? [
+  { value: memory, label: memory.includes('–') ? 'of memory, as you set it up' : 'of memory' },
+  { value: quick!.tps.toFixed(quick!.tps < 9.95 ? 1 : 0), label: 'tokens a second when it writes' },
+  { value: seconds(run!.ttft[1024]!), label: 'until its first word' },
+]
+const LICENSE: Record<string, string> = { 'apache-2.0': 'Apache 2.0', 'llama3.1': 'Llama 3.1', 'llama3.2': 'Llama 3.2', 'lfm1.0': 'LFM Open License 1.0', 'creativeml-openrail-m': 'CreativeML OpenRAIL-M' }
+const VOICES: Record<string, [id: ComponentProps<typeof Listen>['id'], label: string][]> = {
+  'lfm3-audio-2b': [['speech-sunrise', 'A sentence spoken by LFM3-Audio']],
+  'lfm3-omni-2b': [['reply-paris', 'LFM3-Omni answers aloud: what is the capital of France?']],
+}
+const facts: [string, string][] = [
+  ['Made by', m.maker],
+  ...(m.start.license && LICENSE[m.start.license] ? [['License', LICENSE[m.start.license]!] as [string, string]] : []),
+  ...(m.context ? [['Longest conversation', `${pages(m.context).toLocaleString('en-US')} pages`] as [string, string]] : []),
+  ...(m.thinks ? [['Thinks first', m.slug === 'flint' ? 'always' : 'when you ask'] as [string, string]] : []),
+  ...(m.tools !== null && m.context ? [['Uses your tools', m.tools ? 'yes' : 'no'] as [string, string]] : []),
+  ...(m.context && m.parallel ? [['Requests at once', m.parallel > 1 ? `up to ${m.parallel}` : 'one'] as [string, string]] : []),
+  ...(m.helpers ? [['Writing helper', m.helpers.join(', ')] as [string, string]] : []),
+]
+/** The measured rows, a row "The same with ..." together with the one it refers to. */
+const numbers = text.numbers.reduce<Text['numbers'][]>((g, x) => (/^The same/.test(x.what) && g.length ? [...g.slice(0, -1), [...g.at(-1)!, x]] : [...g, [x]]), [])
+/** The one of the two commands that takes a tip's options, where the other does not; and how artlite-cli lets a model think. */
+const both = ['chat', 'audio', 'omni', 'transcribe', 'paint'].includes(kit.kind)
+const taker = (code: string): { only: string; cli: string | null } | null => {
+  if (!code.startsWith('-')) return null
+  const flags = code.replace(/"[^"]*"/g, '').split(/\s+/).filter((w) => /^--?[a-z]/.test(w)), of = ['artlite-server', 'artlite-cli'].filter((t) => flags.every((f) => takes(t, f)))
+  if (!of.length) throw new Error(`${m.slug}: neither command takes ${code}`)
+  const effort = code.match(/--reasoning-effort \w+/)?.[0]
+  return both && of.length === 1 ? { only: of[0]!, cli: flags.includes('-rea') ? `--think${effort ? ` ${effort}` : ''}` : null } : null
+}
+const { guides, models } = await related(m)
+---
+<Base title={m.name} description={`${m.line} How to run ${m.name} on the NPU of an AMD Ryzen AI PC, how much memory it takes and how fast it is.`}>
+  <div class="wrap page" style={`--h:${hue}`}>
+    <header class="tint">
+      <div class="say">
+        <p class="crumb"><a href="/models/">Models</a></p>
+        <h1 set:html={thin(m.name)} />
+        <p class="lead">{m.line}</p>
+        <ul class="skills">{m.tasks.map((t) => <li>{SKILLS[t]}</li>)}</ul>
+      </div>
+      <TileIcon name={task} hue={hue} width={280} play />
+      <dl class="stats">{stats.map((s) => <div><dt>{s.label}</dt><dd>{fill(s.value)}</dd></div>)}</dl>
+    </header>
+
+    <section class="about">
+      <div class="prose">
+        <p class="intro">{fill(text.about)}</p>
+        <h2>Good <em>at</em></h2>
+        <ul class="good">{text.good.map((g) => <li>{fill(g)}</li>)}</ul>
+        {text.sample && m.slug !== 'moss-transcribe' && (
+          <figure class="sample">
+            <div class="you">{text.sample.you}</div>
+            <div class="it"><pre set:text={text.sample.text} /><p>{m.name}, {text.sample.took}</p></div>
+          </figure>
+        )}
+        {m.slug === 'stable-diffusion-1.5' && (
+          <figure class="picture"><Image src={astronaut} alt="An astronaut in a white space suit rides a galloping brown horse through a desert" widths={[512]} sizes="26rem" /><figcaption>A photograph of an astronaut riding a horse</figcaption></figure>
+        )}
+        {VOICES[m.slug]?.map(([id, label]) => <Listen id={id} label={label} />)}
+        {m.slug === 'moss-transcribe' && <Minutes />}
+      </div>
+      <div class="side">
+        <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <ul class="links">
+          <li><a href={`https://huggingface.co/${m.start.repo}`}>{m.start.repo.split('/')[1]} on Hugging Face</a></li>
+          <li><a href={`${SITE.docs}${m.docs}${m.docsAnchor ? `#${m.docsAnchor}` : ''}`}>Technical notes</a></li>
+        </ul>
+      </div>
+    </section>
+
+    {m.slug === 'moss-image' && (
+      <section id="pictures">
+        <div class="head"><h2>Painted on <em>the NPU</em></h2><p class="lead">Pick a picture to see its description.</p></div>
+        <Painted />
+      </section>
+    )}
+
+    <section id="setup">
+      <div class="head">
+        <h2>Set it <em>up</em></h2>
+        <p class="lead">One tile is one gigabyte. Drag the handle to the memory of your PC{kit.files.length > 1 ? ', pick a file,' : ''} and copy the commands. <a href="/start/">Artlite itself</a> comes first.</p>
+      </div>
+      <Configure client:load {kit} {hue} />
+    </section>
+
+    {m.slug === 'qwen4-35b-a3b' && (
+      <section id="experts">
+        <div class="head">
+          <h2>Big model, <em>small PC</em></h2>
+          <p class="lead">Qwen4 has 256 experts in each of its layers and asks 8 of them for every word. Artlite keeps the busy ones in memory and leaves the others on the disk until they are called.</p>
+        </div>
+        <Pool />
+      </section>
+    )}
+
+    {speeds && (
+      <section id="speed">
+        <div class="head"><h2>How <em>fast</em></h2><p class="lead">Measured on a Ryzen AI Max+ 395. <a href="/benchmarks/">Other PCs and models</a></p></div>
+        <Speeds client:visible set={speeds} />
+      </section>
+    )}
+
+    <section class="more-of">
+      <div class="head">
+        <h2>Get <em>more</em> out of it</h2>
+        {both && text.tips.some((t) => t.code?.startsWith('-')) && <p class="lead">An option goes at the end of the command.</p>}
+      </div>
+      <ul class="tips">{text.tips.map((t) => { const by = t.code && taker(t.code); return <li><h3>{t.title}</h3><p>{fill(t.text)}</p>{t.code && <Cmd code={t.code} />}{by && <p class="by">For <code>{by.only}</code>.{by.cli && <> With <code>artlite-cli</code>, it is <code>{by.cli}</code>{t.code!.includes('--reasoning-budget') && ', which sets no limit'}.</>}</p>}</li> })}</ul>
+      {text.numbers.length > 0 && (
+        <div>
+          <h2>{speeds ? 'More' : 'In'} <em>numbers</em></h2>
+          <ul class="numbers">{numbers.map((rows) => <li>{rows.map((x) => <p><span>{x.what}</span><b>{x.value}</b></p>)}</li>)}</ul>
+        </div>
+      )}
+    </section>
+
+    <section class="next" data-pagefind-ignore>
+      <h2>Where <em>next</em></h2>
+      <ul>
+        {guides.map((g) => <li style={`--h:${g.hue}`}><a class="tint" href={`/guides/${g.id}/`}><TileIcon name={g.icon} hue={g.hue} width={72} /><b>{g.nav}</b><span>{g.description}</span></a></li>)}
+        {models.map((x) => <li style={`--h:${hueOf(mainTask(x))}`}><a class="tint" href={`/models/${x.slug}/`}><TileIcon name={mainTask(x)} hue={hueOf(mainTask(x))} width={72} /><b>{x.name}</b><span>{x.line}</span></a></li>)}
+      </ul>
+    </section>
+  </div>
+</Base>
+<style>
+  .page { padding-block: 18px var(--band); display: grid; gap: clamp(56px, 7vw, 104px); }
+  .page > * { min-width: 0; }
+  header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 34px clamp(28px, 5vw, 80px); align-items: center; padding: clamp(28px, 4.4vw, 64px); border-radius: var(--r-l); }
+  .say { display: grid; gap: 16px; }
+  .crumb { font-size: var(--t-small); font-weight: 620; }
+  .crumb a { color: var(--ink-2); text-decoration: none; }
+  .crumb a:hover { color: var(--ink); text-decoration: underline; }
+  h1 { font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.6rem); overflow-wrap: normal; }
+  .skills { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--t-small); font-weight: 600; color: var(--ink-2); }
+  .skills li { display: inline-flex; align-items: center; gap: 8px; }
+  .skills li::before { content: ''; width: 11px; height: 11px; border-radius: 3px; background: oklch(var(--tile-l) var(--tile-c) var(--h)); }
+  .stats { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 22px clamp(36px, 6vw, 96px); padding-top: clamp(20px, 2.6vw, 32px); border-top: 1px solid oklch(var(--tint-off-l) var(--tint-off-c) var(--h)); }
+  .stats div { display: grid; gap: 4px; align-content: start; max-width: 17rem; }
+  .stats dt { order: 2; font-size: var(--t-small); color: var(--ink-2); line-height: 1.35; }
+  .stats dd { font-size: clamp(1.9rem, 1.5rem + 1.3vw, 2.6rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+
+  .about { display: grid; grid-template-columns: minmax(0, 1fr) 18.5rem; gap: 48px clamp(40px, 8vw, 120px); align-items: start; }
+  .intro { font-size: var(--t-lead); line-height: 1.55; max-width: 42rem; }
+  .prose { gap: 22px; max-width: 44rem; }
+  .prose > h2 { margin-top: 0.7em; }
+  .good { display: grid; gap: 13px; }
+  .good li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; }
+  .good li::before { content: ''; width: 13px; height: 13px; border-radius: 3px; margin-top: 0.42em; background: oklch(var(--tile-l) var(--tile-c) var(--h)); }
+  .sample { display: grid; gap: 10px; margin-top: 14px; }
+  .you { justify-self: end; background: var(--ink); color: var(--bg); padding: 13px 18px; border-radius: 14px 14px 4px 14px; max-width: min(34rem, 92%); }
+  .it { padding: 15px 20px; border-radius: 14px 14px 14px 4px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); max-width: 38rem; }
+  .it pre { font-family: inherit; font-size: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .picture { display: grid; gap: 10px; max-width: 26rem; margin-top: 14px; }
+  .picture img { border-radius: var(--r); }
+  .picture figcaption { font-size: var(--t-small); color: var(--ink-3); }
+  .it p { margin-top: 8px; font-size: var(--t-tiny); color: var(--ink-3); }
+  .side { display: grid; gap: 26px; font-size: var(--t-small); }
+  .facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding-block: 10px; border-bottom: 1px solid var(--line); line-height: 1.35; }
+  .facts dt { color: var(--ink-3); }
+  .facts dd { font-weight: 620; text-align: right; }
+  .links { display: grid; gap: 9px; overflow-wrap: anywhere; }
+
+  .more-of { display: grid; gap: 30px; }
+  .more-of > div { margin-top: clamp(30px, 4vw, 56px); display: grid; gap: 20px; }
+  .more-of h2, .next h2 { font-size: clamp(1.75rem, 1.45rem + 1.2vw, 2.3rem); }
+  .tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 34px clamp(32px, 5vw, 80px); }
+  .numbers { columns: 24rem 2; column-gap: clamp(32px, 5vw, 80px); }
+  .numbers li { break-inside: avoid; padding-block: 10px; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
+  .numbers p { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; line-height: 1.35; }
+  .numbers b { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; flex: none; max-width: 48%; }
+  .numbers p + p, .numbers p + p b { color: var(--ink-3); font-weight: 420; }
+  .tips li { display: grid; gap: 7px; min-width: 0; align-content: start; }
+  .tips h3 { font-size: 1.1875rem; letter-spacing: -0.012em; font-weight: 720; font-variation-settings: 'FLAR' 0; }
+  .tips p { color: var(--ink-2); max-width: 40em; }
+  .tips :global(.cmd) { margin-top: 5px; }
+  .tips .by { font-size: var(--t-small); color: var(--ink-3); }
+  .by code { color: var(--ink-2); }
+
+  .next { display: grid; gap: 26px; }
+  .next ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 14px; }
+  .next a { display: grid; gap: 6px; height: 100%; align-content: start; padding: 22px; border-radius: var(--r-l); }
+  .next b { margin-top: 14px; font-size: 1.2rem; font-weight: 740; letter-spacing: -0.02em; }
+  .next span { font-size: var(--t-small); line-height: 1.45; color: var(--ink-2); }
+  @media (max-width: 900px) { .about { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 700px) { header { grid-template-columns: minmax(0, 1fr); } header > :global(svg) { width: 148px; order: -1; } }
+</style>

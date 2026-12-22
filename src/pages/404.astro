@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro'
+import { paint, shimmer } from '../lib/tiles'
+const DIGITS = { 4: ['#...#', '#...#', '#...#', '#####', '....#', '....#', '....#'], 0: ['.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'] }
+const rows = Array.from({ length: 7 }, (_, y) => [4, 0, 4].map((d) => DIGITS[d as 4 | 0][y]!).join('.'))
+const cells = rows.flatMap((r, y) => [...r].map((c, x) => ({ x, y, on: c === '#' })))
+---
+<Base title="Not found" description="There is no page at this address." noindex>
+  <section class="wrap">
+    <svg viewBox="0 0 17 7" role="img" aria-label="404">{cells.map(({ x, y, on }) => <rect x={x + 0.08} y={y + 0.08} width="0.84" height="0.84" rx="0.17" style={`fill:${paint(255, on ? 1 : 0, shimmer(x, y))}`} />)}</svg>
+    <h1>Nobody works <em>here</em></h1>
+    <p class="lead">There is no page at this address. Press <kbd>/</kbd> to search, or start from the front.</p>
+    <p class="go"><a class="btn" href="/">Front page</a><a class="btn quiet" href="/models/">Models</a><a class="btn quiet" href="/guides/">Guides</a></p>
+  </section>
+</Base>
+<style>
+  section { display: grid; gap: 26px; padding-block: clamp(36px, 7vw, 100px) var(--band); }
+  svg { width: min(100%, 40rem); margin-bottom: 18px; }
+  .go { display: flex; flex-wrap: wrap; gap: 12px; }
+  kbd { padding: 0.1em 0.5em; border-radius: 5px; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+</style>

@@ -1,0 +1,56 @@
+---
+/** The NPU beside the graphics chip of the same processor: time and energy of three kinds of work. */
+interface Pair { npu: number; gpu: number; unit: string; digits?: number }
+interface Job { title: string; what: string; model: string; time: Pair; energy: Pair; energyName?: string; timeWord: string; energyWord: string }
+const jobs: Job[] = [
+  {
+    title: 'Read a long text', what: '32,771 tokens, about 50 pages', model: 'LFM3 1.7B',
+    time: { npu: 6.35, gpu: 12.07, unit: 's', digits: 1 }, energy: { npu: 142, gpu: 462, unit: 'J' }, timeWord: '1.9× faster', energyWord: '3.3× less energy',
+  },
+  {
+    title: 'Judge a picture', what: 'eight questions about one photo', model: 'd1-2B',
+    time: { npu: 126, gpu: 1184, unit: 'ms' }, energy: { npu: 0.29, gpu: 3.8, unit: 'J', digits: 1 }, energyName: 'Energy per question', timeWord: '9.4× faster', energyWord: '13× less energy',
+  },
+  {
+    title: 'Write an answer', what: '100 tokens, about 75 words', model: 'Qwen3.5 9B',
+    time: { npu: 100 / 11.6, gpu: 100 / 37.7, unit: 's', digits: 1 }, energy: { npu: 70, gpu: 100, unit: 'J' }, timeWord: '3.3× faster on the GPU', energyWord: '1.4× less energy',
+  },
+]
+const show = (v: number, p: Pair) => `${v < 1 ? v.toFixed(2) : (v + 1e-9).toFixed(p.digits ?? 0)} ${p.unit}`
+---
+<div class="jobs">
+  {jobs.map((j) => (
+    <article>
+      <h3>{j.title}</h3>
+      <p class="what">{j.what}</p>
+      {([['Time', j.time, j.timeWord], [j.energyName ?? 'Energy', j.energy, j.energyWord]] as const).map(([name, p, word]) => {
+        const top = Math.max(p.npu, p.gpu)
+        return (
+          <div class="pair">
+            <div class="cap"><span>{name}</span>{word && <b>{word}</b>}</div>
+            <div class="row"><span>NPU</span><span class="bar"><i class="npu" style={`width:${(100 * p.npu) / top}%`} /></span><em>{show(p.npu, p)}</em></div>
+            <div class="row"><span>GPU</span><span class="bar"><i class="gpu" style={`width:${(100 * p.gpu) / top}%`} /></span><em>{show(p.gpu, p)}</em></div>
+          </div>
+        )
+      })}
+      <p class="model">{j.model}</p>
+    </article>
+  ))}
+</div>
+<style>
+  .jobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); }
+  article { display: grid; gap: 18px; align-content: start; }
+  h3 { font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.7rem); }
+  .what { color: var(--ink-3); font-size: var(--t-small); margin-top: -12px; }
+  .pair { display: grid; gap: 6px; }
+  .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: var(--t-small); color: var(--ink-3); }
+  .cap b { color: var(--ink); font-size: 1.125rem; font-weight: 760; letter-spacing: -0.015em; }
+  .row { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) 4.2rem; align-items: center; gap: 0 8px; font-size: var(--t-small); }
+  .row em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .bar { height: 22px; }
+  .bar i { display: block; height: 100%; min-width: 3px; border-radius: 0 5px 5px 0; }
+  .npu { background: var(--c-artlite); }
+  .gpu { background: var(--c-llama); }
+  .model { font-size: var(--t-tiny); color: var(--ink-3); }
+  @media (max-width: 860px) { .jobs { grid-template-columns: minmax(0, 1fr); gap: 48px; } }
+</style>

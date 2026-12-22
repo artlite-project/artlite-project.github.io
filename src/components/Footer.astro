@@ -1,0 +1,33 @@
+---
+import { SITE } from '../lib/site'
+import Logo from './Logo.astro'
+const cols = [
+  ['Use it', [['/start/', 'Get started'], ['/models/', 'Models'], ['/guides/', 'Guides'], ['/reference/', 'All options'], ['/help/', 'Help']]],
+  ['Know it', [['/benchmarks/', 'Benchmarks'], ['/how-it-works/', 'How it works'], [`${SITE.docs}docs/README.md`, 'Technical docs']]],
+  ['Join in', [[SITE.repo, 'Source code'], [`${SITE.repo}/issues`, 'Report a problem'], [`${SITE.repo}/issues/5`, 'Share your speed'], [`${SITE.repo}/discussions`, 'Discussions']]],
+] as const
+---
+<footer>
+  <div class="wrap in">
+    <div class="about">
+      <Logo height={28} />
+      <p>Free software under the LGPL 2.1 or later. An independent project, not made by or affiliated with AMD.</p>
+    </div>
+    {cols.map(([head, links]) => (
+      <nav aria-label={head}>
+        <h2>{head}</h2>
+        <ul class="list">{links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+      </nav>
+    ))}
+  </div>
+</footer>
+<style>
+  footer { border-top: 1px solid var(--line); padding-block: 56px 64px; margin-top: auto; }
+  .in { display: grid; grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr)); gap: 40px 32px; }
+  .about { display: grid; gap: 18px; align-content: start; color: var(--ink); }
+  .about p { color: var(--ink-3); font-size: var(--t-small); max-width: 32em; }
+  h2 { font-size: var(--t-small); letter-spacing: 0; font-weight: 700; line-height: 1.4; margin-bottom: 10px; font-variation-settings: 'FLAR' 0; }
+  .list a { display: inline-block; padding: 5px 0; color: var(--ink-2); text-decoration: none; font-size: var(--t-small); }
+  .list a:hover { color: var(--ink); text-decoration: underline; }
+  @media (max-width: 760px) { .in { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
+</style>

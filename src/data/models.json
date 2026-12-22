@@ -1,0 +1,927 @@
+[
+ {
+  "slug": "qwen4-35b-a3b",
+  "name": "Qwen4 35B-A3B",
+  "maker": "Qwen",
+  "docs": "docs/models/qwen4.md",
+  "docsAnchor": null,
+  "benchKey": "Qwen4 35B-A3B",
+  "tasks": ["chat", "see"],
+  "tools": true,
+  "parallel": 1,
+  "thinks": true,
+  "helpers": ["DFlash2", "MTP"],
+  "files": [
+   {
+    "id": "ud-iq4_xs",
+    "quant": "UD-IQ4_XS",
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "files": ["UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf", "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf"],
+    "extra": [{"role": "vision", "file": "mmproj-BF16.gguf"}, {"role": "drafter", "file": "MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf"}],
+    "start": true
+   },
+   {
+    "id": "ud-iq2_xs",
+    "quant": "UD-IQ2_XS",
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "files": ["UD-IQ2_XS/Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf", "UD-IQ2_XS/Qwen4-35B-A3B-UD-IQ2_XS-00002-of-00002.gguf"],
+    "extra": [{"role": "vision", "file": "mmproj-BF16.gguf"}]
+   },
+   {
+    "id": "gsq-rco-iq3_s",
+    "quant": "GSQ-RCO IQ3_S",
+    "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "files": ["Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf"],
+    "extra": [{"role": "ngram-table", "file": "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf"}]
+   },
+   {
+    "id": "gsq-rco-q3_k",
+    "quant": "GSQ-RCO Q3_K",
+    "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "files": ["Qwen4-35B-A3B-GSQ-RCO-Q3_K-00001-of-00002.gguf"],
+    "extra": [{"role": "ngram-table", "file": "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf"}]
+   },
+   {
+    "id": "gsq-rco-iq2_s",
+    "quant": "GSQ-RCO IQ2_S",
+    "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "files": ["Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf"],
+    "extra": [{"role": "ngram-table", "file": "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf"}]
+   },
+   {
+    "id": "gsq-rco-q2_k_xl",
+    "quant": "GSQ-RCO Q2_K_XL",
+    "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "files": ["Qwen4-35B-A3B-GSQ-RCO-Q2_K_XL-00001-of-00002.gguf"],
+    "extra": [{"role": "ngram-table", "file": "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf"}]
+   },
+   {
+    "id": "gsq-rco-iq3_xxs",
+    "quant": "GSQ-RCO IQ3_XXS",
+    "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "files": ["Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf"],
+    "extra": [{"role": "ngram-table", "file": "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf"}]
+   },
+   {
+    "id": "gsq-rco-q3_k_xxs",
+    "quant": "GSQ-RCO Q3_K_XXS",
+    "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "files": ["Qwen4-35B-A3B-GSQ-RCO-Q3_K_XXS-00001-of-00002.gguf"],
+    "extra": [{"role": "ngram-table", "file": "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf"}]
+   },
+   {
+    "id": "gsq-rco-q3_k_xl",
+    "quant": "GSQ-RCO Q3_K_XL",
+    "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "files": ["Qwen4-35B-A3B-GSQ-RCO-Q3_K_XL-00001-of-00002.gguf"],
+    "extra": [{"role": "ngram-table", "file": "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf"}]
+   },
+   {
+    "id": "gsq-rco-q4_k_s",
+    "quant": "GSQ-RCO Q4_K_S",
+    "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "files": ["Qwen4-35B-A3B-GSQ-RCO-Q4_K_S-00001-of-00002.gguf"],
+    "extra": [{"role": "ngram-table", "file": "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf"}]
+   }
+  ]
+ },
+ {
+  "slug": "qwen3.6-35b-a3b",
+  "name": "Qwen3.6 35B-A3B",
+  "maker": "Qwen",
+  "docs": "docs/models/qwen35.md",
+  "docsAnchor": "mixture-of-experts-qwen36-35b-a3b",
+  "benchKey": "Qwen3.6 35B-A3B",
+  "tasks": ["chat", "code", "see"],
+  "tools": true,
+  "parallel": 1,
+  "thinks": true,
+  "helpers": ["MTP"],
+  "files": [
+   {
+    "id": "q4_k_m",
+    "quant": "Q4_K_M",
+    "repo": "lmstudio-community/Qwen3.6-35B-A3B-GGUF",
+    "files": ["Qwen3.6-35B-A3B-Q4_K_M.gguf"],
+    "extra": [
+     {"role": "drafter", "repo": "ggml-org/Qwen3.6-35B-A3B-GGUF", "file": "mtp-Qwen3.6-35B-A3B-Q4_0.gguf"},
+     {"role": "vision", "file": "mmproj-Qwen3.6-35B-A3B-BF16.gguf"}
+    ],
+    "start": true
+   },
+   {
+    "id": "paro-int4",
+    "quant": "PARO int4",
+    "repo": "z-lab/Qwen3.6-35B-A3B-PARO",
+    "files": null,
+    "extra": [{"role": "drafter", "repo": "ggml-org/Qwen3.6-35B-A3B-GGUF", "file": "mtp-Qwen3.6-35B-A3B-Q4_0.gguf"}]
+   }
+  ]
+ },
+ {
+  "slug": "gemma-4-e4b",
+  "name": "Gemma 4 E4B",
+  "maker": "Google",
+  "docs": "docs/models/gemma4.md",
+  "docsAnchor": null,
+  "benchKey": "Gemma 4 E4B it",
+  "tasks": ["chat", "code"],
+  "tools": true,
+  "parallel": 4,
+  "thinks": true,
+  "helpers": ["MTP"],
+  "files": [
+   {
+    "id": "q4_0",
+    "quant": "Q4_0",
+    "repo": "ggml-org/gemma-4-E4B-it-GGUF",
+    "files": ["gemma-4-E4B-it-Q4_0.gguf"],
+    "extra": [{"role": "drafter", "file": "mtp-gemma-4-E4B-it-Q4_0.gguf"}],
+    "start": true
+   },
+   {"id": "paro-int4", "quant": "PARO int4", "repo": "z-lab/gemma-4-E4B-it-PARO", "files": null}
+  ]
+ },
+ {
+  "slug": "qwen3.5-9b",
+  "name": "Qwen3.5 9B",
+  "maker": "Qwen",
+  "docs": "docs/models/qwen35.md",
+  "docsAnchor": null,
+  "benchKey": "Qwen3.5 9B",
+  "tasks": ["chat", "see"],
+  "tools": true,
+  "parallel": 8,
+  "thinks": true,
+  "helpers": ["MTP"],
+  "files": [
+   {
+    "id": "mtp-q4_k_m",
+    "quant": "Q4_K_M",
+    "repo": "unsloth/Qwen3.5-9B-MTP-GGUF",
+    "files": ["Qwen3.5-9B-Q4_K_M.gguf"],
+    "extra": [{"role": "vision", "file": "mmproj-BF16.gguf"}],
+    "start": true
+   },
+   {
+    "id": "q4_k_m",
+    "quant": "Q4_K_M",
+    "repo": "lmstudio-community/Qwen3.5-9B-GGUF",
+    "files": ["Qwen3.5-9B-Q4_K_M.gguf"],
+    "extra": [{"role": "vision", "file": "mmproj-Qwen3.5-9B-BF16.gguf"}]
+   }
+  ]
+ },
+ {
+  "slug": "qwen3.8-27b",
+  "name": "Qwen3.8 27B",
+  "maker": "Qwen",
+  "docs": "docs/models/qwen35.md",
+  "docsAnchor": null,
+  "benchKey": "Qwen3.8 27B",
+  "tasks": ["chat", "see"],
+  "tools": true,
+  "parallel": 8,
+  "thinks": true,
+  "helpers": ["DFlash2", "MTP", "DSpine"],
+  "files": [
+   {
+    "id": "q4_k_m",
+    "quant": "Q4_K_M",
+    "repo": "lmstudio-community/Qwen3.8-27B-GGUF",
+    "files": ["Qwen3.8-27B-Q4_K_M.gguf"],
+    "extra": [
+     {"role": "drafter", "repo": "z-lab/Qwen3.8-27B-DFlash2-GGUF", "file": "Qwen3.8-27B-DFlash2-Q4_K_M.gguf"},
+     {"role": "vision", "file": "mmproj-Qwen3.8-27B-BF16.gguf"},
+     {"role": "drafter", "repo": "aj9o9/Qwen3.8-27B-DSpine-b16-GGUF", "file": "Qwen3.8-27B-DSpine-b16-Q4_K_M.gguf"}
+    ],
+    "start": true
+   },
+   {
+    "id": "ud-iq4_xs",
+    "quant": "UD-IQ4_XS",
+    "repo": "unsloth/Qwen3.8-27B-GGUF",
+    "files": ["Qwen3.8-27B-UD-IQ4_XS.gguf"],
+    "extra": [
+     {"role": "drafter", "repo": "z-lab/Qwen3.8-27B-DFlash2-GGUF", "file": "Qwen3.8-27B-DFlash2-Q4_K_M.gguf"},
+     {"role": "vision", "repo": "lmstudio-community/Qwen3.8-27B-GGUF", "file": "mmproj-Qwen3.8-27B-BF16.gguf"}
+    ]
+   },
+   {
+    "id": "ud-iq3_xxs",
+    "quant": "UD-IQ3_XXS",
+    "repo": "unsloth/Qwen3.8-27B-GGUF",
+    "files": ["Qwen3.8-27B-UD-IQ3_XXS.gguf"],
+    "extra": [
+     {"role": "drafter", "repo": "z-lab/Qwen3.8-27B-DFlash2-GGUF", "file": "Qwen3.8-27B-DFlash2-Q4_K_M.gguf"},
+     {"role": "vision", "repo": "lmstudio-community/Qwen3.8-27B-GGUF", "file": "mmproj-Qwen3.8-27B-BF16.gguf"}
+    ]
+   },
+   {"id": "ud-iq1_m", "quant": "UD-IQ1_M", "repo": "unsloth/Qwen3.8-27B-GGUF", "files": ["Qwen3.8-27B-UD-IQ1_M.gguf"], "extra": [{"role": "vision", "repo": "lmstudio-community/Qwen3.8-27B-GGUF", "file": "mmproj-Qwen3.8-27B-BF16.gguf"}]},
+   {
+    "id": "paro-int5",
+    "quant": "PARO int5",
+    "repo": "Launch80/Qwen3.8-27B-PARO-int5",
+    "files": null,
+    "extra": [{"role": "drafter", "repo": "z-lab/Qwen3.8-27B-DFlash2-GGUF", "file": "Qwen3.8-27B-DFlash2-Q4_K_M.gguf"}]
+   },
+   {
+    "id": "paro-int4",
+    "quant": "PARO int4",
+    "repo": "z-lab/Qwen3.8-27B-PARO",
+    "files": null,
+    "extra": [{"role": "drafter", "repo": "z-lab/Qwen3.8-27B-DFlash2-GGUF", "file": "Qwen3.8-27B-DFlash2-Q4_K_M.gguf"}]
+   }
+  ]
+ },
+ {
+  "slug": "qwen3.6-27b",
+  "name": "Qwen3.6 27B",
+  "maker": "Qwen",
+  "docs": "docs/models/qwen35.md",
+  "docsAnchor": null,
+  "benchKey": "Qwen3.6 27B",
+  "tasks": ["chat", "see"],
+  "tools": true,
+  "parallel": 8,
+  "thinks": true,
+  "helpers": ["MTP"],
+  "files": [
+   {
+    "id": "q4_k_m",
+    "quant": "Q4_K_M",
+    "repo": "lmstudio-community/Qwen3.6-27B-GGUF",
+    "files": ["Qwen3.6-27B-Q4_K_M.gguf"],
+    "extra": [
+     {"role": "drafter", "repo": "ggml-org/Qwen3.6-27B-GGUF", "file": "mtp-Qwen3.6-27B-Q4_0.gguf"},
+     {"role": "vision", "file": "mmproj-Qwen3.6-27B-BF16.gguf"}
+    ],
+    "start": true
+   }
+  ]
+ },
+ {
+  "slug": "flint",
+  "name": "Flint",
+  "maker": "Recursive",
+  "docs": "docs/models/flint.md",
+  "docsAnchor": null,
+  "benchKey": "Flint",
+  "tasks": ["chat"],
+  "tools": true,
+  "parallel": 4,
+  "thinks": true,
+  "helpers": ["DFlash2"],
+  "files": [
+   {
+    "id": "int4",
+    "quant": "int4",
+    "repo": "RecursiveSI/flint-int4-gguf",
+    "files": ["flint-int4-q4_1.gguf"],
+    "extra": [{"role": "drafter", "repo": "incoai/Flint-DFlash2-GGUF", "file": "Flint-DFlash2-Q4_K_M.gguf"}],
+    "start": true
+   }
+  ]
+ },
+ {
+  "slug": "inkling-2-mini",
+  "name": "Inkling 2 Mini",
+  "maker": "Thinking Machines",
+  "docs": "docs/models/inkling2.md",
+  "docsAnchor": null,
+  "benchKey": "Inkling 2 Mini",
+  "tasks": ["chat", "see"],
+  "tools": true,
+  "parallel": null,
+  "thinks": true,
+  "helpers": ["DSpark"],
+  "files": [
+   {
+    "id": "ud-q4_k_xl",
+    "quant": "UD-Q4_K_XL",
+    "repo": "unsloth/Inkling-2-Mini-GGUF",
+    "files": ["Inkling-2-Mini-UD-Q4_K_XL.gguf"],
+    "extra": [{"role": "drafter", "file": "dspark-Inkling-2-Mini-Q8_0.gguf"}, {"role": "vision", "file": "mmproj-F16.gguf"}],
+    "start": true
+   },
+   {
+    "id": "ud-q4_k_m",
+    "quant": "UD-Q4_K_M",
+    "repo": "unsloth/Inkling-2-Mini-GGUF",
+    "files": ["Inkling-2-Mini-UD-Q4_K_M.gguf"],
+    "extra": [{"role": "drafter", "file": "dspark-Inkling-2-Mini-Q8_0.gguf"}, {"role": "vision", "file": "mmproj-F16.gguf"}]
+   }
+  ]
+ },
+ {
+  "slug": "occamy-1.0",
+  "name": "Occamy 1.0",
+  "maker": "Accio-Lab",
+  "docs": "docs/models/qwen35.md",
+  "docsAnchor": "mixture-of-experts-qwen36-35b-a3b",
+  "benchKey": "Occamy 1.0 (35B-A3B)",
+  "tasks": ["chat", "code", "see"],
+  "tools": true,
+  "parallel": 1,
+  "thinks": true,
+  "helpers": ["MTP"],
+  "files": [
+   {
+    "id": "apex-i-miniplus-v2.1",
+    "quant": "APEX-I-MiniPlus V2.1",
+    "repo": "IsValorum/Occamy-1.0-APEX-I-MiniPlus-V2.1-Abliterated-GGUF",
+    "files": ["Occamy-1.0.APEX-I-MiniPlus-V2.1-Abliterated.gguf"],
+    "extra": [{"role": "drafter", "file": "occamy-1.0-mtp-Q4_K_M.gguf"}, {"role": "vision", "file": "mmproj-Q8_0.gguf"}],
+    "start": true
+   }
+  ]
+ },
+ {
+  "slug": "swift-1.5",
+  "name": "Swift 1.5",
+  "maker": "ajgazin",
+  "docs": "docs/models/qwen35.md",
+  "docsAnchor": null,
+  "benchKey": null,
+  "tasks": ["chat"],
+  "tools": null,
+  "parallel": 8,
+  "thinks": true,
+  "helpers": ["MTP"],
+  "files": [
+   {
+    "id": "apex-i-miniplus-v3",
+    "quant": "APEX-I-MiniPlus V3",
+    "repo": "IsValorum/Swift-1.5-Qwen3.8-27B-Uncensored-MTP-VAL-APEX-I-MiniPlus-V3-GGUF",
+    "files": ["Swift-1.5-Qwen3.8-27B-Uncensored-VAL-APEX-I-MiniPlus-V3.gguf"],
+    "start": true
+   }
+  ]
+ },
+ {
+  "slug": "spark-x2.6-4b",
+  "name": "Spark-X2.6 4B",
+  "maker": "XHToken",
+  "docs": "docs/models/spark.md",
+  "docsAnchor": null,
+  "benchKey": "Spark-X2.6 4B",
+  "tasks": ["chat"],
+  "tools": true,
+  "parallel": 8,
+  "thinks": true,
+  "helpers": ["DSpark"],
+  "files": [
+   {
+    "id": "q4_k_m",
+    "quant": "Q4_K_M",
+    "repo": "XHToken/Spark-X2.6-4B-GGUF",
+    "files": ["Spark-X2.6-4B-Q4_K_M.gguf"],
+    "extra": [{"role": "drafter", "repo": "XHToken/Spark-X2.6-4B-DSpark-GGUF", "file": "Spark-X2.6-4B-DSpark.gguf"}],
+    "start": true
+   },
+   {
+    "id": "q8_0",
+    "quant": "Q8_0",
+    "repo": "XHToken/Spark-X2.6-4B-GGUF",
+    "files": ["Spark-X2.6-4B-Q8_0.gguf"],
+    "extra": [{"role": "drafter", "repo": "XHToken/Spark-X2.6-4B-DSpark-GGUF", "file": "Spark-X2.6-4B-DSpark.gguf"}]
+   },
+   {
+    "id": "bartowski-q4_k_m",
+    "quant": "Q4_K_M",
+    "repo": "bartowski/Spark-X2.6-4B-GGUF",
+    "files": ["Spark-X2.6-4B-Q4_K_M.gguf"],
+    "extra": [{"role": "drafter", "repo": "XHToken/Spark-X2.6-4B-DSpark-GGUF", "file": "Spark-X2.6-4B-DSpark.gguf"}]
+   },
+   {
+    "id": "bartowski-q4_0",
+    "quant": "Q4_0",
+    "repo": "bartowski/Spark-X2.6-4B-GGUF",
+    "files": ["Spark-X2.6-4B-Q4_0.gguf"],
+    "extra": [{"role": "drafter", "repo": "XHToken/Spark-X2.6-4B-DSpark-GGUF", "file": "Spark-X2.6-4B-DSpark.gguf"}]
+   }
+  ]
+ },
+ {
+  "slug": "spark-x2.6-1.7b",
+  "name": "Spark-X2.6 1.7B",
+  "maker": "XHToken",
+  "docs": "docs/models/spark.md",
+  "docsAnchor": null,
+  "benchKey": "Spark-X2.6 1.7B",
+  "tasks": ["chat"],
+  "tools": true,
+  "parallel": 8,
+  "thinks": true,
+  "helpers": ["DSpark"],
+  "files": [
+   {
+    "id": "q4_k_m",
+    "quant": "Q4_K_M",
+    "repo": "XHToken/Spark-X2.6-1.7B-GGUF",
+    "files": ["Spark-X2.6-1.7B-Q4_K_M.gguf"],
+    "extra": [{"role": "drafter", "repo": "XHToken/Spark-X2.6-1.7B-DSpark-GGUF", "file": "Spark-X2.6-1.7B-DSpark.gguf"}],
+    "start": true
+   },
+   {
+    "id": "q8_0",
+    "quant": "Q8_0",
+    "repo": "XHToken/Spark-X2.6-1.7B-GGUF",
+    "files": ["Spark-X2.6-1.7B-Q8_0.gguf"],
+    "extra": [{"role": "drafter", "repo": "XHToken/Spark-X2.6-1.7B-DSpark-GGUF", "file": "Spark-X2.6-1.7B-DSpark.gguf"}]
+   }
+  ]
+ },
+ {
+  "slug": "llama-3.1-8b",
+  "name": "Llama 3.1 8B",
+  "maker": "Meta",
+  "docs": "docs/models/llama3.md",
+  "docsAnchor": null,
+  "benchKey": "Llama 3.1 8B Instruct",
+  "tasks": ["chat", "code"],
+  "tools": true,
+  "parallel": 4,
+  "thinks": false,
+  "files": [
+   {
+    "id": "q4_k_m",
+    "quant": "Q4_K_M",
+    "repo": "lmstudio-community/Meta-Llama-3.1-8B-Instruct-GGUF",
+    "files": ["Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf"],
+    "start": true
+   },
+   {"id": "q4_k_s", "quant": "Q4_K_S", "repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF", "files": ["Meta-Llama-3.1-8B-Instruct-Q4_K_S.gguf"]},
+   {"id": "paro-int4", "quant": "PARO int4", "repo": "z-lab/Llama-3.1-8B-Instruct-PARO", "files": null, "without": "original/*"}
+  ]
+ },
+ {
+  "slug": "llama-3.2-3b",
+  "name": "Llama 3.2 3B",
+  "maker": "Meta",
+  "docs": "docs/models/llama3.md",
+  "docsAnchor": null,
+  "benchKey": "Llama 3.2 3B Instruct",
+  "tasks": ["chat"],
+  "tools": true,
+  "parallel": 4,
+  "thinks": false,
+  "files": [
+   {"id": "q4_k_m", "quant": "Q4_K_M", "repo": "unsloth/Llama-3.2-3B-Instruct-GGUF", "files": ["Llama-3.2-3B-Instruct-Q4_K_M.gguf"], "start": true},
+   {"id": "q4_0", "quant": "Q4_0", "repo": "bartowski/Llama-3.2-3B-Instruct-GGUF", "files": ["Llama-3.2-3B-Instruct-Q4_0.gguf"]},
+   {"id": "q5_k_m", "quant": "Q5_K_M", "repo": "bartowski/Llama-3.2-3B-Instruct-GGUF", "files": ["Llama-3.2-3B-Instruct-Q5_K_M.gguf"]},
+   {"id": "q3_k_m", "quant": "Q3_K_M", "repo": "MaziyarPanahi/Llama-3.2-3B-Instruct-GGUF", "files": ["Llama-3.2-3B-Instruct.Q3_K_M.gguf"]},
+   {"id": "q2_k", "quant": "Q2_K", "repo": "MaziyarPanahi/Llama-3.2-3B-Instruct-GGUF", "files": ["Llama-3.2-3B-Instruct.Q2_K.gguf"]},
+   {"id": "bf16", "quant": "BF16", "repo": "unsloth/Llama-3.2-3B-Instruct-GGUF", "files": ["Llama-3.2-3B-Instruct-BF16.gguf"]}
+  ]
+ },
+ {
+  "slug": "llama-3.2-1b",
+  "name": "Llama 3.2 1B",
+  "maker": "Meta",
+  "docs": "docs/models/llama3.md",
+  "docsAnchor": null,
+  "benchKey": "Llama 3.2 1B Instruct",
+  "tasks": ["chat"],
+  "tools": true,
+  "parallel": 4,
+  "thinks": false,
+  "files": [
+   {"id": "q4_k_m", "quant": "Q4_K_M", "repo": "unsloth/Llama-3.2-1B-Instruct-GGUF", "files": ["Llama-3.2-1B-Instruct-Q4_K_M.gguf"], "start": true},
+   {"id": "q4_0", "quant": "Q4_0", "repo": "unsloth/Llama-3.2-1B-Instruct-GGUF", "files": ["Llama-3.2-1B-Instruct-Q4_0.gguf"]},
+   {"id": "q4_1", "quant": "Q4_1", "repo": "unsloth/Llama-3.2-1B-Instruct-GGUF", "files": ["Llama-3.2-1B-Instruct-Q4_1.gguf"]},
+   {"id": "q3_k_l", "quant": "Q3_K_L", "repo": "lmstudio-community/Llama-3.2-1B-Instruct-GGUF", "files": ["Llama-3.2-1B-Instruct-Q3_K_L.gguf"]},
+   {"id": "q5_k_m", "quant": "Q5_K_M", "repo": "MaziyarPanahi/Llama-3.2-1B-Instruct-GGUF", "files": ["Llama-3.2-1B-Instruct.Q5_K_M.gguf"]},
+   {"id": "q6_k", "quant": "Q6_K", "repo": "bartowski/Llama-3.2-1B-Instruct-GGUF", "files": ["Llama-3.2-1B-Instruct-Q6_K.gguf"]},
+   {"id": "bf16", "quant": "BF16", "repo": "unsloth/Llama-3.2-1B-Instruct-GGUF", "files": ["Llama-3.2-1B-Instruct-BF16.gguf"]},
+   {"id": "checkpoint-bf16", "quant": "BF16 (checkpoint)", "repo": "unsloth/Llama-3.2-1B-Instruct", "files": null}
+  ]
+ },
+ {
+  "slug": "qwen3.5-4b",
+  "name": "Qwen3.5 4B",
+  "maker": "Qwen",
+  "docs": "docs/models/qwen35.md",
+  "docsAnchor": null,
+  "benchKey": null,
+  "tasks": ["chat", "see"],
+  "tools": true,
+  "parallel": null,
+  "thinks": true,
+  "files": [
+   {
+    "id": "q4_k_m",
+    "quant": "Q4_K_M",
+    "repo": "lmstudio-community/Qwen3.5-4B-GGUF",
+    "files": ["Qwen3.5-4B-Q4_K_M.gguf"],
+    "extra": [{"role": "vision", "file": "mmproj-Qwen3.5-4B-BF16.gguf"}],
+    "start": true
+   }
+  ]
+ },
+ {
+  "slug": "qwen3.5-0.8b",
+  "name": "Qwen3.5 0.8B",
+  "maker": "Qwen",
+  "docs": "docs/models/qwen35.md",
+  "docsAnchor": null,
+  "benchKey": null,
+  "tasks": ["chat", "see"],
+  "tools": true,
+  "parallel": null,
+  "thinks": true,
+  "helpers": ["MTP"],
+  "files": [
+   {"id": "bf16", "quant": "BF16", "repo": "Qwen/Qwen3.5-0.8B", "files": null, "start": true},
+   {"id": "paro-int4", "quant": "PARO int4", "repo": "z-lab/Qwen3.5-0.8B-PARO", "files": null},
+   {"id": "iq4_nl", "quant": "IQ4_NL", "repo": "unsloth/Qwen3.5-0.8B-GGUF", "files": ["Qwen3.5-0.8B-IQ4_NL.gguf"]}
+  ]
+ },
+ {
+  "slug": "qwen3-0.6b",
+  "name": "Qwen3 0.6B",
+  "maker": "Qwen",
+  "docs": "docs/models/qwen3.md",
+  "docsAnchor": null,
+  "benchKey": "Qwen3 0.6B",
+  "tasks": ["chat"],
+  "tools": false,
+  "parallel": null,
+  "thinks": true,
+  "files": [
+   {"id": "q4_1", "quant": "Q4_1", "repo": "unsloth/Qwen3-0.6B-GGUF", "files": ["Qwen3-0.6B-Q4_1.gguf"], "start": true},
+   {"id": "checkpoint-bf16", "quant": "BF16 (checkpoint)", "repo": "Qwen/Qwen3-0.6B", "files": null},
+   {"id": "paro-int4", "quant": "PARO int4", "repo": "z-lab/Qwen3-0.6B-PARO", "files": null}
+  ]
+ },
+ {
+  "slug": "lfm3-1.7b",
+  "name": "LFM3 1.7B",
+  "maker": "LiquidAI",
+  "docs": "docs/models/lfm3.md",
+  "docsAnchor": null,
+  "benchKey": "LFM3 1.7B",
+  "tasks": ["chat"],
+  "tools": true,
+  "parallel": 4,
+  "thinks": true,
+  "files": [
+   {"id": "qad-q4_0", "quant": "QAD-Q4_0", "repo": "LiquidAI/LFM3-1.7B-GGUF", "files": ["LFM3-1.7B-QAD-Q4_0.gguf"], "start": true},
+   {"id": "q4_k_m", "quant": "Q4_K_M", "repo": "LiquidAI/LFM3-1.7B-GGUF", "files": ["LFM3-1.7B-Q4_K_M.gguf"]},
+   {"id": "q8_0", "quant": "Q8_0", "repo": "LiquidAI/LFM3-1.7B-GGUF", "files": ["LFM3-1.7B-Q8_0.gguf"]}
+  ]
+ },
+ {
+  "slug": "minicpm-v-4.7",
+  "name": "MiniCPM-V 4.7 1B",
+  "maker": "OpenBMB",
+  "docs": "docs/models/qwen35.md",
+  "docsAnchor": "images-minicpm-v-47",
+  "benchKey": "MiniCPM-V 4.7 1B",
+  "tasks": ["chat", "see"],
+  "tools": true,
+  "parallel": 8,
+  "thinks": true,
+  "files": [
+   {
+    "id": "q4_k_m",
+    "quant": "Q4_K_M",
+    "repo": "openbmb/MiniCPM-V-4.7-1B-gguf",
+    "files": ["MiniCPM-V-4_7-1B-Q4_K_M.gguf"],
+    "extra": [{"role": "vision", "file": "mmproj-model-f16.gguf"}, {"role": "vision", "file": "mmproj-model-f16-4x.gguf"}],
+    "start": true
+   }
+  ]
+ },
+ {
+  "slug": "lfm3-vl-2b",
+  "name": "LFM3-VL-2B",
+  "maker": "LiquidAI",
+  "docs": "docs/models/lfm3.md",
+  "docsAnchor": "lfm3-vl-2b-images",
+  "benchKey": null,
+  "tasks": ["chat", "see", "watch"],
+  "tools": null,
+  "parallel": 4,
+  "thinks": false,
+  "files": [
+   {
+    "id": "qad-q4_0",
+    "quant": "QAD-Q4_0",
+    "repo": "LiquidAI/LFM3-VL-2B-GGUF",
+    "files": ["LFM3-VL-2B-QAD-Q4_0.gguf"],
+    "extra": [{"role": "vision", "file": "mmproj-LFM3-VL-2B-BF16.gguf"}],
+    "start": true
+   }
+  ]
+ },
+ {
+  "slug": "lfm3-audio-2b",
+  "name": "LFM3-Audio-2B",
+  "maker": "LiquidAI",
+  "docs": "docs/models/lfm3.md",
+  "docsAnchor": "lfm3-audio-2b-speech",
+  "benchKey": null,
+  "tasks": ["chat", "transcribe", "live", "speak", "talk"],
+  "tools": true,
+  "parallel": 4,
+  "thinks": false,
+  "files": [
+   {
+    "id": "q4_k_m",
+    "quant": "Q4_K_M",
+    "repo": "LiquidAI/LFM3-Audio-2B-GGUF",
+    "files": ["LFM3-Audio-2B-Q4_K_M.gguf"],
+    "extra": [{"role": "speech", "file": "mmproj-LFM3-Audio-2B-Q8_0.gguf"}],
+    "start": true
+   },
+   {
+    "id": "q4_0",
+    "quant": "Q4_0",
+    "repo": "LiquidAI/LFM3-Audio-2B-GGUF",
+    "files": ["LFM3-Audio-2B-Q4_0.gguf"],
+    "extra": [{"role": "speech", "file": "mmproj-LFM3-Audio-2B-Q8_0.gguf"}]
+   }
+  ]
+ },
+ {
+  "slug": "lfm3-omni-2b",
+  "name": "LFM3-Omni-2B",
+  "maker": "LiquidAI",
+  "docs": "docs/models/lfm3.md",
+  "docsAnchor": "lfm3-omni-2b-images-videos-speech",
+  "benchKey": null,
+  "tasks": ["chat", "see", "watch", "transcribe", "speak", "talk"],
+  "tools": true,
+  "parallel": 4,
+  "thinks": false,
+  "files": [
+   {
+    "id": "q4_k_m",
+    "quant": "Q4_K_M",
+    "repo": "LiquidAI/LFM3-Omni-2B-GGUF",
+    "files": ["LFM3-Omni-2B-Q4_K_M.gguf"],
+    "extra": [{"role": "vision", "file": "mmproj-LFM3-Omni-2B-Q8_0.gguf"}],
+    "start": true
+   },
+   {
+    "id": "q4_0",
+    "quant": "Q4_0",
+    "repo": "LiquidAI/LFM3-Omni-2B-GGUF",
+    "files": ["LFM3-Omni-2B-Q4_0.gguf"],
+    "extra": [{"role": "vision", "file": "mmproj-LFM3-Omni-2B-Q8_0.gguf"}]
+   }
+  ]
+ },
+ {
+  "slug": "moss-transcribe",
+  "name": "MOSS-Transcribe-Diarize 0.9B",
+  "maker": "OpenMOSS",
+  "docs": "docs/models/moss.md",
+  "docsAnchor": null,
+  "benchKey": null,
+  "tasks": ["transcribe"],
+  "tools": false,
+  "parallel": 1,
+  "thinks": false,
+  "files": [
+   {"id": "bf16", "quant": "BF16", "repo": "OpenMOSS-Team/MOSS-Transcribe-Diarize", "files": null, "start": true},
+   {"id": "q4_k_m", "quant": "Q4_K_M", "repo": "handy-computer/moss-transcribe-diarize-gguf", "files": ["MOSS-Transcribe-Diarize-Q4_K_M.gguf"]}
+  ]
+ },
+ {
+  "slug": "moss-image",
+  "name": "MOSS-Image-SFT",
+  "maker": "OpenMOSS",
+  "docs": "docs/models/moss-image.md",
+  "docsAnchor": null,
+  "benchKey": null,
+  "tasks": ["paint"],
+  "tools": false,
+  "parallel": 1,
+  "thinks": false,
+  "files": [
+   {
+    "id": "bf16",
+    "quant": "BF16",
+    "repo": "OpenMOSS-Team/MOSS-Image-SFT",
+    "files": null,
+    "extra": [{"role": "lora", "repo": "akhaliq/MOSS-Image-SFT-4-steps", "file": "moss_image_sft_4step_v2.0.safetensors"}],
+    "start": true
+   },
+   {
+    "id": "bf16-q4_k_m-text-encoder",
+    "quant": "BF16, text encoder Q4_K_M",
+    "repo": "OpenMOSS-Team/MOSS-Image-SFT",
+    "files": null,
+    "without": "text_encoder/model*",
+    "extra": [
+     {"role": "text-encoder", "repo": "lmstudio-community/Qwen3.5-9B-GGUF", "file": "Qwen3.5-9B-Q4_K_M.gguf"},
+     {"role": "lora", "repo": "akhaliq/MOSS-Image-SFT-4-steps", "file": "moss_image_sft_4step_v2.0.safetensors"}
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "stable-diffusion-1.5",
+  "name": "Stable Diffusion 1.5",
+  "maker": "stable-diffusion-v1-5",
+  "docs": "docs/models/sd15.md",
+  "docsAnchor": null,
+  "benchKey": null,
+  "tasks": ["paint"],
+  "tools": false,
+  "parallel": 1,
+  "thinks": false,
+  "files": [{"id": "f32", "quant": "F32", "repo": "stable-diffusion-v1-5/stable-diffusion-v1-5", "files": null, "start": true}]
+ },
+ {
+  "slug": "qwen3-embedding-0.6b",
+  "name": "Qwen3-Embedding-0.6B",
+  "maker": "Qwen",
+  "docs": "docs/models/qwen3.md",
+  "docsAnchor": null,
+  "benchKey": null,
+  "tasks": ["embed"],
+  "tools": false,
+  "parallel": 1,
+  "thinks": false,
+  "files": [{"id": "q8_0", "quant": "Q8_0", "repo": "Qwen/Qwen3-Embedding-0.6B-GGUF", "files": ["Qwen3-Embedding-0.6B-Q8_0.gguf"], "start": true}]
+ },
+ {
+  "slug": "qwen3-embedding-4b",
+  "name": "Qwen3-Embedding-4B",
+  "maker": "Qwen",
+  "docs": "docs/models/qwen3.md",
+  "docsAnchor": null,
+  "benchKey": null,
+  "tasks": ["embed"],
+  "tools": false,
+  "parallel": 1,
+  "thinks": false,
+  "files": [{"id": "q4_k_m", "quant": "Q4_K_M", "repo": "Qwen/Qwen3-Embedding-4B-GGUF", "files": ["Qwen3-Embedding-4B-Q4_K_M.gguf"], "start": true}]
+ },
+ {
+  "slug": "qwen3-reranker-0.6b",
+  "name": "Qwen3-Reranker-0.6B",
+  "maker": "Qwen",
+  "docs": "docs/models/qwen3.md",
+  "docsAnchor": null,
+  "benchKey": null,
+  "tasks": ["rerank"],
+  "tools": false,
+  "parallel": 1,
+  "thinks": false,
+  "files": [{"id": "q8_0", "quant": "Q8_0", "repo": "ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF", "files": ["qwen3-reranker-0.6b-q8_0.gguf"], "start": true}]
+ },
+ {
+  "slug": "qwen3-reranker-4b",
+  "name": "Qwen3-Reranker-4B",
+  "maker": "Qwen",
+  "docs": "docs/models/qwen3.md",
+  "docsAnchor": null,
+  "benchKey": null,
+  "tasks": ["rerank"],
+  "tools": false,
+  "parallel": 1,
+  "thinks": false,
+  "files": [{"id": "q4_k_m", "quant": "Q4_K_M", "repo": "giladgd/Qwen3-Reranker-4B-GGUF", "files": ["Qwen3-Reranker-4B.Q4_K_M.gguf"], "start": true}]
+ },
+ {
+  "slug": "d1-2b",
+  "name": "d1-2B",
+  "maker": "LiquidAI",
+  "docs": "docs/models/lfm3.md",
+  "docsAnchor": "d1-2b-decision-model",
+  "benchKey": null,
+  "tasks": ["decide", "see", "watch"],
+  "tools": false,
+  "parallel": 1,
+  "thinks": false,
+  "files": [
+   {
+    "id": "q4_0",
+    "quant": "Q4_0",
+    "repo": "LiquidAI/d1-2B-GGUF",
+    "files": ["d1-2B-Q4_0.gguf"],
+    "extra": [{"role": "vision", "file": "mmproj-d1-2B-Q8_0.gguf"}],
+    "start": true
+   },
+   {
+    "id": "q4_k_m",
+    "quant": "Q4_K_M",
+    "repo": "LiquidAI/d1-2B-GGUF",
+    "files": ["d1-2B-Q4_K_M.gguf"],
+    "extra": [{"role": "vision", "file": "mmproj-d1-2B-Q8_0.gguf"}]
+   },
+   {
+    "id": "q8_0",
+    "quant": "Q8_0",
+    "repo": "LiquidAI/d1-2B-GGUF",
+    "files": ["d1-2B-Q8_0.gguf"],
+    "extra": [{"role": "vision", "file": "mmproj-d1-2B-Q8_0.gguf"}]
+   }
+  ]
+ },
+ {
+  "slug": "d1-omni-2b",
+  "name": "d1-Omni-2B",
+  "maker": "LiquidAI",
+  "docs": "docs/models/lfm3.md",
+  "docsAnchor": "d1-2b-decision-model",
+  "benchKey": null,
+  "tasks": ["decide", "see", "watch"],
+  "tools": false,
+  "parallel": 1,
+  "thinks": false,
+  "files": [
+   {
+    "id": "q8_0",
+    "quant": "Q8_0",
+    "repo": "LiquidAI/d1-Omni-2B-GGUF",
+    "files": ["d1-Omni-2B-Q8_0.gguf"],
+    "extra": [{"role": "vision", "file": "mmproj-d1-Omni-2B-Q8_0.gguf"}],
+    "start": true
+   }
+  ]
+ },
+ {
+  "slug": "d3-lite",
+  "name": "vllm-sr d3-lite",
+  "maker": "vllm-sr",
+  "docs": "docs/models/qwen35.md",
+  "docsAnchor": "decision-models-vllm-d3-kev",
+  "benchKey": null,
+  "tasks": ["decide", "see"],
+  "tools": false,
+  "parallel": 1,
+  "thinks": false,
+  "files": [
+   {
+    "id": "q8_0",
+    "quant": "Q8_0",
+    "repo": "ggml-org/vllm-d3-lite-GGUF",
+    "files": ["vllm-d3-lite-Q8_0.gguf"],
+    "extra": [{"role": "vision", "file": "mmproj-vllm-d3-lite-Q8_0.gguf"}],
+    "start": true
+   }
+  ]
+ },
+ {
+  "slug": "d3-nano",
+  "name": "vllm-sr d3-nano",
+  "maker": "vllm-sr",
+  "docs": "docs/models/qwen35.md",
+  "docsAnchor": "decision-models-vllm-d3-kev",
+  "benchKey": null,
+  "tasks": ["decide", "see"],
+  "tools": false,
+  "parallel": 1,
+  "thinks": false,
+  "files": [
+   {
+    "id": "q8_0",
+    "quant": "Q8_0",
+    "repo": "ggml-org/vllm-d3-nano-GGUF",
+    "files": ["vllm-d3-nano-Q8_0.gguf"],
+    "extra": [{"role": "vision", "file": "mmproj-vllm-d3-nano-Q8_0.gguf"}],
+    "start": true
+   }
+  ]
+ },
+ {
+  "slug": "kev-4b",
+  "name": "Kev-4B",
+  "maker": "jaredpalmer",
+  "docs": "docs/models/qwen35.md",
+  "docsAnchor": "decision-models-vllm-d3-kev",
+  "benchKey": null,
+  "tasks": ["decide"],
+  "tools": false,
+  "parallel": 1,
+  "thinks": false,
+  "files": [{"id": "q4_k_m", "quant": "Q4_K_M", "repo": "ggml-org/Kev-4B-GGUF", "files": ["Kev-4B-Q4_K_M.gguf"], "start": true}]
+ },
+ {
+  "slug": "decision-2.0-kai",
+  "name": "Decision-2.0-Kai-0.6B",
+  "maker": "vllm-sr",
+  "docs": "docs/models/qwen3.md",
+  "docsAnchor": null,
+  "benchKey": null,
+  "tasks": ["decide"],
+  "tools": false,
+  "parallel": 1,
+  "thinks": false,
+  "files": [
+   {
+    "id": "q8_0",
+    "quant": "Q8_0",
+    "repo": "vllm-sr/Decision-2.0-Kai-0.6B",
+    "files": ["Decision-2.0-Kai-0.6B-Q8_0.gguf"],
+    "start": true,
+    "convert": true
+   }
+  ]
+ }
+]

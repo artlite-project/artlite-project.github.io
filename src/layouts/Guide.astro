@@ -1,0 +1,102 @@
+---
+/** A page of running text: a tinted head with its picture, the guides' menu at the left, the page's headings at the right. */
+import TileIcon from '../components/TileIcon.astro'
+import { GROUPS, guides, hueOfGuide, thin } from '../lib/guides'
+import type { ArtName } from '../lib/tiles'
+import Base from './Base.astro'
+interface Heading { depth: number; slug: string; text: string }
+interface Props { title: string; description: string; icon: ArtName; hue: number; headings?: Heading[]; current?: string; crumb?: { href: string; label: string }; menu?: boolean; pageTitle?: string }
+const { title, description, icon, hue, headings = [], current, crumb, menu = true, pageTitle } = Astro.props
+const all = await guides()
+const toc = headings.filter((h) => h.depth === 2)
+---
+<Base title={pageTitle ?? title.replaceAll('*', '')} {description}>
+  <div class="wrap page" style={`--h:${hue}`}>
+    <header class="tint">
+      <div class="say">
+        {crumb && <p class="crumb"><a href={crumb.href}>{crumb.label}</a></p>}
+        <h1 set:html={thin(title)} />
+        <p class="lead">{description}</p>
+      </div>
+      <TileIcon name={icon} hue={hue} width={300} play />
+    </header>
+    <div class:list={['cols', { plain: !menu }]}>
+      {menu && (
+        <nav class="menu" aria-label="Guides" data-pagefind-ignore>
+          <details open>
+            <summary>All guides</summary>
+            <div class="groups">
+              {GROUPS.map(([id, name]) => (
+                <div>
+                  <h2>{name}</h2>
+                  <ul class="list">
+                    {all.filter((g) => g.data.group === id).map((g) => (
+                      <li><a href={`/guides/${g.id}/`} aria-current={g.id === current ? 'page' : undefined} style={`--h:${hueOfGuide(g)}`}>{g.data.nav}</a></li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </details>
+        </nav>
+      )}
+      <article class="prose"><slot /></article>
+      {toc.length > 2 && (
+        <nav class="toc" aria-label="On this page" data-pagefind-ignore>
+          <h2>On this page</h2>
+          <ul class="list">{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        </nav>
+      )}
+    </div>
+    <slot name="after" />
+  </div>
+</Base>
+<script>
+  // the menu is a drawer on a phone; the list of headings follows the page
+  const drawer = document.querySelector<HTMLDetailsElement>('.menu details')
+  const narrow = matchMedia('(max-width: 980px)')
+  const fold = () => { if (drawer) drawer.open = !narrow.matches }
+  fold()
+  narrow.addEventListener('change', fold)
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('.toc a')].map((a) => [decodeURIComponent(a.hash.slice(1)), a]))
+  if (links.size) {
+    const heads = [...links.keys()].map((id) => document.getElementById(id)).filter((h) => h !== null)
+    const mark = () => {
+      const at = heads.filter((h) => h.getBoundingClientRect().top < 180).at(-1) ?? heads[0]
+      for (const [id, a] of links) a.toggleAttribute('data-on', id === at?.id)
+    }
+    addEventListener('scroll', mark, { passive: true })
+    mark()
+  }
+</script>
+<style>
+  .page { padding-block: 18px var(--band); }
+  header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px clamp(28px, 5vw, 80px); align-items: center; padding: clamp(28px, 4.4vw, 64px); border-radius: var(--r-l); margin-bottom: clamp(36px, 4.5vw, 64px); }
+  .say { display: grid; gap: 16px; }
+  .crumb { font-size: var(--t-small); font-weight: 620; }
+  .crumb a { color: var(--ink-2); text-decoration: none; }
+  .crumb a:hover { color: var(--ink); text-decoration: underline; }
+  h1 { font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4.4rem); }
+  .cols { display: grid; grid-template-columns: 11.5rem minmax(0, var(--read)) 11.5rem; justify-content: space-between; gap: 40px clamp(28px, 4vw, 56px); align-items: start; }
+  .cols.plain { grid-template-columns: minmax(0, var(--read)) 13rem; justify-content: start; gap: 40px clamp(40px, 8vw, 120px); }
+  .menu, .toc { position: sticky; top: 96px; font-size: var(--t-small); line-height: 1.35; max-height: calc(100dvh - 120px); overflow: auto; scrollbar-width: thin; }
+  .groups { display: grid; gap: 26px; }
+  nav h2 { font-size: var(--t-tiny); font-weight: 700; letter-spacing: 0; line-height: 1.4; color: var(--ink-3); margin-bottom: 6px; font-variation-settings: 'FLAR' 0; }
+  .list a { display: block; padding: 6px 0; color: var(--ink-2); text-decoration: none; }
+  .list a:hover { color: var(--ink); }
+  .menu a[aria-current] { color: var(--ink); font-weight: 720; }
+  .menu a[aria-current]::before { content: ''; display: inline-block; width: 0.62em; height: 0.62em; border-radius: 0.14em; margin-right: 0.55em; background: oklch(var(--tile-l) var(--tile-c) var(--h)); }
+  .toc a[data-on] { color: var(--ink); font-weight: 640; }
+  summary { display: none; }
+  @media (max-width: 1180px) { .cols { grid-template-columns: 11.5rem minmax(0, var(--read)); justify-content: start; } .toc { display: none; } .cols.plain { grid-template-columns: minmax(0, var(--read)); } }
+  @media (max-width: 980px) {
+    .cols, .cols.plain { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .menu { position: static; max-height: none; }
+    summary { display: flex; align-items: center; justify-content: space-between; padding: 13px 18px; border-radius: var(--r); font-weight: 640; font-size: 1rem; cursor: pointer; box-shadow: inset 0 0 0 1.5px var(--line-strong); list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: ''; width: 9px; height: 9px; border: solid var(--ink-3); border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -3px; }
+    details[open] summary::after { rotate: 225deg; translate: 0 2px; }
+    .groups { padding: 20px 18px 4px; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
+  }
+  @media (max-width: 700px) { header { grid-template-columns: minmax(0, 1fr); } header > :global(svg) { width: 148px; order: -1; } }
+</style>

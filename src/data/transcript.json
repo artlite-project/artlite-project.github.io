@@ -1,0 +1,114 @@
+{
+ "model": "MOSS-Transcribe-Diarize 0.9B",
+ "seconds": 89,
+ "took": {
+  "encoder": 0.26,
+  "prompt": 0.16,
+  "generation": 6.47
+ },
+ "credit": "LibriSpeech, CC BY 4.0",
+ "segments": [
+  {
+   "start": 0.39,
+   "speaker": "S01",
+   "text": "Yet these thoughts affected Hester Prynne less with hope than apprehension.",
+   "end": 4.63
+  },
+  {
+   "start": 5.83,
+   "speaker": "S02",
+   "text": "Saturday, August fifteenth.",
+   "end": 7.75
+  },
+  {
+   "start": 8.68,
+   "speaker": "S02",
+   "text": "The sea unbroken all round, no land in sight.",
+   "end": 12.05
+  },
+  {
+   "start": 13.12,
+   "speaker": "S01",
+   "text": "This outward mutability indicated and did not more than fairly express the various properties of her inner life.",
+   "end": 19.82
+  },
+  {
+   "start": 20.54,
+   "speaker": "S03",
+   "text": "You'll never dig it out of the Astor library.",
+   "end": 22.84
+  },
+  {
+   "start": 23.84,
+   "speaker": "S02",
+   "text": "The horizon seems extremely distant.",
+   "end": 26.04
+  },
+  {
+   "start": 27.61,
+   "speaker": "S01",
+   "text": "Hester Prynne, nevertheless, the loving mother of this one child, ran little risk of erring on the side of undue severity.",
+   "end": 35.69
+  },
+  {
+   "start": 37.01,
+   "speaker": "S03",
+   "text": "He was unable to decide exactly what it should be.",
+   "end": 39.73
+  },
+  {
+   "start": 41.17,
+   "speaker": "S02",
+   "text": "You seem anxious, my uncle, I said, seeing him continually with his glass to his eye. Anxious?",
+   "end": 47.73
+  },
+  {
+   "start": 48.78,
+   "speaker": "S01",
+   "text": "Pearl was a born outcast of the infantile world.",
+   "end": 51.98
+  },
+  {
+   "start": 53.02,
+   "speaker": "S02",
+   "text": "One might be, with less reason than now.",
+   "end": 55.64
+  },
+  {
+   "start": 57.14,
+   "speaker": "S03",
+   "text": "It is such a noble ambition that it is a pity it has usually such a shallow foundation.",
+   "end": 63.11
+  },
+  {
+   "start": 64.66,
+   "speaker": "S01",
+   "text": "Pearl saw and gazed intently, but never sought to make acquaintance.",
+   "end": 68.71
+  },
+  {
+   "start": 69.3,
+   "speaker": "S02",
+   "text": "I am not complaining that the rate is slow, but that the sea is so wide.",
+   "end": 73.48
+  },
+  {
+   "start": 74.98,
+   "speaker": "S03",
+   "text": "He wanted to begin at the top of the ladder.",
+   "end": 77.54
+  },
+  {
+   "start": 78.45,
+   "speaker": "S01",
+   "text": "If spoken to, she would not speak again.",
+   "end": 80.77
+  },
+  {
+   "start": 81.61,
+   "speaker": "S02",
+   "text": "We are losing time, and the fact is, I have not come all this way to take a little sail upon a pond on a raft.",
+   "end": 88.45
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+---
+title: Chat with a model *on your own PC*
+nav: Chat
+description: Talk to a language model in your browser, in the terminal or in your favorite chat program. It runs on your own NPU.
+icon: chat
+group: do
+order: 1
+next: [thinking, images-and-video, coding-agents]
+---
+
+You type a question in your browser and a language model answers. The model runs on the <Term is="npu">NPU</Term> in your PC. After the first start, it works without the internet.
+
+<Say you>In one short sentence: what is a prime number?</Say>
+
+<Say who="Gemma 4 E4B" took="0.7 seconds">A prime number is a whole number greater than 1 that has only two divisors: 1 and itself.</Say>
+
+## The model to use
+
+<Model slug="gemma-4-e4b" why="Quick, and small enough for a PC with 16 GB of memory." task="chat" />
+
+Start with this one. Open a <Term is="terminal">terminal</Term> where Artlite is active, as in the [installation](/start/), and download it:
+
+<Get model="gemma-4-e4b" />
+
+## Start the chat
+
+Start the <Term is="server">server</Term>, the program that runs the model and shows the chat page:
+
+```bash
+artlite-server -m ggml-org/gemma-4-E4B-it-GGUF/gemma-4-E4B-it-Q4_0.gguf
+```
+
+Wait for the line with `ready:`, then open `http://127.0.0.1:8080` in your browser. Leave the terminal window open while you chat. Ctrl+C stops the server.
+
+The first start takes longer, from seconds to a few minutes, because Artlite prepares the model for your NPU. It also downloads the chat page, so be online that one time.
+
+Only your own PC can reach the server. To chat from your phone or another computer, see [sharing](/guides/share/).
+
+## Use the chat page
+
+The page comes from llama.cpp, a well-known program for running models at home. Under each answer it shows how long the answer took.
+
+<Screen is="chat" />
+
+- **Ask about a file.** Attach a text file or a PDF with the **+** button. A PDF of scanned pages may not work.
+- **Let it think first.** For a sum or a puzzle, click the light bulb next to the model's name and pick a level. The model then [thinks](/guides/thinking/) before it answers.
+- **Show it a picture.** Gemma 4 reads only text here. For pictures, take [a model that can see](/guides/images-and-video/).
+
+Once you have downloaded several models, start the server without naming one:
+
+```bash
+artlite-server
+```
+
+Then pick a model at the bottom of the message box. The light bulb moves into the same list, under **Reasoning**. Qwen4, below, comes in two files. It is in the list only when you add it in [a short settings file](/guides/several-models/#a-model-is-missing-from-the-list).
+
+## Take a larger model
+
+A larger model knows more and takes more memory.
+
+<Model slug="qwen4-35b-a3b" why="A much larger model that still answers quickly." task="chat" />
+
+<Model slug="qwen3.8-27b" why="For careful answers, when you can wait." task="chat" />
+
+<Tabs tabs={['Qwen4 35B-A3B', 'Qwen3.8 27B']} label="Model">
+<Fragment slot="a">
+
+It writes about 30 <Term is="token">tokens</Term> a second in plain text, nearly as fast as Gemma 4, and about twice as many in math and tables.
+
+A PC with 32 GB of memory holds it whole. On a PC with 24 GB, Artlite keeps a part of it on the disk and reads that part when it is needed. You set nothing for this, and the answers stay the same. They take longer to write.
+
+The download is larger than the memory it takes, because a table of 11.5 GB always stays on the disk.
+
+<Get model="qwen4-35b-a3b" with={['drafter']} />
+
+```bash
+artlite-server -m unsloth/Qwen4-35B-A3B-GGUF/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
+```
+
+</Fragment>
+<Fragment slot="b">
+
+This file needs a PC with 32 GB of memory. [Its page](/models/qwen3.8-27b/) has smaller ones for PCs with less. It writes about 8 tokens a second, so a page takes about 80 seconds. If you let it think first, you wait longer still.
+
+<Get model="qwen3.8-27b" with={[]} />
+
+```bash
+artlite-server -m lmstudio-community/Qwen3.8-27B-GGUF/Qwen3.8-27B-Q4_K_M.gguf
+```
+
+</Fragment>
+</Tabs>
+
+## What to expect
+
+These are the times of Gemma 4 E4B on a Ryzen AI Max+ 395:
+
+| What it does | How fast |
+|---|---|
+| Reads a page and a half | in under half a second |
+| Reads 50 pages | in about 13 seconds |
+| Writes, early in a chat | about 33 tokens a second |
+| Writes, after 50 pages of chat | about 20 tokens a second |
+
+A token is about three quarters of a word, so even the slower speed is faster than you read.
+
+While the server runs, it remembers what it has read. In a long chat it reads only your new message. When you go back to an earlier chat, it continues there the same way.
+
+## Ask from the terminal
+
+`artlite-cli` answers one question and exits. That suits a script or a quick try:
+
+```bash
+artlite-cli -m ggml-org/gemma-4-E4B-it-GGUF/gemma-4-E4B-it-Q4_0.gguf -p "Give me three ideas for dinner with eggs and spinach."
+```
+
+If the question is long, save it in a file and use `-f question.txt` in place of `-p`.
+
+## Use another chat program
+
+Open WebUI and many other chat programs can use a server that understands OpenAI's <Term is="api">API</Term>, and Artlite's does. Start it with `-m` as above, keep it running, and give the program this:
+
+| Setting | Value |
+|---|---|
+| Base URL | `http://127.0.0.1:8080/v1` |
+| API key | anything, for example `none` |
+| Model | any name |
+
+## When something goes wrong
+
+### The first answer does not come
+
+The server is still preparing the model. Watch its terminal window for the line with `ready:`.
+
+### It says that the request exceeds the context size
+
+The chat, with the files in it, has outgrown its room of 32,768 tokens, about 50 pages. Start a new chat, or add `-c 65536` to the server's command for twice the room. With Gemma 4, that takes about 1.8 GB more memory.
+
+For anything else, see [help](/help/).

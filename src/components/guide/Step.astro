@@ -1,0 +1,15 @@
+---
+interface Props { title: string }
+---
+<li class="step">
+  <h3>{Astro.props.title}</h3>
+  <div class="in"><slot /></div>
+</li>
+<style>
+  .step { counter-increment: step; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 14px 10px; margin: 0; }
+  .step::before { content: counter(step); font-weight: 100; font-size: 2.7rem; line-height: 0.86; letter-spacing: -0.05em; color: var(--c-artlite); }
+  h3 { margin: 0; align-self: center; }
+  .in { grid-column: 2; display: grid; gap: 16px; min-width: 0; }
+  .in > :global(*) { margin: 0; }
+  @media (max-width: 560px) { .in { grid-column: 1 / -1; } }
+</style>

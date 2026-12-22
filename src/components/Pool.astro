@@ -1,0 +1,10 @@
+---
+/** Qwen4's experts, in memory and on the disk (Experts.svelte). The speeds: docs/models/qwen4.md, UD-IQ4_XS with its DFlash2 drafter after a 1K prompt. */
+import answer from '../data/answer.json'
+import { modelOf } from '../lib/catalog'
+import Experts from './Experts.svelte'
+const m = modelOf('qwen4-35b-a3b')
+const words = answer.pieces.slice(0, answer.pieces.indexOf('.') + 1)
+---
+<Experts client:visible slug={m.slug} start={m.start.id} names={Object.fromEntries(m.files.map((f) => [f.id, f.quant]))} {words}
+  speeds={[{ what: 'All experts in memory', tps: 27.6 }, { what: 'Half of them on the disk', tps: 16.3 }]} />

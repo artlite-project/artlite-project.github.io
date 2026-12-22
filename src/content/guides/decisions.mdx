@@ -1,0 +1,145 @@
+---
+title: Get a *decision* in milliseconds
+nav: Decisions
+description: Sort, check and route text or pictures. A decision model picks an answer and says how sure it is, in a fraction of a second.
+icon: decide
+group: do
+order: 5
+next: [search, tools-and-json, images-and-video]
+---
+
+A decision model answers with a yes or no, a choice or a score, and tells you how sure it is. It writes no text, so a short question takes a few hundredths of a second. Your own program asks and acts on the answer, and your text stays on your PC.
+
+Here d1-2B compared two sentences:
+
+<Say you>
+
+The tourist industry continued to expand, and though it became one of the top two income earners in Spain, a realization that unrestricted mass tourism was leading to damaging long-term consequences also began to grow.
+
+Tourism is not very big in Spain.
+
+</Say>
+
+<Say who="d1-2B" took="35 ms">Contradiction 89%, neutral 8%, follows 3%.</Say>
+
+The second sentence contradicts the first, and the model is fairly sure of it. In the same way you can sort mail into folders, hold back rude comments, or choose who should handle a request.
+
+## The model to use
+
+<Model slug="d1-2b" why="The one to start with. It reads texts, pictures and videos." task="decide" />
+
+<Model slug="d3-lite" why="A little quicker on a single question. It reads texts and pictures." task="decide" />
+
+<Model slug="d1-omni-2b" why="Like d1-2B, and it also hears recordings and spoken questions." task="decide" />
+
+If these get your questions wrong, try a larger one: [Kev-4B](/models/kev-4b/), for text only, or [d3-nano](/models/d3-nano/).
+
+## Get it and start it
+
+<Get model="d1-2b" />
+
+```bash
+artlite-server -m LiquidAI/d1-2B-GGUF/d1-2B-Q4_0.gguf --mmproj LiquidAI/d1-2B-GGUF/mmproj-d1-2B-Q8_0.gguf
+```
+
+The file after `--mmproj` is the <Term is="mmproj">vision file</Term>, for pictures. The first start takes longer, because Artlite prepares the model for your NPU. Leave the <Term is="server">server</Term> running in its window. Its web page is of no use here, because a decision model cannot chat.
+
+## Ask your first questions
+
+You send a `state`, which is the text to judge, and one or more questions about it. There are three types:
+
+| Type | You give | You get |
+|---|---|---|
+| `noul` | a yes or no question | the probability of yes, from 0 to 1 |
+| `choice` | the options, each with a short description | the name of the chosen option |
+| `score` | 2 to 10 levels, from low to high | the number of the level, counted from 0 |
+
+Save this as `decide.py`. It asks one question of each type about a customer's message:
+
+```python
+import json
+import urllib.request
+
+body = {
+    "state": "I was charged twice this month, please refund one of them.",
+    "questions": {
+        "refund": {"type": "noul", "instructions": "Is the customer asking for a refund?"},
+        "team": {"type": "choice", "instructions": "Which team should handle this?",
+                 "criteria": {"billing": "Charges, refunds", "technical": "App faults"}},
+        "urgency": {"type": "score", "instructions": "How urgent is this?",
+                    "criteria": ["can wait", "this week", "today"]},
+    },
+}
+
+request = urllib.request.Request("http://127.0.0.1:8080/v1/systemone", json.dumps(body).encode(),
+                                 {"Content-Type": "application/json"})
+answers = json.load(urllib.request.urlopen(request))["answers"]
+print(json.dumps(answers, indent=2))
+```
+
+Open a second window with Artlite's environment active, go to the same folder and run it:
+
+```bash
+python decide.py
+```
+
+Every answer comes back under the name you gave its question, here `refund`, `team` and `urgency`. A `choice` and a `score` also bring `probabilities`, one for every option or level, and `confidence`, which says from 0 to 1 how sure the model is.
+
+With d3-lite, d3-nano and Kev-4B, a score can lie between two levels, such as 1.4.
+
+## Decide when to trust it
+
+Some answers are close. We gave d1-2B the sentence "She seemed so different" and asked whether this one follows from it: "She had changed a lot since the last time we'd seen her."
+
+<Say who="d1-2B" took="34 ms">Neutral 49%, follows 48%, contradiction 3%.</Say>
+
+Two answers are almost tied. Let your program act by itself only above a level that you choose, and show the rest to a person.
+
+We also asked it 50 questions from each of four public test sets: film reviews, news topics, yes or no questions, and claims about a text. It got between 86% and 98% of them right. Try it on your own examples before you rely on it.
+
+## Ask many questions at once
+
+Put all your questions about one text into one request. d1-2B then reads the text once. Eight questions about a text of 150 words took 84 milliseconds together, and 370 when each was asked alone.
+
+The probabilities change a little when questions share a request, and in our tests one moved by as much as 0.27. If you need every question judged alone, add `"set_size": 1` next to `"state"`. This works with the two d1 models.
+
+## Ask about a picture
+
+Add these lines to `decide.py`, above the line that starts with `request =`:
+
+```python
+import base64
+
+with open("photo.jpg", "rb") as f:
+    body["images"] = ["data:image/jpeg;base64," + base64.b64encode(f.read()).decode()]
+```
+
+Then change the questions to fit your picture. In `state`, put a text that belongs to it, or `None` if there is none. A request takes up to 8 pictures.
+
+One question about a picture of 512 × 512 takes 86 milliseconds, and eight questions about it take 126. With a picture of 1280 × 1280, one question takes 0.6 seconds.
+
+The [server's documentation](https://github.com/artlite-project/artlite/blob/main/docs/server.md#decisions) describes how to send videos, recordings and spoken questions.
+
+## What it saves
+
+On a Ryzen AI Max+ 395, d1-2B answers a question about half a page of text in 49 milliseconds, and about a page and a half in 149. The <Term is="gpu">graphics chip</Term> of the same PC takes 69 and 298 milliseconds with llama.cpp, another program that runs models, and about three times the energy.
+
+With only a few sentences, the graphics chip is quicker, at 22 milliseconds against 33. It still takes twice the energy.
+
+## Use it beside a chat model
+
+A chat model can stay loaded next to a decision model: see [several models](/guides/several-models/). For a decision now and then, the chat model alone may do: it can [pick one of a few answers](/guides/tools-and-json/#other-shapes) that you give it.
+
+## When something goes wrong
+
+### A chat request is refused
+
+A decision model writes no text. Send your questions to `/v1/systemone`, as `decide.py` does.
+
+### A picture is refused
+
+Start the server with `--mmproj` and the vision file, as above. Kev-4B takes no pictures.
+
+### The text is too long
+
+With d1-2B, a text, its pictures and a question have to fit in 4,096 <Term is="token">tokens</Term>, about 6 pages of text. With d3-lite and d3-nano the limit is 2,048, about 3 pages. Send a long text in parts.

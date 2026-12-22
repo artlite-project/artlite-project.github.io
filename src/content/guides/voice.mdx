@@ -1,0 +1,139 @@
+---
+title: Let your PC *read aloud*
+nav: Voice
+description: Turn text into speech on your own NPU, ask a question and hear the answer, or build an app you can talk with.
+icon: speak
+group: do
+order: 8
+next: [transcription, chat, images-and-video]
+---
+
+Give your PC a sentence and it reads it out in a female or male voice. Ask it a question and it can answer aloud. The speech is made on your NPU, so your text stays with you.
+
+<Listen id="speech-sunrise" label="A sentence spoken by LFM3-Audio" />
+
+The recording says: “The revelation of his love lighted and brightened slowly, till it flamed like a sunrise over him, and left him in burning wonder.”
+
+## The model to use
+
+<Model slug="lfm3-audio-2b" why="Reads text aloud." task="speak" />
+
+<Model slug="lfm3-omni-2b" why="Answers aloud, also about pictures." task="speak" />
+
+Start with LFM3-Audio. It comes as two files: the model, and a second one that lets it hear and speak.
+
+<Get model="lfm3-audio-2b" />
+
+## Read a text aloud
+
+Type your sentence between the quotes:
+
+```bash
+artlite-cli -m LiquidAI/LFM3-Audio-2B-GGUF/LFM3-Audio-2B-Q4_K_M.gguf --mmproj LiquidAI/LFM3-Audio-2B-GGUF/mmproj-LFM3-Audio-2B-Q8_0.gguf --tts "Hello there." -o hello.wav
+```
+
+Open `hello.wav` in any audio player. The first run takes longer, because Artlite prepares the model for your NPU.
+
+<Listen id="speech-yarn" label="A sentence spoken by LFM3-Audio" />
+
+This one says: “The hair was of brown yarn and hung down on her neck in several neat braids.”
+
+Add these to the command to change what you hear:
+
+| Add | What it does |
+|---|---|
+| `--voice male` | Uses the male voice. Without it, you hear the female one. |
+| `--language de` | Reads a German text. Without it, the model expects English. |
+| `-n 1500` | Allows two minutes of speech. Without it, the speech stops after about 40 seconds, even in the middle of your text. |
+
+The other languages are `ar`, `da`, `el`, `en-gb`, `es`, `fi`, `fr`, `he`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `sv`, `tr` and `zh`. The model cannot copy a voice from a recording.
+
+## What to expect
+
+On a Ryzen AI Max+ 395, speech is ready about 2.5 times faster than it plays: 9 seconds of it take 3.5 seconds, and 41 seconds take 16.4.
+
+The speech is clear. We had 200 sentences read aloud and gave them to a speech recognition program. It got about 97 of every 100 words right.
+
+## Ask and hear the answer
+
+LFM3-Omni answers in speech and writes the words on the screen as it goes. Download it:
+
+<Get model="lfm3-omni-2b" />
+
+Then ask, and open `reply.wav` to hear the answer:
+
+```bash
+artlite-cli -m LiquidAI/LFM3-Omni-2B-GGUF/LFM3-Omni-2B-Q4_K_M.gguf --mmproj LiquidAI/LFM3-Omni-2B-GGUF/mmproj-LFM3-Omni-2B-Q8_0.gguf -p "What is the capital of France? Answer in one sentence." --speak reply.wav
+```
+
+<Listen id="reply-paris" label="LFM3-Omni answers aloud" />
+
+This answer says “The capital of France is Paris.” Its 2.8 seconds of speech took 1.37 seconds to make.
+
+You can ask with your voice too. Record the question, and put `--audio question.wav` in place of `-p` and its text. Keep `--speak reply.wav`: without it, you get a transcript of your question.
+
+To ask about a picture, add `--image photo.jpg`. With a picture you can leave out `--speak`, and the answer comes as text. Here the question was spoken, and the picture shows an astronaut:
+
+<Say you>What animal is the astronaut riding?</Say>
+
+<Say who="LFM3-Omni" took="1.07 seconds">The astronaut is riding a **horse**. You can see the horse’s mane, tail, four legs (with one raised in a gallop), and saddle/bridle clearly in the image, set against a desert-like background.</Say>
+
+## Use it from your own program
+
+Start the <Term is="server">server</Term> with LFM3-Audio and leave its window open:
+
+```bash
+artlite-server -m LiquidAI/LFM3-Audio-2B-GGUF/LFM3-Audio-2B-Q4_K_M.gguf --mmproj LiquidAI/LFM3-Audio-2B-GGUF/mmproj-LFM3-Audio-2B-Q8_0.gguf
+```
+
+Open a second window with Artlite's environment active, and install OpenAI's Python package. Here it talks to your own server, and nothing goes to OpenAI.
+
+```bash
+uv pip install openai
+```
+
+Save this as `speak.py`:
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key="none")
+speech = client.audio.speech.create(
+    model="lfm3", voice="female", response_format="wav",
+    input="Your coffee is ready.")
+speech.write_to_file("coffee.wav")
+```
+
+Then run it, and open `coffee.wav`:
+
+```bash
+python speak.py
+```
+
+This way you get American English and about 40 seconds at most, so send a long text in pieces. For another language or a longer text, use the server's `/tts` address with `lang` and `n_predict`. It can also send the sound while it is being made, and the first of it arrives after 0.17 seconds. The [server documentation](https://github.com/artlite-project/artlite/blob/main/docs/server.md#speech) lists all the fields.
+
+Open WebUI can read its answers aloud through this server. Set the voice there to `female` or `male`.
+
+## Talk back and forth
+
+For a spoken conversation, you need an app that uses OpenAI's realtime <Term is="api">API</Term>. You talk, the model answers aloud, and it remembers what was said. The built-in web chat takes your voice too, but it answers in writing.
+
+Stop the other server with Ctrl+C and start one with LFM3-Omni:
+
+```bash
+artlite-server -m LiquidAI/LFM3-Omni-2B-GGUF/LFM3-Omni-2B-Q4_K_M.gguf --mmproj LiquidAI/LFM3-Omni-2B-GGUF/mmproj-LFM3-Omni-2B-Q8_0.gguf
+```
+
+Your app connects to `ws://127.0.0.1:8080/v1/realtime`. The model begins to speak 0.36 seconds after your turn ends.
+
+If you write the app yourself, two things matter. The server does not listen for pauses, so your app has to say when a turn is over. And the model may choose to answer in text, unless you set `output_modalities` to `["audio"]`. The [server documentation](https://github.com/artlite-project/artlite/blob/main/docs/server.md#speech) has the messages and the sound formats.
+
+## When something goes wrong
+
+### It says that the model has no speech output
+
+The `--mmproj` file is missing from the command, or the model is one that cannot speak. Use both files of LFM3-Audio or LFM3-Omni.
+
+### The server refuses the voice or the format
+
+The voices are `female` and `male`, and the formats are `wav` and `pcm`. Some programs ask for others, such as `mp3`, until you change their settings.

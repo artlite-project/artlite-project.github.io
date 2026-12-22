@@ -1,0 +1,146 @@
+---
+import Apps from '../components/Apps.astro'
+import Board from '../components/Board.svelte'
+import Checker from '../components/Checker.svelte'
+import Exhibits from '../components/Exhibits.astro'
+import Hero from '../components/Hero.svelte'
+import Painted from '../components/Painted.astro'
+import Pool from '../components/Pool.astro'
+import Race from '../components/Race.svelte'
+import Setup from '../components/Setup.astro'
+import TileIcon from '../components/TileIcon.astro'
+import Versus from '../components/Versus.astro'
+import answer from '../data/answer.json'
+import { COURSES, FASTER, times } from '../lib/bench'
+import { HOME, groups } from '../lib/board'
+import { MODELS, modelOf } from '../lib/catalog'
+import { SITE } from '../lib/site'
+import Base from '../layouts/Base.astro'
+const lines = {
+  chat: { text: 'Gemma 4 E4B answers at 33 tokens a second.', href: '/models/gemma-4-e4b/' },
+  code: { text: 'Claude Code, Codex and opencode each fixed a bug in a Python package with Qwen3.6 35B.', href: '/guides/coding-agents/' },
+  see: { text: 'MiniCPM-V starts to describe a photo within about half a second.', href: '/models/minicpm-v-4.7/' },
+  paint: { text: 'MOSS-Image writes real words into its pictures.', href: '/models/moss-image/' },
+  decide: { text: 'A decision model answers a question in 31 milliseconds.', href: '/guides/decisions/' },
+  search: { text: 'Qwen3-Embedding reads 11,600 tokens of your documents a second.', href: '/guides/search/' },
+  listen: { text: 'MOSS writes down who said what, with the time of every sentence.', href: '/guides/transcription/' },
+  speak: { text: 'LFM3-Omni starts to answer aloud 0.36 seconds after your turn ends.', href: '/guides/voice/' },
+}
+const qwen4 = modelOf('qwen4-35b-a3b')
+---
+<Base>
+  <section class="hero wrap">
+    <div class="say">
+      <h1>Many cores <br />make <em>light</em> work.</h1>
+      <p class="lead">Your AMD Ryzen AI PC has a processor made for AI, and it sits idle. Artlite puts it to work: chat, coding agents, pictures and speech, all on your own machine.</p>
+      <div class="go">
+        <a class="btn" href="/start/">Get started</a>
+        <a class="btn quiet" href="#check">Does my PC have one?</a>
+      </div>
+      <p class="small">Free and open source, for Linux and Windows 11.</p>
+    </div>
+    <div class="show"><Hero client:load {lines} /></div>
+  </section>
+
+  <section class="band wrap" id="race">
+    <Race client:visible courses={COURSES} answer={answer.pieces} question={answer.question} start="Qwen3.6 35B-A3B">
+      <div class="head">
+        <h2>Feel the <em>difference</em></h2>
+        <p class="lead">Artlite reads prompts {times(FASTER.reading[0]).slice(0, -1)} to {times(FASTER.reading[1])} faster than FastFlowLM, the next fastest engine for this NPU, and writes answers {times(FASTER.writing[0]).slice(0, -1)} to {times(FASTER.writing[1])} faster. Start the race and watch both at their measured speeds.</p>
+      </div>
+    </Race>
+    <p class="after"><a class="more" href="/benchmarks/">All benchmarks</a></p>
+  </section>
+
+  <section class="band wrap" id="does">
+    <div class="head">
+      <h2>Made on the <em>NPU</em></h2>
+      <p class="lead">Real results from a Ryzen AI processor running Artlite, with the time each one took.</p>
+    </div>
+    <Exhibits />
+  </section>
+
+  <section class="band wrap" id="paint">
+    <div class="head">
+      <h2>It paints, <em>and it can spell</em></h2>
+      <p class="lead">MOSS-Image follows long descriptions and writes real words into its pictures, in English and Chinese. Pick one and watch it appear.</p>
+    </div>
+    <Painted />
+    <p class="after"><a class="more" href="/guides/image-generation/">Make your own</a></p>
+  </section>
+
+  <section class="band deep" id="check">
+    <div class="wrap">
+      <div class="head">
+        <h2>Does yours <em>have one?</em></h2>
+        <p class="lead">Artlite needs an XDNA 2 NPU. Most PCs with a Ryzen AI processor made since 2024 have one.</p>
+      </div>
+      <Checker client:visible issue={`${SITE.repo}/issues/5`} />
+    </div>
+  </section>
+
+  <section class="band wrap" id="models">
+    <div class="head">
+      <h2>What can <em>yours</em> run?</h2>
+      <p class="lead">A model lives in your PC’s memory while it works. One tile is one gigabyte. Drag the blue handle to the memory you have, and see what fits.</p>
+    </div>
+    <Board client:visible groups={groups(HOME)} />
+    <p class="after"><a class="more" href="/models/">All {MODELS.length} models</a></p>
+  </section>
+
+  <section class="band wrap" id="experts">
+    <div class="head">
+      <h2>Big model, <em>small PC</em></h2>
+      <p class="lead">Qwen4 has 256 experts in each of its layers and asks 8 of them for every word. Artlite keeps the busy ones in memory and leaves the others on the disk until they are called. The answer stays the same, word for word.</p>
+    </div>
+    <Pool />
+    <p class="after"><a class="more" href="/models/qwen4-35b-a3b/">All {qwen4.files.length} sizes of Qwen4</a></p>
+  </section>
+
+  <section class="band wrap" id="energy">
+    <div class="head">
+      <h2>The quiet <em>helper</em></h2>
+      <p class="lead">Your graphics chip can run these models too, and it writes faster. The NPU often reads faster, on about a third of the energy, and leaves the graphics chip free for everything else you do.</p>
+    </div>
+    <Versus />
+    <p class="after"><a class="more" href="/benchmarks/#npu-or-gpu">More comparisons</a></p>
+  </section>
+
+  <section class="band wrap" id="setup">
+    <div class="head">
+      <h2>Three steps <em>to hello</em></h2>
+    </div>
+    <Setup />
+  </section>
+
+  <section class="band wrap apps" id="apps">
+    <div class="head">
+      <h2>Bring your <em>own apps</em></h2>
+      <p class="lead">The server speaks the languages of OpenAI, Anthropic and AUTOMATIC1111. Programs made for them think they are talking to the cloud, and your files stay at home.</p>
+      <p><a class="more" href="/guides/coding-agents/">Set up a coding agent</a></p>
+    </div>
+    <Apps />
+  </section>
+
+  <section class="band wrap open" id="open">
+    <TileIcon name="a" width={150} hue="var(--h-chat)" />
+    <h2>Yours <em>to open</em></h2>
+    <p class="lead">Every line of Artlite is on GitHub, down to the programs that run on each of the NPU’s cores. Use it, read it, change it, and tell us how it runs on your PC.</p>
+    <div class="go">
+      <a class="btn" href={SITE.repo}>Artlite on GitHub</a>
+      <a class="btn quiet" href="/how-it-works/">How it works</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 72px); align-items: center; padding-block: clamp(20px, 3vw, 44px) clamp(48px, 6vw, 88px); }
+  .say { display: grid; gap: 26px; }
+  .say h1 { font-size: var(--t-hero); line-height: 0.93; letter-spacing: -0.047em; text-wrap: wrap; }
+  .go { display: flex; flex-wrap: wrap; gap: 12px; }
+  .after { margin-top: 28px; }
+  .deep { background: var(--bg-deep); }
+  .apps { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+  .apps .head { margin: 0; }
+  .open { display: grid; gap: 24px; justify-items: start; }
+  @media (max-width: 900px) { .hero, .apps { grid-template-columns: minmax(0, 1fr); } .say { gap: 20px; } }
+</style>

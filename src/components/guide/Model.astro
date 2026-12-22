@@ -1,0 +1,25 @@
+---
+/** A model as a link: what it does, its memory. `why`: another line than the catalogue's; `task`: the picture's task. */
+import { modelOf } from '../../lib/catalog'
+import { gbs } from '../../lib/memory'
+import { hueOf, type Task } from '../../lib/tiles'
+import TileIcon from '../TileIcon.astro'
+interface Props { slug: string; why?: string; task?: Task['id'] }
+const { slug, why } = Astro.props
+const m = modelOf(slug), task = Astro.props.task ?? m.columns[0]!, hue = hueOf(task)
+---
+<a class="model tint" href={`/models/${slug}/`} style={`--h:${hue}`}>
+  <TileIcon name={task} hue={hue} width={68} />
+  <span class="say"><b>{m.name}</b><span>{why ?? m.line}</span></span>
+  <span class="gb"><b>{gbs(m.memory)}</b><small>of memory</small></span>
+</a>
+<style>
+  .model { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 20px; align-items: center; padding: 16px 20px; border-radius: var(--r); }
+  .say { display: grid; line-height: 1.4; }
+  .say b { font-size: 1.125rem; font-weight: 720; letter-spacing: -0.015em; }
+  .say span { font-size: var(--t-small); color: var(--ink-2); }
+  .gb { text-align: right; line-height: 1.25; font-size: var(--t-small); color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .gb b { font-size: 1.25rem; font-weight: 740; color: var(--ink); }
+  .gb small { display: block; font-size: var(--t-tiny); color: var(--ink-3); }
+  @media (max-width: 480px) { .model { grid-template-columns: minmax(0, 1fr) auto; } .model > :global(svg) { grid-column: 1 / -1; } }
+</style>

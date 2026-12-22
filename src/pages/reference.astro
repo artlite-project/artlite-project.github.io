@@ -1,0 +1,99 @@
+---
+/** Every option of the tools, every address of the server and every environment variable, in one page with a filter. */
+import Sift from '../components/Sift.astro'
+import Base from '../layouts/Base.astro'
+import { CACHE_COMMANDS, ENVIRONMENT, ROUTES, TOOLS } from '../lib/options'
+import { SITE } from '../lib/site'
+const DOC: Record<string, string> = { 'artlite-server': 'server', 'artlite-cli': 'cli', 'artlite-bench': 'bench', 'artlite-probe': 'probe', 'artlite-cache': 'install' }
+const nav = [...TOOLS.map((t) => [t.tool, t.tool]), ['routes', 'Addresses'], ['environment', 'Variables']] as const
+const count = TOOLS.reduce((n, t) => n + t.groups.reduce((k, g) => k + g.options.length, 0), 0)
+/** `code` marks in the data's plain text. */
+const rich = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/`([^`]+)`/g, '<code>$1</code>')
+---
+<Base title="All options" description={`All ${count} options of artlite-server, artlite-cli and the other tools, the addresses of the server and the environment variables, with a search.`}>
+  <div class="wrap page">
+    <header>
+      <h1>Every <em>option</em></h1>
+      <Sift target="#all" label="Search the options" placeholder="Search this page" />
+    </header>
+    <div class="cols">
+      <nav aria-label="On this page"><ul class="list">{nav.map(([id, name]) => <li><a href={`#${id}`}>{name}</a></li>)}</ul></nav>
+      <div id="all">
+        {TOOLS.map((t) => (
+          <section id={t.tool} data-group>
+            <h2>{t.tool}</h2>
+            <p class="about">{t.about} <a href={`${SITE.docs}docs/${DOC[t.tool] ?? 'README'}.md`}>Docs</a></p>
+            {t.groups.map((g) => (
+              <div class="group" data-group>
+                <h3>{g.name}</h3>
+                <dl>
+                  {g.options.map((o) => (
+                    <div data-item={[...o.tags, o.env ?? ''].join(' ')}>
+                      <dt>{o.flags.map((f) => <code>{f}</code>)}{o.value && <span>{o.value}</span>}</dt>
+                      <dd><p set:html={rich(o.text)} />{(o.default || o.env) && <p class="more-of">{o.default && <span>Default: {o.default}</span>}{o.env && <span>Variable: <code>{o.env}</code></span>}</p>}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+            {t.tool === 'artlite-cache' && (
+              <div class="group" data-group>
+                <h3>Commands</h3>
+                <dl>{CACHE_COMMANDS.map((c) => <div data-item="cache"><dt><code>{c.cmd}</code></dt><dd><p set:html={rich(c.text)} /></dd></div>)}</dl>
+              </div>
+            )}
+          </section>
+        ))}
+        <section id="routes" data-group>
+          <h2>Addresses of the server</h2>
+          <p class="about">What programs can ask of artlite-server, all below <code>http://127.0.0.1:8080</code>.</p>
+          <dl>
+            {ROUTES.map((r) => (
+              <div data-item={`route api ${r.api}`}>
+                <dt><small>{r.method}</small><code>{r.route}</code></dt>
+                <dd><p set:html={rich(r.text)} />{(r.aliases.length > 0 || r.api) && <p class="more-of">{r.api && <span>As in {r.api}</span>}{r.aliases.length > 0 && <span>Also: {r.aliases.map((a, i) => <>{i > 0 && ', '}<code>{a}</code></>)}</span>}</p>}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+        <section id="environment" data-group>
+          <h2>Environment variables</h2>
+          <p class="about">The switches for working on Artlite itself are in <a href={`${SITE.docs}docs/development.md`}>its development notes</a>.</p>
+          <dl>{ENVIRONMENT.map((v) => <div data-item="environment variable"><dt><code>{v.name}</code></dt><dd><p set:html={rich(v.text)} />{v.default && <p class="more-of"><span>Default: {v.default}</span></p>}</dd></div>)}</dl>
+        </section>
+        <p class="none" data-sift-none hidden>No option fits. Try fewer words.</p>
+      </div>
+    </div>
+  </div>
+</Base>
+<style>
+  .page { padding-block: clamp(20px, 3.4vw, 52px) var(--band); display: grid; gap: clamp(40px, 5vw, 72px); }
+  .page > * { min-width: 0; }
+  header { display: grid; gap: 28px; }
+  .cols { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 32px clamp(28px, 5vw, 80px); align-items: start; }
+  nav { position: sticky; top: 104px; font-size: var(--t-small); }
+  .list a { display: block; padding: 7px 0; color: var(--ink-2); text-decoration: none; }
+  .list a:hover { color: var(--ink); text-decoration: underline; }
+  #all { display: grid; gap: clamp(56px, 6vw, 88px); min-width: 0; }
+  section { display: grid; gap: 18px; min-width: 0; }
+  h2 { font-size: clamp(1.75rem, 1.45rem + 1.2vw, 2.3rem); }
+  .about { color: var(--ink-2); max-width: 44em; }
+  .group { display: grid; gap: 4px; margin-top: 12px; }
+  h3 { font-size: 1.25rem; padding-bottom: 8px; }
+  dl > div { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: 6px 32px; padding: 14px 0; border-top: 1px solid var(--line); }
+  dt { display: flex; flex-wrap: wrap; align-items: baseline; align-content: start; gap: 4px 9px; line-height: 1.5; }
+  dt code { background: none; padding: 0; font-weight: 700; font-size: 0.97rem; }
+  dt span { font-family: var(--mono); font-size: var(--t-small); color: var(--ink-3); }
+  dt small { font-size: var(--t-tiny); font-weight: 700; color: var(--ink-3); min-width: 2.6rem; }
+  dd { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; align-content: start; color: var(--ink-2); line-height: 1.55; max-width: 46em; }
+  .more-of { display: flex; flex-wrap: wrap; gap: 2px 20px; overflow-wrap: anywhere; font-size: var(--t-tiny); color: var(--ink-3); }
+  .more-of span { min-width: 0; }
+  .more-of code { background: none; padding: 0; }
+  .none { font-size: var(--t-lead); color: var(--ink-2); }
+  @media (max-width: 900px) {
+    .cols { grid-template-columns: minmax(0, 1fr); }
+    nav { position: static; }
+    nav .list { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  }
+  @media (max-width: 720px) { dl > div { grid-template-columns: minmax(0, 1fr); } }
+</style>

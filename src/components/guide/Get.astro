@@ -1,0 +1,22 @@
+---
+/**
+ * The download command of a model's files, from the checked catalogue. `file`: an id of the model's files (default: the
+ * one to start with); `with`: only these extra files (roles: vision, drafter, speech, ...), default all of them but an add-on (lora).
+ */
+import { gb, kitFile, modelOf } from '../../lib/catalog'
+import { downloadSize, downloads } from '../../lib/setup'
+import Cmd from '../Cmd.astro'
+interface Props { model: string; file?: string; with?: string[] }
+const { model, file, with: roles } = Astro.props
+const m = modelOf(model), f = file ? m.files.find((x) => x.id === file) : m.start
+if (!f) throw new Error(`${model} has no file ${file}: ${m.files.map((x) => x.id).join(', ')}`)
+const kit = kitFile(f), take = roles ?? kit.beside.map((e) => e.role).filter((r) => r !== 'lora')
+---
+<div class="get">
+  {downloads(kit, take).map((code) => <Cmd {code} />)}
+  <p class="size">{m.name}, {f.quant}: {gb(downloadSize(kit, take))} to download.</p>
+</div>
+<style>
+  .get { display: grid; gap: 10px; min-width: 0; }
+  .size { font-size: var(--t-small); color: var(--ink-3); margin: 0; }
+</style>

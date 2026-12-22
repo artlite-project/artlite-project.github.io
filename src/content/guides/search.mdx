@@ -1,0 +1,162 @@
+---
+title: Search your documents *by meaning*
+nav: Search
+description: Ask a question in your own words and get the passages of your own files that answer it. A short Python program, all on your PC.
+icon: search
+group: do
+order: 6
+next: [several-models, decisions, tools-and-json]
+---
+
+A keyword search finds the words you type. A search by meaning also finds a passage that says the same thing in other words. With Artlite you can search your own notes this way, and they stay on your PC.
+
+Two small models do the work. An <Term is="embedding">embedding</Term> model turns a text into a list of numbers, and texts with a similar meaning get similar lists. A <Term is="reranker">reranker</Term> reads your question together with a passage and scores how well the passage answers it.
+
+We gave the larger of the two rerankers below a question and 20 passages from Paul Graham's essays. It put the four passages from the essay on that subject at the top, in 4.3 seconds.
+
+## The models to use
+
+<Model slug="qwen3-embedding-0.6b" why="Finds the passages. Start with this one." task="search" />
+
+<Model slug="qwen3-reranker-0.6b" why="Puts the passages it found into a better order." task="search" />
+
+<Get model="qwen3-embedding-0.6b" />
+
+<Get model="qwen3-reranker-0.6b" />
+
+## Start the server
+
+```bash
+artlite-server -m Qwen/Qwen3-Embedding-0.6B-GGUF/Qwen3-Embedding-0.6B-Q8_0.gguf --embedding
+```
+
+Wait until the window says `ready`, and leave the <Term is="server">server</Term> running there. The first start prepares the model for your NPU, which takes from a few seconds to a few minutes. Later starts skip that.
+
+## Search a folder
+
+Save this as `search.py`. It reads every `.txt` and `.md` file in a folder and cuts the text into passages of about 200 words. Save a PDF or a Word file as plain text first.
+
+```python
+import json, sys, textwrap, urllib.request
+from pathlib import Path
+
+def post(route, body):
+    request = urllib.request.Request("http://127.0.0.1:8080" + route,
+        json.dumps(body).encode(), {"Content-Type": "application/json"})
+    with urllib.request.urlopen(request) as reply:
+        return json.load(reply)
+
+def embed(texts):
+    reply = post("/v1/embeddings", {"model": "embed", "input": texts})
+    return [item["embedding"] for item in reply["data"]]
+
+folder, question = sys.argv[1:3]
+passages = []
+for path in Path(folder).rglob("*"):
+    if path.suffix.lower() in (".txt", ".md"):
+        text = " ".join(path.read_text(encoding="utf-8", errors="ignore").split())
+        passages += [(path.name, piece) for piece in textwrap.wrap(text, 1200)]
+if not passages:
+    sys.exit("No .txt or .md files with text in " + folder)
+
+vectors = []
+for i in range(0, len(passages), 32):  # 32 passages in each request
+    vectors += embed([text for name, text in passages[i:i + 32]])
+asked = embed([question])[0]
+scores = [sum(a * b for a, b in zip(asked, vector)) for vector in vectors]
+found = sorted(range(len(passages)), key=lambda i: -scores[i])[:20]
+for i in found[:5]:
+    name, text = passages[i]
+    print(f"{scores[i]:.2f}  {name}: {text[:200]}\n")
+```
+
+Open a second window with Artlite's environment active, as you did for the server. Give the program your folder, here `notes`, and a question:
+
+```bash
+python search.py notes "How do I cancel the contract?"
+```
+
+It prints the start of the five closest passages, the best one first, each with its file name. A higher number means a closer meaning.
+
+## Get a better order
+
+The embedding model never sees your question and a passage together. The reranker does, so it judges more closely. It has to read the passages again for every question, so it gets only the 20 best.
+
+One server can run both models. Save this as `search.ini`:
+
+```ini
+[embed]
+model = Qwen/Qwen3-Embedding-0.6B-GGUF/Qwen3-Embedding-0.6B-Q8_0.gguf
+embedding = true
+ctx-size = 8192
+load-on-startup = true
+
+[rank]
+model = ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF/qwen3-reranker-0.6b-q8_0.gguf
+rerank = true
+ctx-size = 8192
+load-on-startup = true
+```
+
+Stop the first server with Ctrl+C. Start the new one in the folder that holds `search.ini`:
+
+```bash
+artlite-server --models-preset search.ini --models-max 2
+```
+
+Add these lines to the end of `search.py` and run it again:
+
+```python
+print("--- after reranking ---")
+reply = post("/v1/rerank", {"model": "rank", "query": question, "top_n": 5,
+                            "documents": [passages[i][1] for i in found]})
+for result in reply["results"]:
+    name, text = passages[found[result["index"]]]
+    print(f"{result['relevance_score']:.2f}  {name}: {text[:200]}\n")
+```
+
+A reranker's scores go from 0 to 1. These are from the test with Paul Graham's essays, made with the larger Qwen3-Reranker-4B. The question was "Should a startup be default alive or default dead?"
+
+| Passage from the essay | Score |
+|---|---|
+| Default Alive or Default Dead? (four passages) | 0.97 to 0.999 |
+| You Weren't Meant to Have a Boss | 0.40 |
+| Why Startup Hubs Work | 0.29 |
+| Mind the Gap (last of the 20) | 0.00002 |
+
+## What to expect
+
+Your question takes 27 milliseconds to embed, and 100 pages of text about 6 seconds. Reranking 20 passages takes less than a second. These are the speeds of the two small models on a Ryzen AI Max+ 395.
+
+The program embeds the whole folder again on every run. For a large collection, let it save the lists of numbers in a file and embed only what is new.
+
+## Make it more accurate
+
+Both models also come in a larger size, called 4B. Each takes about 2 GB more memory than its small version.
+
+| Larger model | What you gain | What it costs |
+|---|---|---|
+| [Qwen3-Reranker-4B](/models/qwen3-reranker-4b/) | The right passage comes first for 97% of our test questions, up from 93% | 5 passages a second instead of 25 |
+| [Qwen3-Embedding-4B](/models/qwen3-embedding-4b/) | Very little: 73% of the right passages are among the first 10, up from 72% | 74 ms for a question instead of 27 ms |
+
+The larger reranker is the one to try. Download it, change the `model` line under `[rank]` to `giladgd/Qwen3-Reranker-4B-GGUF/Qwen3-Reranker-4B.Q4_K_M.gguf`, and start the server again.
+
+<Get model="qwen3-reranker-4b" />
+
+## Use it with a chat model
+
+A chat model can write an answer from the passages you found. The small embedding model can stay loaded beside it and takes about 2.5 GB of memory. One search for each message you send does not slow the chat down. [Several models](/guides/several-models/) shows how to set that up.
+
+## When something goes wrong
+
+### The program stops with "HTTP Error 501"
+
+The running server cannot do this step. The reranking lines need the server started with `search.ini`. The first server needs `--embedding` at the end of its command.
+
+### The program stops with "HTTP Error 503"
+
+The model is still loading. Wait until the server's window says `ready`.
+
+### A chat program gets error 501
+
+Embedding models and rerankers write no text. Point the chat program at a server with a chat model.

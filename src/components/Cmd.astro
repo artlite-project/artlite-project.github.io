@@ -1,0 +1,11 @@
+---
+/** A block of code with a copy button (the button comes from lib/copy.ts, as for the fenced blocks of the guides). */
+import { Code } from 'astro:components'
+import { SHIKI } from '../lib/code.mjs'
+interface Props { code: string; lang?: string; title?: string }
+const { code, lang = 'bash', title } = Astro.props
+---
+<figure class="cmd">
+  {title && <figcaption>{title}</figcaption>}
+  <Code code={code.trim()} lang={lang as never} {...(SHIKI as object)} />
+</figure>

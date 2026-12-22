@@ -1,0 +1,27 @@
+---
+/** A screenshot in the page's theme, in a plain window frame. */
+import type { ImageMetadata } from 'astro'
+import { Image } from 'astro:assets'
+interface Props { light: ImageMetadata; dark: ImageMetadata; alt: string; address?: string; widths?: number[]; sizes?: string }
+const { light, dark, alt, address = '127.0.0.1:8080', widths = [640, 960, 1400], sizes = '(max-width: 900px) 92vw, 780px' } = Astro.props
+const w = widths.filter((x) => x <= light.width)
+---
+<figure class="shot">
+  <div class="bar" aria-hidden="true"><i /><i /><i /><span>{address}</span></div>
+  <Image src={light} {alt} widths={w.length ? w : [light.width]} {sizes} class="on-light" />
+  <Image src={dark} {alt} widths={w.length ? w : [dark.width]} {sizes} class="on-dark" />
+</figure>
+<style>
+  .shot { border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 24px 60px -28px color-mix(in oklab, var(--ink) 34%, transparent); }
+  .bar { display: flex; align-items: center; gap: 7px; height: 38px; padding-inline: 15px; border-bottom: 1px solid var(--line); }
+  .bar i { width: 11px; height: 11px; border-radius: 3px; background: var(--line-strong); }
+  .bar span { margin-left: 12px; font: 400 0.8rem/1 var(--mono); color: var(--ink-3); }
+  img { width: 100%; }
+  .on-dark { display: none; }
+  :global(:root[data-theme='dark']) .on-light { display: none; }
+  :global(:root[data-theme='dark']) .on-dark { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .on-light { display: none; }
+    :global(:root:not([data-theme='light'])) .on-dark { display: block; }
+  }
+</style>

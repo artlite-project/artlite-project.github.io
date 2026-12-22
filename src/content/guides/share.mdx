@@ -1,0 +1,218 @@
+---
+title: Use your PC’s models *from any device*
+nav: Share at home
+description: Chat with your PC’s model from a phone, tablet or laptop at home, protect it with a key, and let several people ask at the same time.
+icon: share
+hue: 230
+group: share
+order: 2
+next: [several-models, memory, chat]
+---
+
+Your Ryzen AI PC runs the model, and every other device at home can use it. A phone, a tablet or a laptop needs only its web browser. Questions go to your PC and no further.
+
+Several people can ask at once. On a Ryzen AI Max+ 395, four chats with Gemma 4 E4B get about 14 <Term is="token">tokens</Term> a second each, or 57 together.
+
+## The model to use
+
+<Model slug="gemma-4-e4b" why="A good all-round model for a household, measured with four chats at once." task="chat" />
+
+For short and plain questions, Llama 3.2 1B is much faster. For more than four people, take Qwen3.5 9B and start it with `-np 8`.
+
+<Model slug="llama-3.2-1b" why="Small and quick." />
+
+<Model slug="qwen3.5-9b" why="Eight chats at once get 54 tokens a second together." />
+
+<Get model="gemma-4-e4b" />
+
+## Open it to your home network
+
+<Steps>
+<Step title="Make a key">
+
+A key is a password for your <Term is="server">server</Term>. Run this in Artlite's folder, in the terminal where you use Artlite. It shows a new key and adds it to the file `keys.txt`.
+
+```bash
+python -c "import secrets; key = secrets.token_hex(8); print(key); print(key, file=open('keys.txt', 'a'))"
+```
+
+Run it again for each person who should have their own key.
+
+</Step>
+<Step title="Start the server">
+
+```bash
+artlite-server -m ggml-org/gemma-4-E4B-it-GGUF/gemma-4-E4B-it-Q4_0.gguf --host 0.0.0.0 --api-key-file keys.txt -np 4 -c 8192
+```
+
+`--host 0.0.0.0` lets other devices in. Without it, only the PC itself can connect. `-np 4` answers four requests at once, and `-c 8192` gives each chat room for about 13 pages.
+
+Wait for the line with `ready:`. The first start of a model takes longer, because Artlite prepares it for your NPU.
+
+</Step>
+<Step title="Find your PC’s address">
+
+Open a second terminal on the PC.
+
+<Tabs tabs={['Linux', 'Windows 11']} sync="os" label="Operating system">
+<Fragment slot="a">
+
+```bash
+ip -brief address
+```
+
+Take the number on the line of your Wi-Fi or cable, without the slash and what follows it.
+
+</Fragment>
+<Fragment slot="b">
+
+```powershell
+ipconfig
+```
+
+Take the "IPv4 Address" of your Wi-Fi or Ethernet adapter. If Windows asks whether Python may get through the firewall, allow it on private networks.
+
+</Fragment>
+</Tabs>
+
+</Step>
+<Step title="Open it on your phone">
+
+On a device in the same network, type `http://192.168.1.20:8080` into the browser, with your PC's address in place of `192.168.1.20`. The web chat asks for the key. Type one of yours.
+
+</Step>
+</Steps>
+
+<Note kind="warn" title="Keep it at home">
+Nothing you send is encrypted, and that includes the key. Use this on a network you trust, and do not open port 8080 to the internet on your router.
+</Note>
+
+To take a key away, delete its line in `keys.txt` and restart the server. It reads the file only at the start.
+
+## Connect other programs
+
+Apps that work with an "OpenAI-compatible" service can use your PC too. Give them this:
+
+| Setting | Value |
+|---|---|
+| Base URL | `http://192.168.1.20:8080/v1` |
+| API key | a line from `keys.txt` |
+| Model | any name |
+
+If you write web pages: every website may call the server from a visitor's browser, and `--cors-origins` with a comma-separated list of addresses limits that to your own.
+
+## Several people at once
+
+Each answer gets slower when several are written at once, but all of them finish sooner than one after the other. These are tokens a second:
+
+| Model | One chat | Four chats, together |
+|---|---|---|
+| Gemma 4 E4B | 31.8 | 57.4 |
+| Llama 3.1 8B | 14.7 | 44.2 |
+| Llama 3.2 1B | 82 | 236 |
+
+Gemma 4 gains less because its <Term is="drafter">drafter</Term> speeds up a single chat, but not four at once.
+
+A fifth request waits its turn. While the server reads a long text for one person, the others' answers slow down. On Llama 3.1 8B, they drop from 12.5 to 5 tokens a second while it reads 3 pages, which takes 2.2 seconds.
+
+### Which models can do it
+
+| Models | Chats at once |
+|---|---|
+| Qwen3.5 9B, Qwen3.6 27B, Qwen3.8 27B, MiniCPM-V 4.7, Spark-X | up to 8 |
+| Gemma 4, Llama 3, Qwen3, LFM3, Flint, Inkling 2 | several, start with 4 |
+| Qwen3.6 35B-A3B, Occamy 1.0, Qwen4 | 1, the others wait |
+
+Some work is always done one piece at a time: making pictures, speaking, live transcription, and looking at the pictures in a question.
+
+### The memory it takes
+
+The model is in memory once, however many people use it. Each chat needs its own room on top. For Gemma 4 E4B:
+
+| Room per chat | Memory for four chats |
+|---|---|
+| `-c 8192` | about 1.8 GB |
+| 32,768 tokens, without `-c` | about 7 GB |
+
+The server also keeps recent chats in memory, up to 8 GB. [Memory](/guides/memory/) shows how to use less.
+
+## Start it with the PC (Linux)
+
+A service starts the server when the PC boots, with no terminal open. Run the command above by hand once, so that you see any error, and stop it with Ctrl+C. Then open a new file:
+
+```bash
+sudo nano /etc/systemd/system/artlite.service
+```
+
+Paste this into it. Put your user name in place of `YOURNAME`, and change the two paths if Artlite is in another folder. Save with Ctrl+O and Enter, and close with Ctrl+X.
+
+```ini
+[Unit]
+Description=Artlite server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=YOURNAME
+SupplementaryGroups=render
+LimitMEMLOCK=infinity
+ExecStart=/home/YOURNAME/artlite/.venv/bin/artlite-server -m ggml-org/gemma-4-E4B-it-GGUF/gemma-4-E4B-it-Q4_0.gguf --host 0.0.0.0 --api-key-file /home/YOURNAME/artlite/keys.txt -np 4 -c 8192
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+
+`render` is the group that may use the NPU. `LimitMEMLOCK=infinity` lets the server keep the model in memory. A service needs this line even if you raised the limit for yourself. Turn the service on:
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now artlite
+```
+
+Read its log with this, and leave with Ctrl+C:
+
+```bash
+journalctl -u artlite -f
+```
+
+`sudo systemctl restart artlite` restarts it, for example after a change to `keys.txt`.
+
+On Windows, start the server in a terminal window and leave the window open. On both systems, turn off automatic sleep, because a sleeping PC does not answer.
+
+## See who is waiting
+
+Open `http://192.168.1.20:8080/health` in a browser. It says `ok` once the model is loaded, and it needs no key.
+
+`/slots` shows which of the four places are busy (`is_processing`) and how many requests wait (`n_waiting`). It needs a key, so ask from a terminal in Artlite's folder:
+
+<Tabs tabs={['Linux', 'Windows 11']} sync="os" label="Operating system">
+<Fragment slot="a">
+
+```bash
+curl -H "Authorization: Bearer $(head -n 1 keys.txt)" http://127.0.0.1:8080/slots
+```
+
+</Fragment>
+<Fragment slot="b">
+
+```powershell
+curl.exe -H "Authorization: Bearer $(Get-Content keys.txt -TotalCount 1)" http://127.0.0.1:8080/slots
+```
+
+</Fragment>
+</Tabs>
+
+## When something goes wrong
+
+### Your phone cannot open the page
+
+Check that you started the server with `--host 0.0.0.0`, that both devices are on the same network and that the PC is awake. A firewall on the PC may also block port 8080.
+
+### A program says "Invalid API Key"
+
+It sends no key, or a wrong one. Copy the line from `keys.txt` again. If you added the key while the server was running, restart the server.
+
+### The service does not load the model
+
+"Cannot allocate memory" or "Operation not permitted" in the log means that the `LimitMEMLOCK=infinity` line is missing. "Permission denied" on `/dev/accel/accel0` means that the `render` line is missing. More answers are on the [help page](/help/).

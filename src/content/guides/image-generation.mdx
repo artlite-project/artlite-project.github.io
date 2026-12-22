@@ -1,0 +1,190 @@
+---
+title: Make pictures *from words*
+nav: Making pictures
+description: Describe a picture and your own PC makes it, in seconds with Stable Diffusion, or with readable words in it with MOSS-Image.
+icon: paint
+group: do
+order: 4
+next: [images-and-video, several-models, share]
+---
+import { Image } from 'astro:assets'
+import poster from '../../assets/gallery/poster.webp'
+
+You type a description and get a picture, made on your own PC. Stable Diffusion 1.5 makes a small one in under three seconds. MOSS-Image follows long descriptions and can write real words into the picture, in English or Chinese. It takes about two minutes, or [6 seconds with an add-on](#make-it-in-6-seconds).
+
+<Image src={poster} width={440} alt="A travel poster titled VISIT MARS: an astronaut walks toward a domed colony in a red desert under two moons" />
+
+MOSS-Image made this poster, title included. There are more on [its page](/models/moss-image/), with the words behind each one.
+
+## Pick a model
+
+<Model slug="stable-diffusion-1.5" why="Quick pictures from a short description." task="paint" />
+
+<Model slug="moss-image" why="Long descriptions, and words in the picture." task="paint" />
+
+Stable Diffusion runs on a PC with 16 GB of memory. MOSS-Image needs 24 GB.
+
+| | Stable Diffusion 1.5 | MOSS-Image |
+|---|---|---|
+| Picture size | 512 x 512 | up to about 4 million pixels |
+| Longest description | 75 <Term is="token">tokens</Term>, about 50 words | 4,096 tokens, about 6 pages |
+
+## Make your first picture
+
+<Tabs tabs={['Stable Diffusion 1.5', 'MOSS-Image']} sync="image-model" label="Image model">
+<Fragment slot="a">
+
+Download the model:
+
+<Get model="stable-diffusion-1.5" />
+
+Then describe your picture:
+
+```bash
+artlite-cli -m stable-diffusion-v1-5/stable-diffusion-v1-5 -p "a photograph of an astronaut riding a horse" -o astronaut.png
+```
+
+The very first run takes a few minutes, because Artlite prepares the model for your NPU. After that, the model loads in about a second.
+
+</Fragment>
+<Fragment slot="b">
+
+Download the model:
+
+<Get model="moss-image" />
+
+Then describe your picture. This is the description of the poster above:
+
+```bash
+artlite-cli -m OpenMOSS-Team/MOSS-Image-SFT -p "A vintage travel poster with the bold title 'VISIT MARS' at the top, a red desert landscape with two small moons in a dusty orange sky, a lone astronaut walking toward a domed colony, flat illustration style." -o poster.png
+```
+
+It takes about 2 minutes and 20 seconds from the command to the file, on a Ryzen AI Max+ 395. The very first run takes a few minutes more, because Artlite prepares the model for your NPU.
+
+</Fragment>
+</Tabs>
+
+`-p` is your description, the <Term is="prompt">prompt</Term>. `-o` names the picture, a PNG file in the folder where you run the command.
+
+## Make it in 6 seconds
+
+MOSS-Image paints a picture in 50 rounds, called steps. An add-on file lets it finish in 4. A 1024 x 1024 picture then takes 6 seconds in place of 129. It looks different from the one with 50 steps, and words in it stay readable.
+
+Download the add-on, 1.2 GB:
+
+```bash
+uvx --from huggingface_hub hf download akhaliq/MOSS-Image-SFT-4-steps moss_image_sft_4step_v2.0.safetensors --local-dir "$HOME/.artlite/models/akhaliq/MOSS-Image-SFT-4-steps"
+```
+
+Name it with `--lora`, and set 4 steps and a CFG scale of 1:
+
+```bash
+artlite-cli -m OpenMOSS-Team/MOSS-Image-SFT --lora akhaliq/MOSS-Image-SFT-4-steps/moss_image_sft_4step_v2.0.safetensors --steps 4 --cfg-scale 1 -p "a red fox in the snow" -o fox.png
+```
+
+This takes about 19 seconds from the command to the file, because the model has to load first. For pictures larger than 1024 x 1024, use 6 to 8 steps.
+
+## Add a style or a character
+
+An add-on file like this one is called a <Term is="lora">LoRA</Term>. People publish many of them for MOSS-Image, most for a style or a character. Artlite takes the ones made for ComfyUI and by the usual training programs.
+
+Put the file into your models folder, `~/.artlite/models`, and name it. The number after the colon is its strength:
+
+```bash
+artlite-cli -m OpenMOSS-Team/MOSS-Image-SFT --lora style.safetensors:0.8 -p "a lighthouse in a storm" -o lighthouse.png
+```
+
+For several at once, put a comma between them.
+
+## Get another picture, or another shape
+
+The same command makes the same picture again. Each picture starts from a number, the seed, and the seed stays the same until you change it. The PNG file keeps the prompt, the seed and the settings, so you can make a picture again later.
+
+| Add this | What you get |
+|---|---|
+| `-s -1` | another picture each time; the program prints its seed |
+| `-s 7` | the picture of seed 7 |
+| `--size 16:9` | a wide picture (MOSS-Image) |
+| `--size 2:3@2M` | an upright one with 2 million pixels (MOSS-Image) |
+| `-b 4` | four pictures in one run (MOSS-Image) |
+
+With `-b 4` and `-o poster.png`, the files are called `poster_1.png` to `poster_4.png`. They take four times as long as one, and more memory.
+
+The makers of MOSS-Image recommend 1 to 2 million pixels. The time grows quickly with the size:
+
+| Size | Time to draw it | Memory |
+|---|---|---|
+| 1024 x 1024 | 2 minutes 9 seconds | 17 GB |
+| 2048 x 2048 | 13 minutes 24 seconds | 19 GB |
+
+These times are from a Ryzen AI Max+ 395. A laptop with a Ryzen AI 7 350 took 3 minutes and 24 seconds for the smaller size.
+
+## Get closer to what you had in mind
+
+Try other words first, or another seed. Then there are three settings:
+
+| Setting | What it does |
+|---|---|
+| `--negative-prompt "blurry"` | names what the picture should not show |
+| `--cfg-scale 5` | how closely the picture follows your words; normally 3 for MOSS-Image, 7 for Stable Diffusion |
+| `--steps 25` | how many rounds of work go into the picture; normally 50 for MOSS-Image, 20 for Stable Diffusion |
+
+Fewer steps are quicker: with 25, MOSS-Image draws a 1024 x 1024 picture in 65 seconds.
+
+MOSS-Image takes whole sentences or a list of tags, such as `best quality, 1girl, silver hair`. Put the words that should appear in the picture in quotes. To set the exact place of each text and object, see the [layout prompts](https://github.com/OpenMOSS/MOSS-Image/blob/main/USERGUIDE.md#layout-prompts-experimental) in the model's own user guide.
+
+## Use it from other programs
+
+Start a <Term is="server">server</Term> with the model you want:
+
+```bash
+artlite-server -m OpenMOSS-Team/MOSS-Image-SFT
+```
+
+For Stable Diffusion, put `stable-diffusion-v1-5/stable-diffusion-v1-5` after `-m`. For MOSS-Image in 4 steps, add the `--lora` from above, and set 4 steps and a CFG scale of 1 in the program that asks.
+
+This server has no page to type into. A program with a setting for pictures, such as Open WebUI or SillyTavern, connects to it. Look there for one of these two names:
+
+| The program's setting | The address to give it |
+|---|---|
+| AUTOMATIC1111 | `http://127.0.0.1:8080` |
+| OpenAI | `http://127.0.0.1:8080/v1` |
+
+Your own Python programs can use OpenAI's package. In a second window, with Artlite's environment active, install it:
+
+```bash
+uv pip install openai
+```
+
+Save this as `fox.py` and run `python fox.py`:
+
+```python
+import base64
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key="none", timeout=3600)
+answer = client.images.generate(prompt="a red fox in the snow")
+
+with open("fox.png", "wb") as f:
+    f.write(base64.b64decode(answer.data[0].b64_json))
+```
+
+The server works on one request at a time and answers when the picture is ready. Here the seed is a new one every time, unless the request names one.
+
+## When something goes wrong
+
+### A size is refused
+
+Stable Diffusion makes 512 x 512 only, so set your program to that. For MOSS-Image, width and height must be multiples of 16.
+
+### Your program's request is refused
+
+Turn off what Artlite does not have: hires fix, face restoration, scripts, tiling and variation seeds. Leave the scheduler on automatic.
+
+### Your program gives up waiting
+
+A MOSS-Image picture takes minutes with the usual 50 steps. Raise the program's time limit, ask for a smaller size, or [paint in 4 steps](#make-it-in-6-seconds).
+
+### Part of your description is missing
+
+The description may be too long for the model. `artlite-cli` then warns you and says how much of it the model read.

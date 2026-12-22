@@ -1,0 +1,141 @@
+---
+title: Ask about a *picture* or a video
+nav: Pictures and video
+description: Show a model a photo, a screenshot, a page or a video and ask about it. It all runs on your own PC.
+icon: see
+group: do
+order: 3
+next: [voice, decisions, speed]
+---
+
+Give a model a photo, a screenshot or a picture of a page, and ask what you want to know. Some models watch videos too. The model runs on your own PC, so your pictures stay there.
+
+![An astronaut in a white suit rides a brown horse over dusty ground](../../assets/gallery/astronaut.jpg)
+
+<Say you>Describe this image.</Say>
+
+<Say who="MiniCPM-V 4.7 1B" took="first words after 0.3 s">This is a surreal and imaginative image: a person in a white astronaut suit, complete with a reflective helmet, is seated on a charging chestnut horse.</Say>
+
+The picture itself was also made with Artlite, by [Stable Diffusion](/guides/image-generation/).
+
+## The model to use
+
+<Model slug="minicpm-v-4.7" why="The one to start with. It begins to answer about half a second after it gets a photo." task="see" />
+
+<Model slug="qwen3.5-9b" why="A much larger model, to try when the small one gets your question wrong. It writes more slowly." task="see" />
+
+To see, a model needs a second file, its <Term is="mmproj">vision file</Term>. These downloads include it. Take one of the two:
+
+<Get model="minicpm-v-4.7" />
+
+<Get model="qwen3.5-9b" />
+
+If your PC has 24 GB of memory or more, [Qwen3.6 35B-A3B](/models/qwen3.6-35b-a3b/) and [Qwen4](/models/qwen4-35b-a3b/) can look at pictures too, each with its own vision file.
+
+## Ask in your browser
+
+Start the <Term is="server">server</Term> with MiniCPM-V and its vision file:
+
+```bash
+artlite-server -m openbmb/MiniCPM-V-4.7-1B-gguf/MiniCPM-V-4_7-1B-Q4_K_M.gguf --mmproj openbmb/MiniCPM-V-4.7-1B-gguf/mmproj-model-f16.gguf
+```
+
+Or with Qwen3.5 9B:
+
+```bash
+artlite-server -m unsloth/Qwen3.5-9B-MTP-GGUF/Qwen3.5-9B-Q4_K_M.gguf --mmproj unsloth/Qwen3.5-9B-MTP-GGUF/mmproj-BF16.gguf
+```
+
+The first start of a model takes longer, because Artlite prepares it for your NPU. Then open `http://127.0.0.1:8080`, attach a picture to your message and type your question. You can ask more about the same picture in the same chat, and those answers start sooner.
+
+To ask about a page on paper, take a photo of it. Check the names and numbers that the model reads out.
+
+## Ask in the terminal
+
+Run this in the folder that holds your picture, here `photo.jpg`:
+
+```bash
+artlite-cli -m openbmb/MiniCPM-V-4.7-1B-gguf/MiniCPM-V-4_7-1B-Q4_K_M.gguf --mmproj openbmb/MiniCPM-V-4.7-1B-gguf/mmproj-model-f16.gguf --image photo.jpg -p "Describe the image."
+```
+
+To compare several pictures, repeat `--image` for each of them. `artlite-cli` loads the model every time you run it, and the server keeps it loaded.
+
+## Ask from your own program
+
+The server speaks OpenAI's <Term is="api">API</Term>, so the `openai` package for Python works with it. Keep the server running and save this as `ask.py`, next to your picture:
+
+```python
+import base64
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key="none")
+
+with open("photo.jpg", "rb") as f:
+    picture = base64.b64encode(f.read()).decode()
+
+reply = client.chat.completions.create(
+    model="any",
+    messages=[{"role": "user", "content": [
+        {"type": "text", "text": "Describe this picture."},
+        {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{picture}"}},
+    ]}],
+)
+print(reply.choices[0].message.content)
+```
+
+Open a second window with Artlite's environment active, go to that folder, install OpenAI's package and run the program:
+
+```bash
+uv pip install openai
+python ask.py
+```
+
+The picture has to travel inside the request, as it does here. The server does not fetch pictures from web addresses.
+
+## How long a picture takes
+
+This is the wait for MiniCPM-V's first words on a Ryzen AI Max+ 395, once the model is loaded:
+
+| Size of the picture | First words after |
+|---|---|
+| 512 × 512 | 0.3 s |
+| 1300 × 858 | 0.4 s |
+| 1920 × 1440 | 0.5 s |
+
+With a larger model, the size matters more. Qwen3.5 9B looks at a picture of 1024 × 1024 for 0.4 seconds and at one of 2048 × 2048 for 4 seconds, and only then reads your question. A 12-megapixel photo from a phone takes about as long as the second one.
+
+If you do not need the details, let Artlite shrink your photos. Add `--image-max-tokens 1024` to the command of a Qwen or LFM3 model, and it brings every larger picture down to about one megapixel.
+
+## Read small print
+
+MiniCPM-V looks at a large picture as a whole and then piece by piece, in up to 9 pieces. For small text in a large picture, add `--max-slices 36` to allow more pieces. The answer then takes longer to start.
+
+## Ask about a video
+
+LFM3-Omni-2B watches a video and hears its sound. [LFM3-VL-2B](/models/lfm3-vl-2b/) watches without the sound.
+
+<Model slug="lfm3-omni-2b" why="Watches a video, hears its sound and can answer aloud." task="see" />
+
+<Get model="lfm3-omni-2b" />
+
+You also need [FFmpeg](https://ffmpeg.org/), a free program that reads video files. Install it so that your terminal finds its two commands, `ffmpeg` and `ffprobe`. Then ask about your video, here `clip.mp4`:
+
+```bash
+artlite-cli -m LiquidAI/LFM3-Omni-2B-GGUF/LFM3-Omni-2B-Q4_K_M.gguf --mmproj LiquidAI/LFM3-Omni-2B-GGUF/mmproj-LFM3-Omni-2B-Q8_0.gguf --video clip.mp4 -p "What is said?"
+```
+
+Once the model is loaded, the answer about a 10 second video starts in under a second. A 30 second video takes about 4 seconds, and a 3 minute video about 6.
+
+The model sees two still pictures for every second of the video, and fewer when the video is longer than about 3 minutes. It is a small model and it misses things: of 60 multiple-choice questions about videos of up to a minute, it got 41 right.
+
+LFM3-Omni also takes a question that you speak, and it can answer aloud: see [voice](/guides/voice/).
+
+## When something goes wrong
+
+### You cannot send a picture
+
+The server was started without the vision file. Stop it with Ctrl+C and start it again with `--mmproj` and the path of the file, as above.
+
+### A video gives an error about ffmpeg or ffprobe
+
+FFmpeg is missing, or your terminal does not find it. Install it, open a new terminal window and try again.

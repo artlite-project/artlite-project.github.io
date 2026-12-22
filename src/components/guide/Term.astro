@@ -1,0 +1,36 @@
+---
+/** A word with its meaning one click away: <Term is="token">tokens</Term>. The words: src/data/glossary.ts. */
+import { WORDS, type Word } from '../../data/glossary'
+interface Props { is: Word }
+const { is } = Astro.props
+if (!(is in WORDS)) throw new Error(`no word ${is} in glossary.ts`)
+const [name, text] = WORDS[is]
+---
+<art-term><button type="button" aria-expanded="false"><slot /></button><span class="pop" role="note" hidden><b>{name}</b>{text}</span></art-term>
+<script>
+  class Term extends HTMLElement {
+    connectedCallback() {
+      const b = this.querySelector('button')!, pop = this.querySelector<HTMLElement>('.pop')!
+      const open = (on: boolean) => {
+        pop.hidden = !on
+        b.setAttribute('aria-expanded', String(on))
+        if (!on) return
+        pop.style.translate = '0'
+        const r = pop.getBoundingClientRect(), room = document.documentElement.clientWidth - 16
+        pop.style.translate = `${Math.min(0, room - r.right) + Math.max(0, 16 - r.left)}px`
+      }
+      b.addEventListener('click', () => open(!!pop.hidden))
+      this.addEventListener('keydown', (e) => { if (e.key === 'Escape') { open(false); b.focus() } })
+      this.addEventListener('focusout', (e) => { if (!this.contains(e.relatedTarget as Node | null)) open(false) })
+      document.addEventListener('pointerdown', (e) => { if (!this.contains(e.target as Node)) open(false) })
+    }
+  }
+  customElements.define('art-term', Term)
+</script>
+<style>
+  art-term { position: relative; display: inline; }
+  button { display: inline; text-decoration: underline dotted 1.5px color-mix(in oklab, currentColor 45%, transparent); text-underline-offset: 0.2em; cursor: help; text-align: inherit; line-height: inherit; }
+  button:hover { text-decoration-color: currentColor; }
+  .pop { position: absolute; left: 0; top: calc(100% + 8px); z-index: 5; width: min(20rem, calc(100vw - 40px)); padding: 14px 17px; border-radius: var(--r); background: var(--ink); color: var(--bg); font-size: var(--t-small); line-height: 1.5; font-weight: 400; box-shadow: 0 18px 44px -18px color-mix(in oklab, var(--ink) 60%, transparent); }
+  .pop b { display: block; font-weight: 700; margin-bottom: 2px; }
+</style>

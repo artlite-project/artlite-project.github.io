@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets'
+import astronaut from '../assets/gallery/astronaut.jpg'
+import Exhibit from './Exhibit.astro'
+import Transcript from './Transcript.svelte'
+import Voice from './Voice.svelte'
+const claims = [['The text contradicts it', 0.8945], ['The text does not say', 0.0752], ['It follows from the text', 0.0303]] as const
+const ranks = [
+  ['Default Alive or Default Dead?', 'passage 1', 0.99939], ['Default Alive or Default Dead?', 'passage 2', 0.99747], ['Default Alive or Default Dead?', 'passage 4', 0.99218],
+  ['Default Alive or Default Dead?', 'passage 3', 0.97084], ['You Weren’t Meant to Have a Boss', 'passage 1', 0.39714], ['Why Startup Hubs Work', 'passage 2', 0.29445],
+] as const
+---
+<div class="wall">
+  <Exhibit task="chat" title="Ask it anything" model="Qwen4 35B-A3B" href="/models/qwen4-35b-a3b/" took="58.6 tokens a second" guide="/guides/chat/" class="w7">
+    <p class="ask">A train leaves a station at 9:00 traveling at 60 km/h. A second train leaves the same station at 10:30 on the same track traveling at 90 km/h. At what time does the second train catch up with the first, and how far from the station are they then?</p>
+    <p class="think"><b>It thinks:</b> First train leaves 9:00 at 60 km/h. Second leaves 10:30 at 90 km/h. Head start: 1.5 hours × 60 = 90 km. Relative speed 30 km/h. Time to catch up: 90/30 = 3 hours after 10:30 → <b>13:30 (1:30 PM)</b>. Distance: 90 × 3 = <b>270 km</b>. Check first train: 4.5 h × 60 = 270 km. ✓</p>
+  </Exhibit>
+
+  <Exhibit task="see" title="Show it a picture" model="LFM3-Omni-2B" href="/models/lfm3-omni-2b/" took="1.07 seconds, picture and voice included" guide="/guides/images-and-video/" class="w5">
+    <div class="look">
+      <Image src={astronaut} alt="An astronaut in a white space suit rides a galloping brown horse through a desert" widths={[200, 400]} sizes="190px" />
+      <div class="heard">
+        <p class="ask">“What animal is the astronaut riding?”</p>
+        <Voice client:visible id="question-animal" hue={350} label="What animal is the astronaut riding?" />
+      </div>
+    </div>
+    <p class="says">The astronaut is riding a <strong>horse</strong>. You can see the horse’s mane, tail, four legs (with one raised in a gallop), and saddle/bridle clearly in the image, set against a desert-like background.</p>
+  </Exhibit>
+
+  <Exhibit task="listen" title="Let it take the minutes" model="MOSS-Transcribe-Diarize" href="/models/moss-transcribe/" took="89 seconds of speech in 6.9 seconds" guide="/guides/transcription/" class="w7 tall">
+    <Transcript client:visible limit={10} />
+    <p class="credit">Three people reading aloud, from <a href="https://www.openslr.org/12">LibriSpeech</a> (CC BY 4.0)</p>
+  </Exhibit>
+
+  <Exhibit task="speak" title="Hear it talk" model="LFM3-Audio-2B" href="/models/lfm3-audio-2b/" guide="/guides/voice/" class="w5">
+    <Voice client:visible id="speech-sunrise" hue={215} label="a sentence spoken by LFM3-Audio" />
+    <p class="says">The revelation of his love lighted and brightened slowly, till it flamed like a sunrise over him, and left him in burning wonder.</p>
+  </Exhibit>
+
+  <Exhibit task="decide" title="Get a straight answer" model="d1-2B" href="/models/d1-2b/" took="35 milliseconds" guide="/guides/decisions/" class="w5">
+    <p class="ask">“Tourism is not very big in Spain.”</p>
+    <p class="note">Checked against: “The tourist industry continued to expand, and though it became one of the top two income earners in Spain, a realization that unrestricted mass tourism was leading to damaging long-term consequences also began to grow.”</p>
+    <dl class="odds">{claims.map(([t, p]) => <div style={`--p:${p}`}><dt>{t}</dt><dd>{Math.round(p * 100)}%</dd></div>)}</dl>
+  </Exhibit>
+
+  <Exhibit task="code" title="Hand it a bug" model="Qwen3.6 35B-A3B in Codex" href="/models/qwen3.6-35b-a3b/" took="3 min 47 s, tests included" guide="/guides/coding-agents/" class="w7">
+    <pre class="term" tabindex="0"><code><span class="d">$</span> codex exec "The test suite fails: python -m pytest tests/test_metadata.py.
+  Find the bug in the package and fix it (do not change the tests).
+  Run the tests to confirm."
+
+<span class="d">gguf/metadata.py</span>
+<span class="del">-           if "basename" in t and len(t) &gt; 0:</span>
+<span class="add">+           if "basename" in t and len(t) &gt; 1:</span>
+
+All 5 tests pass.</code></pre>
+    <p class="says">“This checked the set size before removing <code>"basename"</code>, so a part with only <code>{'{"basename"}'}</code> would still pass, get its basename stripped, and the loop would continue.”</p>
+  </Exhibit>
+
+  <Exhibit task="search" title="Find the right page" model="Qwen3-Reranker-4B" href="/models/qwen3-reranker-4b/" took="20 pages ranked in 4.3 seconds" guide="/guides/search/" class="w5">
+    <p class="ask">“Should a startup be default alive or default dead?”</p>
+    <p class="note">Twenty passages of Paul Graham’s essays, sorted by how well they answer. The right essay takes the first four places.</p>
+    <dl class="odds rank">{ranks.map(([t, part, p]) => <div style={`--p:${p}`}><dt>{t} <small>{part}</small></dt><dd>{p.toFixed(3)}</dd></div>)}</dl>
+  </Exhibit>
+</div>
+
+<style>
+  .wall { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
+  .wall > :global(*) { grid-column: 1 / -1; }
+  @media (min-width: 980px) {
+    .wall > :global(.w7) { grid-column: span 7; }
+    .wall > :global(.w5) { grid-column: span 5; }
+    .wall > :global(.tall) { grid-row: span 2; }
+  }
+  .ask { font-size: 1.125rem; line-height: 1.45; font-weight: 620; }
+  .says { font-size: 1.0625rem; line-height: 1.58; color: var(--ink-2); }
+  .think { font-size: 1.0625rem; line-height: 1.58; color: var(--ink-2); }
+  .think b { color: var(--ink); }
+  .credit { font-size: var(--t-tiny); color: var(--ink-3); }
+  .credit a { color: inherit; }
+  .odds small { color: var(--ink-3); font-size: inherit; }
+  .note { font-size: var(--t-small); line-height: 1.5; color: var(--ink-2); }
+  .look { display: grid; grid-template-columns: minmax(110px, 170px) minmax(0, 1fr); gap: 20px; align-items: center; }
+  .look img { border-radius: 10px; aspect-ratio: 1; object-fit: cover; }
+  .heard { display: grid; gap: 14px; }
+  .odds { display: grid; gap: 10px; }
+  .odds div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 12px; font-size: var(--t-small); line-height: 1.3; }
+  .odds div::after { content: ''; grid-column: 1 / -1; height: 9px; border-radius: 3px; background: linear-gradient(90deg, oklch(var(--tile-l) var(--tile-c) var(--h)) calc(var(--p) * 100%), var(--off) 0); }
+  .odds dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .term { overflow-x: auto; font-size: 0.89rem; line-height: 1.6; padding: 20px 22px; border-radius: 12px; background: #10131c; color: #e4e9f2; }
+  .term .d { color: #93a0b4; }
+  .term .add { color: #7fdcae; }
+  .term .del { color: #f3a097; }
+</style>

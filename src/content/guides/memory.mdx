@@ -1,0 +1,132 @@
+---
+title: Fit a model *into your PC*
+nav: Memory
+description: Find out which models your PC can hold, what each setting costs, and how to run one that is larger than your memory.
+icon: memory
+hue: 160
+group: tune
+order: 4
+next: [speed, several-models]
+---
+
+While a model runs, it sits in your PC's ordinary memory, where the <Term is="npu">NPU</Term> reads it. It needs about the size of its files, plus room to remember the conversation.
+
+## Pick a model for your memory
+
+To see how much memory your PC has, open Task Manager on Windows and look under Performance, or run `free -h` on Linux.
+
+| Your PC | Model | It takes about |
+|---|---|---|
+| 16 GB | [Gemma 4 E4B](/models/gemma-4-e4b/) | <Takes model="gemma-4-e4b" /> |
+| 16 GB | [Qwen3.5 9B](/models/qwen3.5-9b/) | <Takes model="qwen3.5-9b" /> |
+| 24 GB | [Occamy 1.0](/models/occamy-1.0/), for coding | <Takes model="occamy-1.0" /> |
+| 24 GB | [Qwen4 35B-A3B](/models/qwen4-35b-a3b/), partly on the disk | <Takes model="qwen4-35b-a3b" pc={24} /> |
+| 32 GB | [Qwen4 35B-A3B](/models/qwen4-35b-a3b/), all in memory | <Takes model="qwen4-35b-a3b" /> |
+| 32 GB | [Qwen3.6 35B-A3B](/models/qwen3.6-35b-a3b/) | <Takes model="qwen3.6-35b-a3b" /> |
+| 32 GB | [Qwen3.8 27B](/models/qwen3.8-27b/) | <Takes model="qwen3.8-27b" /> |
+
+The [list of models](/models/) shows all of them for the memory you have. These figures include a conversation of about 50 pages, and they leave at least 4 GB for your other programs. If memory is tight, [LFM3 1.7B](/models/lfm3-1.7b/) takes only <Takes model="lfm3-1.7b" />. With 64 GB or more you can keep two models loaded: see [the guide to several models](/guides/several-models/).
+
+If you are not sure, start with Gemma 4:
+
+<Get model="gemma-4-e4b" />
+
+## See what it really takes
+
+When a model has loaded, `artlite-cli` and `artlite-server` print a line about it. It ends with the memory in use now and the most used while loading, such as "3.0 GB of RAM, 3.3 at most".
+
+## Make a model take less
+
+### Give the conversation less room
+
+The server keeps room for 32,768 <Term is="token">tokens</Term>, about 50 pages. `-c` changes that. This leaves room for about 13 pages, and Gemma 4 E4B takes 1.3 GB less:
+
+```bash
+artlite-server -m ggml-org/gemma-4-E4B-it-GGUF/gemma-4-E4B-it-Q4_0.gguf -c 8192
+```
+
+Long conversations need more room, and models differ a lot. This is what `-c 131072` takes, about 200 pages:
+
+| Model | Room for 200 pages |
+|---|---|
+| LFM3 1.7B | 1.7 GB |
+| Qwen3.6 35B-A3B | 2.3 GB |
+| Llama 3.1 8B | 9.7 GB |
+
+With Gemma 4, you can also add `--kv-k single`. The conversation then takes a third less memory, with hardly any change in quality.
+
+If you let the server work on several requests at once with `-np`, each one needs the same room again.
+
+### Keep fewer old chats
+
+The server also keeps your earlier chats in memory, so that it does not have to read them again. This comes on top of the figures above: up to 8 GB, and never more than half of what is free once the model has loaded. `--cache-ram 2048` limits it to 2 GB.
+
+### Leave out what you do not use
+
+- **Pictures.** When you start a model with `-m`, its <Term is="mmproj">vision file</Term> loads only if you add `--mmproj`. Leave that out if you send no pictures.
+- **The drafter.** This helper makes answers faster and takes memory of its own, 1.1 GB for Qwen3.8 27B. `--spec-type none` leaves it out, but Qwen3.8 then writes less than half as fast.
+
+### Take a smaller file
+
+A file with a stronger <Term is="quant">quantization</Term> rounds the model's numbers more. It is smaller, and a little further from the original. Qwen3.8 27B takes <Takes model="qwen3.8-27b" /> with its usual file and <Takes model="qwen3.8-27b" file="ud-iq4_xs" /> with its UD-IQ4_XS file, which fits a PC with 24 GB. [Each model's page](/models/qwen3.8-27b/) shows its files and what they take.
+
+## Run a model that is larger than your memory
+
+Qwen4 35B-A3B, Qwen3.6 35B-A3B and Occamy 1.0 are made of many small experts, and only a few of them work on each word. When the whole model does not fit, Artlite keeps as many experts in memory as it can and reads the others from your disk. It does this by itself, and the model writes the same text, only more slowly.
+
+<Pool />
+
+<Get model="qwen4-35b-a3b" with={['drafter']} />
+
+The download is large because it includes a table of 11.5 GB that always stays on the disk. Put the files on a fast drive, since Artlite reads from them while the model writes.
+
+By itself, Artlite fills almost all the memory that is free when the model starts. To leave more for your other programs, set the number of experts yourself. Qwen4 has 256 in each layer, and this keeps half of them in memory:
+
+```bash
+artlite-server -m unsloth/Qwen4-35B-A3B-GGUF/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf --moe-slots 128
+```
+
+Qwen4 then takes about 16 GB instead of 25. As long as other memory is free, the system keeps the rest of the file there, and Qwen4 writes 25.3 tokens a second on a Ryzen AI Max+ 395, almost as fast as with all its experts. Once your other programs need that memory, the experts come from the disk, at 16.3 tokens a second.
+
+## Keep the files on another drive
+
+Your models are in the folder `.artlite/models` in your home folder, sorted by who published them. To free disk space, delete the folder of a model you no longer use.
+
+To use another drive, move the files there and tell Artlite where they are, in the window where you start it:
+
+<Tabs tabs={['Linux', 'Windows 11']} sync="os" label="Operating system">
+<Fragment slot="a">
+
+```bash
+export ARTLITE_MODELS_DIR=/mnt/data/models
+```
+
+</Fragment>
+<Fragment slot="b">
+
+```powershell
+$env:ARTLITE_MODELS_DIR = "D:\models"
+```
+
+</Fragment>
+</Tabs>
+
+In the download commands, put the same folder in place of `$HOME/.artlite/models`.
+
+Artlite also saves the programs it builds for your NPU, in `.cache/artlite` in your home folder. It removes the ones you have not used for 30 days. `artlite-cache` shows how much space they take. After an update of Artlite, this removes what an older compiler left behind:
+
+```bash
+artlite-cache clean --other-toolchains
+```
+
+## When something goes wrong
+
+### "Cannot allocate memory" on Linux
+
+The message can also be "Operation not permitted". Linux limits how much memory a program may hold for the NPU, and `ulimit -l` shows the limit. If it prints a number, remove the limit with this command, then log in again:
+
+```bash
+printf '* soft memlock unlimited\n* hard memlock unlimited\n' | sudo tee /etc/security/limits.d/99-memlock.conf
+```
+
+If you run the server as a systemd service, put `LimitMEMLOCK=infinity` in its unit file.

@@ -1,0 +1,42 @@
+---
+/** An ordinary laptop beside the PC of the other charts: writing and reading, the same models and files. */
+import laptop from '../data/bench/laptop.json'
+import { RUNS, rate, shortModel } from '../lib/bench'
+const of = (metric: 'decode' | 'prefill', rows: (string | number)[][]) => rows.map(([model, quant, v]) => {
+  const run = RUNS.find((r) => r.model === model && r.quant === quant)
+  if (!run) throw new Error(`no run of ${model} ${quant}`)
+  return { name: shortModel(run.model), small: v as number, big: run[metric][1024]! }
+})
+const parts = [{ title: 'Writing', unit: 'tokens a second, no helper', rows: of('decode', laptop.write) }, { title: 'Reading', unit: 'tokens a second', rows: of('prefill', laptop.read) }]
+---
+<div class="parts">
+  {parts.map((p) => { const top = Math.max(...p.rows.flatMap((r) => [r.small, r.big])); return (
+    <section>
+      <h3>{p.title} <small>{p.unit}</small></h3>
+      <ul>{p.rows.map((r) => (
+        <li><b>{r.name}</b>
+          <span class="bar small"><span class="vh">{laptop.machine}: </span><i style={`width:${(100 * r.small) / top}%`} /><em>{rate(r.small)}</em></span>
+          <span class="bar"><span class="vh">Ryzen AI Max+ 395: </span><i style={`width:${(100 * r.big) / top}%`} /><em>{rate(r.big)}</em></span></li>
+      ))}</ul>
+    </section>
+  ) })}
+  <p class="legend"><span><i class="s" />{laptop.machine}, a 14-inch laptop with 32 GB</span><span><i />Ryzen AI Max+ 395, as in the chart above</span></p>
+</div>
+<style>
+  .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(25rem, 100%), 1fr)); gap: 32px clamp(32px, 6vw, 88px); align-items: start; }
+  h3 { margin-bottom: 14px; }
+  small { font-size: var(--t-small); font-weight: 400; letter-spacing: 0; color: var(--ink-3); margin-left: 6px; font-variation-settings: 'FLAR' 0; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 13px; }
+  li { display: grid; grid-template-columns: 9.6rem minmax(0, 1fr); gap: 3px 16px; align-items: center; }
+  li b { grid-row: span 2; font-weight: 660; line-height: 1.2; }
+  .bar { display: flex; align-items: center; gap: 9px; font-size: var(--t-small); line-height: 1; padding-right: 3.6rem; }
+  .bar i { height: 14px; flex: none; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--c-artlite-soft); }
+  .bar.small i { background: var(--c-artlite); }
+  .bar em { font-style: normal; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+  .bar.small em { color: var(--ink); font-weight: 700; }
+  .legend { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: var(--t-small); color: var(--ink-2); }
+  .legend span { display: inline-flex; gap: 9px; align-items: center; }
+  .legend i { width: 13px; height: 13px; border-radius: 3px; background: var(--c-artlite-soft); }
+  .legend .s { background: var(--c-artlite); }
+  @media (max-width: 480px) { li { grid-template-columns: minmax(0, 1fr); } li b { grid-row: auto; } }
+</style>

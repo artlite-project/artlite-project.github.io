@@ -1,0 +1,984 @@
+{
+ "aj9o9/Qwen3.8-27B-DSpine-b16-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "tencent/Qwen3.8-27B-DSpine-b16"
+  ],
+  "files": {
+   "Qwen3.8-27B-DSpine-b16-Q4_K_M.gguf": 1257892896
+  }
+ },
+ "akhaliq/MOSS-Image-SFT-4-steps": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "OpenMOSS-Team/MOSS-Image-SFT",
+   "lodestones/MOSS-Image-SFT-8-steps-dmd"
+  ],
+  "files": {
+   "moss_image_sft_4step_v2.0.safetensors": 1189176752
+  }
+ },
+ "bartowski/Llama-3.2-1B-Instruct-GGUF": {
+  "license": "llama3.2",
+  "gated": false,
+  "base": [
+   "meta-llama/Llama-3.2-1B-Instruct"
+  ],
+  "files": {
+   "Llama-3.2-1B-Instruct-Q6_K.gguf": 1021800576
+  }
+ },
+ "bartowski/Llama-3.2-3B-Instruct-GGUF": {
+  "license": "llama3.2",
+  "gated": false,
+  "base": [
+   "meta-llama/Llama-3.2-3B-Instruct"
+  ],
+  "files": {
+   "Llama-3.2-3B-Instruct-Q4_0.gguf": 1921909280,
+   "Llama-3.2-3B-Instruct-Q5_K_M.gguf": 2322154016
+  }
+ },
+ "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF": {
+  "license": "llama3.1",
+  "gated": false,
+  "base": [
+   "meta-llama/Meta-Llama-3.1-8B-Instruct"
+  ],
+  "files": {
+   "Meta-Llama-3.1-8B-Instruct-Q4_K_S.gguf": 4692673952
+  }
+ },
+ "bartowski/Spark-X2.6-4B-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "XHToken/Spark-X2.6-4B"
+  ],
+  "files": {
+   "Spark-X2.6-4B-Q4_K_M.gguf": 2621104768,
+   "Spark-X2.6-4B-Q4_0.gguf": 2412137088
+  }
+ },
+ "ggml-org/gemma-4-E4B-it-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "google/gemma-4-E4B-it"
+  ],
+  "files": {
+   "gemma-4-E4B-it-Q4_0.gguf": 4590807392,
+   "mtp-gemma-4-E4B-it-Q4_0.gguf": 59678240
+  }
+ },
+ "ggml-org/Kev-4B-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "jaredpalmer/kev-4b"
+  ],
+  "files": {
+   "Kev-4B-Q4_K_M.gguf": 3033489824
+  }
+ },
+ "ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3-Reranker-0.6B"
+  ],
+  "files": {
+   "qwen3-reranker-0.6b-q8_0.gguf": 639153184
+  }
+ },
+ "ggml-org/Qwen3.6-27B-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3.6-27B"
+  ],
+  "files": {
+   "mtp-Qwen3.6-27B-Q4_0.gguf": 1680270848
+  }
+ },
+ "ggml-org/Qwen3.6-35B-A3B-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3.6-35B-A3B"
+  ],
+  "files": {
+   "mtp-Qwen3.6-35B-A3B-Q4_0.gguf": 1060038720
+  }
+ },
+ "ggml-org/vllm-d3-lite-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "vllm-sr/d3-lite"
+  ],
+  "files": {
+   "vllm-d3-lite-Q8_0.gguf": 1082017408,
+   "mmproj-vllm-d3-lite-Q8_0.gguf": 115923744
+  }
+ },
+ "ggml-org/vllm-d3-nano-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "vllm-sr/d3-nano"
+  ],
+  "files": {
+   "vllm-d3-nano-Q8_0.gguf": 2552358496,
+   "mmproj-vllm-d3-nano-Q8_0.gguf": 364664448
+  }
+ },
+ "giladgd/Qwen3-Reranker-4B-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3-Reranker-4B"
+  ],
+  "files": {
+   "Qwen3-Reranker-4B.Q4_K_M.gguf": 2496717472
+  }
+ },
+ "handy-computer/moss-transcribe-diarize-gguf": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "OpenMOSS-Team/MOSS-Transcribe-Diarize"
+  ],
+  "files": {
+   "MOSS-Transcribe-Diarize-Q4_K_M.gguf": 617345728
+  }
+ },
+ "incoai/Flint-DFlash2-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "RecursiveSI/flint"
+  ],
+  "files": {
+   "Flint-DFlash2-Q4_K_M.gguf": 239808192
+  }
+ },
+ "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen4-35B-A3B"
+  ],
+  "files": {
+   "Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf": 16613949728,
+   "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf": 21760487616,
+   "Qwen4-35B-A3B-GSQ-RCO-Q3_K-00001-of-00002.gguf": 16614736160,
+   "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf": 13386391840,
+   "Qwen4-35B-A3B-GSQ-RCO-Q2_K_XL-00001-of-00002.gguf": 14462927136,
+   "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf": 15537914144,
+   "Qwen4-35B-A3B-GSQ-RCO-Q3_K_XXS-00001-of-00002.gguf": 14460526880,
+   "Qwen4-35B-A3B-GSQ-RCO-Q3_K_XL-00001-of-00002.gguf": 18772705568,
+   "Qwen4-35B-A3B-GSQ-RCO-Q4_K_S-00001-of-00002.gguf": 20924383520
+  }
+ },
+ "IsValorum/Occamy-1.0-APEX-I-MiniPlus-V2.1-Abliterated-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Accio-Lab/occamy-1.0"
+  ],
+  "files": {
+   "Occamy-1.0.APEX-I-MiniPlus-V2.1-Abliterated.gguf": 14751300576,
+   "occamy-1.0-mtp-Q4_K_M.gguf": 1260897824,
+   "mmproj-Q8_0.gguf": 614194528
+  }
+ },
+ "IsValorum/Swift-1.5-Qwen3.8-27B-Uncensored-MTP-VAL-APEX-I-MiniPlus-V3-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "ajgazin/Swift-1.5-Qwen3.8-27B-Uncensored-MTP"
+  ],
+  "files": {
+   "Swift-1.5-Qwen3.8-27B-Uncensored-VAL-APEX-I-MiniPlus-V3.gguf": 14161708768
+  }
+ },
+ "Launch80/Qwen3.8-27B-PARO-int5": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3.8-27B"
+  ],
+  "files": {},
+  "total": 21862006237,
+  "list": {
+   ".gitattributes": 1570,
+   "LICENSE": 11544,
+   "README.md": 5397,
+   "chat_template.jinja": 8952,
+   "config.json": 3899,
+   "crc32.txt": 238,
+   "generation_config.json": 202,
+   "merges.txt": 3353259,
+   "model-00001-of-00018.safetensors": 1912047512,
+   "model-00002-of-00018.safetensors": 988397576,
+   "model-00003-of-00018.safetensors": 2542796952,
+   "model-00004-of-00018.safetensors": 1296445632,
+   "model-00005-of-00018.safetensors": 682502544,
+   "model-00006-of-00018.safetensors": 1294261768,
+   "model-00007-of-00018.safetensors": 684686536,
+   "model-00008-of-00018.safetensors": 1294261768,
+   "model-00009-of-00018.safetensors": 684686536,
+   "model-00010-of-00018.safetensors": 1294261768,
+   "model-00011-of-00018.safetensors": 684686536,
+   "model-00012-of-00018.safetensors": 1294261768,
+   "model-00013-of-00018.safetensors": 684686536,
+   "model-00014-of-00018.safetensors": 1294261768,
+   "model-00015-of-00018.safetensors": 684686536,
+   "model-00016-of-00018.safetensors": 1294272112,
+   "model-00017-of-00018.safetensors": 684686536,
+   "model-00018-of-00018.safetensors": 2542796928,
+   "model.safetensors.index.json": 383082,
+   "preprocessor_config.json": 390,
+   "tokenizer.json": 12809320,
+   "tokenizer_config.json": 17928,
+   "video_preprocessor_config.json": 385,
+   "vocab.json": 6722759
+  }
+ },
+ "LiquidAI/d1-2B-GGUF": {
+  "license": "lfm1.0",
+  "gated": false,
+  "base": [
+   "LiquidAI/d1-2B"
+  ],
+  "files": {
+   "d1-2B-Q4_0.gguf": 1049624768,
+   "mmproj-d1-2B-Q8_0.gguf": 203031872,
+   "d1-2B-Q4_K_M.gguf": 1099636928,
+   "d1-2B-Q8_0.gguf": 1846242048
+  }
+ },
+ "LiquidAI/d1-Omni-2B-GGUF": {
+  "license": "lfm1.0",
+  "gated": false,
+  "base": [
+   "LiquidAI/d1-Omni-2B"
+  ],
+  "files": {
+   "d1-Omni-2B-Q8_0.gguf": 1846242656,
+   "mmproj-d1-Omni-2B-Q8_0.gguf": 326104416
+  }
+ },
+ "LiquidAI/LFM3-1.7B-GGUF": {
+  "license": "lfm1.0",
+  "gated": false,
+  "base": [
+   "LiquidAI/LFM3-1.7B",
+   "LiquidAI/LFM3-1.7B-NVFP4"
+  ],
+  "files": {
+   "LFM3-1.7B-QAD-Q4_0.gguf": 1049615680,
+   "LFM3-1.7B-Q4_K_M.gguf": 1099627808,
+   "LFM3-1.7B-Q8_0.gguf": 1846238496
+  }
+ },
+ "LiquidAI/LFM3-Audio-2B-GGUF": {
+  "license": "lfm1.0",
+  "gated": false,
+  "base": [
+   "LiquidAI/LFM3-Audio-2B"
+  ],
+  "files": {
+   "LFM3-Audio-2B-Q4_K_M.gguf": 1099626016,
+   "mmproj-LFM3-Audio-2B-Q8_0.gguf": 303811840,
+   "LFM3-Audio-2B-Q4_0.gguf": 1049613856
+  }
+ },
+ "LiquidAI/LFM3-Omni-2B-GGUF": {
+  "license": "lfm1.0",
+  "gated": false,
+  "base": [
+   "LiquidAI/LFM3-Omni-2B"
+  ],
+  "files": {
+   "LFM3-Omni-2B-Q4_K_M.gguf": 1099630080,
+   "mmproj-LFM3-Omni-2B-Q8_0.gguf": 506842528,
+   "LFM3-Omni-2B-Q4_0.gguf": 1049617920
+  }
+ },
+ "LiquidAI/LFM3-VL-2B-GGUF": {
+  "license": "lfm1.0",
+  "gated": false,
+  "base": [
+   "LiquidAI/LFM3-VL-2B",
+   "LiquidAI/LFM3-VL-2B-NVFP4"
+  ],
+  "files": {
+   "LFM3-VL-2B-QAD-Q4_0.gguf": 1049615648,
+   "mmproj-LFM3-VL-2B-BF16.gguf": 378996032
+  }
+ },
+ "lmstudio-community/Llama-3.2-1B-Instruct-GGUF": {
+  "license": "llama3.2",
+  "gated": false,
+  "base": [
+   "meta-llama/Llama-3.2-1B-Instruct"
+  ],
+  "files": {
+   "Llama-3.2-1B-Instruct-Q3_K_L.gguf": 732520896
+  }
+ },
+ "lmstudio-community/Meta-Llama-3.1-8B-Instruct-GGUF": {
+  "license": "llama3.1",
+  "gated": false,
+  "base": [
+   "meta-llama/Meta-Llama-3.1-8B-Instruct"
+  ],
+  "files": {
+   "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf": 4920739168
+  }
+ },
+ "lmstudio-community/Qwen3.5-4B-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3.5-4B"
+  ],
+  "files": {
+   "Qwen3.5-4B-Q4_K_M.gguf": 2707513696,
+   "mmproj-Qwen3.5-4B-BF16.gguf": 675568768
+  }
+ },
+ "lmstudio-community/Qwen3.5-9B-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3.5-9B"
+  ],
+  "files": {
+   "Qwen3.5-9B-Q4_K_M.gguf": 5627044256,
+   "mmproj-Qwen3.5-9B-BF16.gguf": 921704480
+  }
+ },
+ "lmstudio-community/Qwen3.6-27B-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3.6-27B"
+  ],
+  "files": {
+   "Qwen3.6-27B-Q4_K_M.gguf": 16547398784,
+   "mmproj-Qwen3.6-27B-BF16.gguf": 931145856
+  }
+ },
+ "lmstudio-community/Qwen3.6-35B-A3B-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3.6-35B-A3B"
+  ],
+  "files": {
+   "Qwen3.6-35B-A3B-Q4_K_M.gguf": 21166757728,
+   "mmproj-Qwen3.6-35B-A3B-BF16.gguf": 902822016
+  }
+ },
+ "lmstudio-community/Qwen3.8-27B-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3.8-27B"
+  ],
+  "files": {
+   "Qwen3.8-27B-Q4_K_M.gguf": 16810714336,
+   "mmproj-Qwen3.8-27B-BF16.gguf": 931145856
+  }
+ },
+ "MaziyarPanahi/Llama-3.2-1B-Instruct-GGUF": {
+  "license": null,
+  "gated": false,
+  "base": [
+   "meta-llama/Llama-3.2-1B-Instruct"
+  ],
+  "files": {
+   "Llama-3.2-1B-Instruct.Q5_K_M.gguf": 911503456
+  }
+ },
+ "MaziyarPanahi/Llama-3.2-3B-Instruct-GGUF": {
+  "license": null,
+  "gated": false,
+  "base": [
+   "meta-llama/Llama-3.2-3B-Instruct"
+  ],
+  "files": {
+   "Llama-3.2-3B-Instruct.Q3_K_M.gguf": 1687159328,
+   "Llama-3.2-3B-Instruct.Q2_K.gguf": 1363935776
+  }
+ },
+ "openbmb/MiniCPM-V-4.7-1B-gguf": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "openbmb/MiniCPM-V-4.7-1B"
+  ],
+  "files": {
+   "MiniCPM-V-4_7-1B-Q4_K_M.gguf": 672003680,
+   "mmproj-model-f16.gguf": 1110117984,
+   "mmproj-model-f16-4x.gguf": 901033888
+  }
+ },
+ "OpenMOSS-Team/MOSS-Image-SFT": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "OpenMOSS-Team/MOSS-Image-Base"
+  ],
+  "files": {},
+  "total": 27229060886,
+  "list": {
+   ".gitattributes": 663,
+   ".gitignore": 27,
+   "LICENSE": 11358,
+   "README.md": 9249,
+   "assets/comparison/base.webp": 101944,
+   "assets/comparison/sft.webp": 152796,
+   "assets/feishu-builders-badge.svg": 8007,
+   "assets/lockup-dark.svg": 9826,
+   "assets/lockup-light.svg": 9826,
+   "assets/modelscope-base-badge.svg": 1243,
+   "assets/modelscope-sft-badge.svg": 1239,
+   "assets/showcase/layout-bboxes.webp": 851254,
+   "assets/showcase/overview.webp": 1128906,
+   "assets/showcase/overview2.webp": 4626816,
+   "assets/showcase/text-rendering.webp": 1861652,
+   "assets/teaser.webp": 438380,
+   "model_index.json": 412,
+   "pipeline_moss_image.py": 25060,
+   "scheduler/pipeline_moss_image.py": 25060,
+   "scheduler/scheduler_config.json": 494,
+   "text_encoder/config.json": 2813,
+   "text_encoder/model-00001-of-00004.safetensors": 4973910744,
+   "text_encoder/model-00002-of-00004.safetensors": 4988364288,
+   "text_encoder/model-00003-of-00004.safetensors": 4954202112,
+   "text_encoder/model-00004-of-00004.safetensors": 1869001848,
+   "text_encoder/model.safetensors.index.json": 64641,
+   "tokenizer/chat_template.jinja": 7756,
+   "tokenizer/tokenizer.json": 19989325,
+   "tokenizer/tokenizer_config.json": 1123,
+   "transformer/config.json": 240,
+   "transformer/diffusion_pytorch_model-00001-of-00003.safetensors": 4991978016,
+   "transformer/diffusion_pytorch_model-00002-of-00003.safetensors": 4983137016,
+   "transformer/diffusion_pytorch_model-00003-of-00003.safetensors": 189549184,
+   "transformer/diffusion_pytorch_model.safetensors.index.json": 40298,
+   "transformer/pipeline_moss_image.py": 25060,
+   "vae/config.json": 838,
+   "vae/diffusion_pytorch_model.safetensors": 249521372
+  }
+ },
+ "OpenMOSS-Team/MOSS-Transcribe-Diarize": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [],
+  "files": {},
+  "total": 1833165385,
+  "list": {
+   ".eval_results/open_asr_leaderboard.yaml": 1917,
+   ".gitattributes": 226,
+   "Model_Architecture.png": 59860,
+   "README.md": 14124,
+   "added_tokens.json": 707,
+   "chat_template.jinja": 4762,
+   "config.json": 2335,
+   "configuration_moss_transcribe_diarize.py": 2663,
+   "generation_config.json": 107,
+   "merges.txt": 1671853,
+   "model-00000-of-00001.safetensors": 1817113576,
+   "model.safetensors.index.json": 65401,
+   "modeling_moss_transcribe_diarize.py": 15101,
+   "preprocessor_config.json": 315,
+   "processing_moss_transcribe_diarize.py": 10975,
+   "processor_config.json": 292,
+   "special_tokens_map.json": 613,
+   "tokenizer.json": 11423222,
+   "tokenizer_config.json": 503,
+   "vocab.json": 2776833
+  }
+ },
+ "Qwen/Qwen3-0.6B": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3-0.6B-Base"
+  ],
+  "files": {},
+  "total": 1519209243,
+  "list": {
+   ".gitattributes": 1570,
+   "LICENSE": 11343,
+   "README.md": 13965,
+   "config.json": 726,
+   "generation_config.json": 239,
+   "merges.txt": 1671853,
+   "model.safetensors": 1503300328,
+   "tokenizer.json": 11422654,
+   "tokenizer_config.json": 9732,
+   "vocab.json": 2776833
+  }
+ },
+ "Qwen/Qwen3-Embedding-0.6B-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3-0.6B-Base"
+  ],
+  "files": {
+   "Qwen3-Embedding-0.6B-Q8_0.gguf": 639150592
+  }
+ },
+ "Qwen/Qwen3-Embedding-4B-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3-4B-Base"
+  ],
+  "files": {
+   "Qwen3-Embedding-4B-Q4_K_M.gguf": 2496703776
+  }
+ },
+ "Qwen/Qwen3.5-0.8B": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3.5-0.8B-Base"
+  ],
+  "files": {},
+  "total": 1769980465,
+  "list": {
+   ".gitattributes": 1570,
+   "LICENSE": 11544,
+   "README.md": 61705,
+   "chat_template.jinja": 7755,
+   "config.json": 2907,
+   "merges.txt": 3353259,
+   "model.safetensors-00001-of-00001.safetensors": 1746942600,
+   "model.safetensors.index.json": 50900,
+   "preprocessor_config.json": 390,
+   "tokenizer.json": 12807982,
+   "tokenizer_config.json": 16709,
+   "video_preprocessor_config.json": 385,
+   "vocab.json": 6722759
+  }
+ },
+ "RecursiveSI/flint-int4-gguf": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [],
+  "files": {
+   "flint-int4-q4_1.gguf": 25992966976
+  }
+ },
+ "stable-diffusion-v1-5/stable-diffusion-v1-5": {
+  "license": "creativeml-openrail-m",
+  "gated": false,
+  "base": [],
+  "files": {},
+  "total": 47259939649,
+  "list": {
+   ".gitattributes": 1548,
+   "README.md": 14461,
+   "feature_extractor/preprocessor_config.json": 342,
+   "model_index.json": 541,
+   "safety_checker/config.json": 4723,
+   "safety_checker/model.fp16.safetensors": 608018440,
+   "safety_checker/model.safetensors": 1215981830,
+   "safety_checker/pytorch_model.bin": 1216061799,
+   "safety_checker/pytorch_model.fp16.bin": 608103564,
+   "scheduler/scheduler_config.json": 308,
+   "text_encoder/config.json": 617,
+   "text_encoder/model.fp16.safetensors": 246144864,
+   "text_encoder/model.safetensors": 492265874,
+   "text_encoder/pytorch_model.bin": 492305335,
+   "text_encoder/pytorch_model.fp16.bin": 246187076,
+   "tokenizer/merges.txt": 524619,
+   "tokenizer/special_tokens_map.json": 472,
+   "tokenizer/tokenizer_config.json": 806,
+   "tokenizer/vocab.json": 1059962,
+   "unet/config.json": 743,
+   "unet/diffusion_pytorch_model.bin": 3438354725,
+   "unet/diffusion_pytorch_model.fp16.bin": 1719327893,
+   "unet/diffusion_pytorch_model.fp16.safetensors": 1719125304,
+   "unet/diffusion_pytorch_model.non_ema.bin": 3438366373,
+   "unet/diffusion_pytorch_model.non_ema.safetensors": 3438167536,
+   "unet/diffusion_pytorch_model.safetensors": 3438167540,
+   "v1-5-pruned-emaonly.ckpt": 4265380512,
+   "v1-5-pruned-emaonly.safetensors": 4265146304,
+   "v1-5-pruned.ckpt": 7703807346,
+   "v1-5-pruned.safetensors": 7703324286,
+   "v1-inference.yaml": 1873,
+   "vae/config.json": 547,
+   "vae/diffusion_pytorch_model.bin": 334707217,
+   "vae/diffusion_pytorch_model.fp16.bin": 167405651,
+   "vae/diffusion_pytorch_model.fp16.safetensors": 167335342,
+   "vae/diffusion_pytorch_model.safetensors": 334643276
+  }
+ },
+ "unsloth/Inkling-2-Mini-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "thinkingmachines/Inkling-2-Mini"
+  ],
+  "files": {
+   "Inkling-2-Mini-UD-Q4_K_XL.gguf": 17629760736,
+   "dspark-Inkling-2-Mini-Q8_0.gguf": 503889952,
+   "mmproj-F16.gguf": 639348160,
+   "Inkling-2-Mini-UD-Q4_K_M.gguf": 16610544608
+  }
+ },
+ "unsloth/Llama-3.2-1B-Instruct": {
+  "license": "llama3.2",
+  "gated": false,
+  "base": [
+   "meta-llama/Llama-3.2-1B-Instruct"
+  ],
+  "files": {},
+  "total": 2488922924,
+  "list": {
+   ".gitattributes": 1570,
+   "README.md": 5743,
+   "chat_template.jinja": 3827,
+   "config.json": 894,
+   "generation_config.json": 239,
+   "model.safetensors": 2471645608,
+   "special_tokens_map.json": 454,
+   "tokenizer.json": 17209920,
+   "tokenizer_config.json": 54669
+  }
+ },
+ "unsloth/Llama-3.2-1B-Instruct-GGUF": {
+  "license": "llama3.2",
+  "gated": false,
+  "base": [
+   "meta-llama/Llama-3.2-1B-Instruct"
+  ],
+  "files": {
+   "Llama-3.2-1B-Instruct-Q4_K_M.gguf": 807694368,
+   "Llama-3.2-1B-Instruct-Q4_0.gguf": 773025824,
+   "Llama-3.2-1B-Instruct-Q4_1.gguf": 831746080,
+   "Llama-3.2-1B-Instruct-BF16.gguf": 2479595264
+  }
+ },
+ "unsloth/Llama-3.2-3B-Instruct-GGUF": {
+  "license": "llama3.2",
+  "gated": false,
+  "base": [
+   "meta-llama/Llama-3.2-3B-Instruct"
+  ],
+  "files": {
+   "Llama-3.2-3B-Instruct-Q4_K_M.gguf": 2019377600,
+   "Llama-3.2-3B-Instruct-BF16.gguf": 6433687744
+  }
+ },
+ "unsloth/Qwen3-0.6B-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3-0.6B"
+  ],
+  "files": {
+   "Qwen3-0.6B-Q4_1.gguf": 409091776
+  }
+ },
+ "unsloth/Qwen3.5-0.8B-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3.5-0.8B"
+  ],
+  "files": {
+   "Qwen3.5-0.8B-IQ4_NL.gguf": 506859776
+  }
+ },
+ "unsloth/Qwen3.5-9B-MTP-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3.5-9B"
+  ],
+  "files": {
+   "Qwen3.5-9B-Q4_K_M.gguf": 5868826976,
+   "mmproj-BF16.gguf": 921704928
+  }
+ },
+ "unsloth/Qwen3.8-27B-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3.8-27B"
+  ],
+  "files": {
+   "Qwen3.8-27B-UD-IQ4_XS.gguf": 14352911264,
+   "Qwen3.8-27B-UD-IQ3_XXS.gguf": 10934860704,
+   "Qwen3.8-27B-UD-IQ1_M.gguf": 6729166848
+  }
+ },
+ "unsloth/Qwen4-35B-A3B-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen4-35B-A3B"
+  ],
+  "files": {
+   "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf": 20516282464,
+   "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf": 11520258240,
+   "mmproj-BF16.gguf": 902822144,
+   "MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf": 240357440,
+   "UD-IQ2_XS/Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf": 12954108000,
+   "UD-IQ2_XS/Qwen4-35B-A3B-UD-IQ2_XS-00002-of-00002.gguf": 11520258240
+  }
+ },
+ "vllm-sr/Decision-2.0-Kai-0.6B": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3-0.6B-Base"
+  ],
+  "files": {},
+  "total": 1521692916,
+  "list": {
+   ".gitattributes": 1875,
+   "LICENSE": 11358,
+   "MODEL_MANIFEST.json": 19560,
+   "README.md": 4217,
+   "assets/banner.png": 1794634,
+   "assets/index-areas.png": 145016,
+   "assets/index-pareto.png": 209226,
+   "assets/jevarena-types.png": 123589,
+   "assets/jevarena.png": 84778,
+   "backbone/config.json": 1411,
+   "backbone/model.safetensors": 1503429208,
+   "chat_template.jinja": 4116,
+   "config.json": 1136,
+   "configuration_decision2.py": 692,
+   "decision2/__init__.py": 164,
+   "decision2/_vendor/__init__.py": 40,
+   "decision2/_vendor/dev2model/__init__.py": 40,
+   "decision2/_vendor/dev2model/calibration.py": 11472,
+   "decision2/_vendor/dev2model/data.py": 7172,
+   "decision2/_vendor/dev2model/decision_model.py": 25483,
+   "decision2/_vendor/dev2model/infer.py": 28228,
+   "decision2/_vendor/dev2model/lora.py": 8536,
+   "decision2/_vendor/dev2model/score_bias.py": 3648,
+   "decision2/_vendor/dev2model/source.py": 1785,
+   "decision2/api.py": 9624,
+   "decision2/fast.py": 32395,
+   "decision2/fast_kernels.py": 16737,
+   "decision2/qwen.py": 16827,
+   "decision2/shared_ctx.py": 36730,
+   "decision_config.json": 1780,
+   "decision_head.safetensors": 4213584,
+   "modeling_decision2.py": 19865,
+   "pipeline_decision2.py": 2094,
+   "score_bias.json": 2551,
+   "tokenizer.json": 11422650,
+   "tokenizer_config.json": 695
+  }
+ },
+ "XHToken/Spark-X2.6-1.7B-DSpark-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "XHToken/Spark-X2.6-1.7B"
+  ],
+  "files": {
+   "Spark-X2.6-1.7B-DSpark.gguf": 695644960
+  }
+ },
+ "XHToken/Spark-X2.6-1.7B-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "XHToken/Spark-X2.6-1.7B"
+  ],
+  "files": {
+   "Spark-X2.6-1.7B-Q4_K_M.gguf": 1768720512,
+   "Spark-X2.6-1.7B-Q8_0.gguf": 1820113440
+  }
+ },
+ "XHToken/Spark-X2.6-4B-DSpark-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "XHToken/Spark-X2.6-4B"
+  ],
+  "files": {
+   "Spark-X2.6-4B-DSpark.gguf": 1254293728
+  }
+ },
+ "XHToken/Spark-X2.6-4B-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "XHToken/Spark-X2.6-4B"
+  ],
+  "files": {
+   "Spark-X2.6-4B-Q4_K_M.gguf": 3543441312,
+   "Spark-X2.6-4B-Q8_0.gguf": 4375021824
+  }
+ },
+ "z-lab/gemma-4-E4B-it-PARO": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "google/gemma-4-E4B-it"
+  ],
+  "files": {},
+  "total": 10102500453,
+  "list": {
+   ".gitattributes": 1570,
+   "README.md": 3507,
+   "chat_template.jinja": 16804,
+   "config.json": 5262,
+   "generation_config.json": 208,
+   "model.safetensors": 10070299692,
+   "processor_config.json": 1689,
+   "tokenizer.json": 32169626,
+   "tokenizer_config.json": 2095
+  }
+ },
+ "z-lab/Llama-3.1-8B-Instruct-PARO": {
+  "license": "llama3",
+  "gated": false,
+  "base": [
+   "meta-llama/Llama-3.1-8B-Instruct"
+  ],
+  "files": {},
+  "total": 21832467686,
+  "list": {
+   ".gitattributes": 1570,
+   "LICENSE": 7627,
+   "README.md": 3050,
+   "USE_POLICY.md": 4691,
+   "config.json": 972,
+   "generation_config.json": 184,
+   "model-00001-of-00002.safetensors": 4709716832,
+   "model-00002-of-00002.safetensors": 1050673280,
+   "model.safetensors.index.json": 116403,
+   "original/consolidated.00.pth": 16060617592,
+   "original/params.json": 199,
+   "original/tokenizer.model": 2183982,
+   "special_tokens_map.json": 296,
+   "tokenizer.json": 9085657,
+   "tokenizer_config.json": 55351
+  }
+ },
+ "z-lab/Qwen3-0.6B-PARO": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3-0.6B"
+  ],
+  "files": {},
+  "total": 563584952,
+  "list": {
+   ".gitattributes": 1570,
+   "README.md": 2926,
+   "added_tokens.json": 707,
+   "chat_template.jinja": 4168,
+   "config.json": 1482,
+   "generation_config.json": 214,
+   "merges.txt": 1671853,
+   "model.safetensors": 547696528,
+   "special_tokens_map.json": 613,
+   "tokenizer.json": 11422654,
+   "tokenizer_config.json": 5404,
+   "vocab.json": 2776833
+  }
+ },
+ "z-lab/Qwen3.5-0.8B-PARO": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3.5-0.8B"
+  ],
+  "files": {},
+  "total": 999453780,
+  "list": {
+   ".gitattributes": 1570,
+   "LICENSE": 11544,
+   "README.md": 3481,
+   "chat_template.jinja": 7755,
+   "config.json": 2879,
+   "generation_config.json": 115,
+   "merges.txt": 3353259,
+   "model.safetensors": 976524952,
+   "preprocessor_config.json": 390,
+   "tokenizer.json": 12807982,
+   "tokenizer_config.json": 16709,
+   "video_preprocessor_config.json": 385,
+   "vocab.json": 6722759
+  }
+ },
+ "z-lab/Qwen3.6-35B-A3B-PARO": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3.6-35B-A3B"
+  ],
+  "files": {},
+  "total": 20678833239,
+  "list": {
+   ".gitattributes": 1570,
+   "LICENSE": 11343,
+   "README.md": 3511,
+   "chat_template.jinja": 7764,
+   "config.json": 3258,
+   "configuration.json": 58,
+   "generation_config.json": 202,
+   "merges.txt": 3353259,
+   "model.safetensors": 20655904040,
+   "preprocessor_config.json": 390,
+   "tokenizer.json": 12807982,
+   "tokenizer_config.json": 16718,
+   "video_preprocessor_config.json": 385,
+   "vocab.json": 6722759
+  }
+ },
+ "z-lab/Qwen3.8-27B-DFlash2-GGUF": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3.8-27B"
+  ],
+  "files": {
+   "Qwen3.8-27B-DFlash2-Q4_K_M.gguf": 1143006816
+  }
+ },
+ "z-lab/Qwen3.8-27B-PARO": {
+  "license": "apache-2.0",
+  "gated": false,
+  "base": [
+   "Qwen/Qwen3.8-27B"
+  ],
+  "files": {},
+  "total": 18796896276,
+  "list": {
+   ".gitattributes": 1570,
+   "LICENSE": 11544,
+   "README.md": 3655,
+   "chat_template.jinja": 8952,
+   "config.json": 3754,
+   "crc32.txt": 238,
+   "generation_config.json": 202,
+   "merges.txt": 3353259,
+   "model.safetensors": 18773962320,
+   "preprocessor_config.json": 390,
+   "tokenizer.json": 12809320,
+   "tokenizer_config.json": 17928,
+   "video_preprocessor_config.json": 385,
+   "vocab.json": 6722759
+  }
+ }
+}

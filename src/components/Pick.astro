@@ -1,0 +1,23 @@
+---
+/**
+ * One choice for a whole page: the elements marked `data-when="<group>=<name>"` show only for the chosen name (lib/when.ts),
+ * and the Tabs of the same `sync` group follow. Without JavaScript everything shows.
+ */
+interface Props { group: string; names: string[]; label: string; big?: boolean }
+const { group, names, label, big = false } = Astro.props
+---
+<div class:list={['pick', { big }]} role="group" aria-label={label} data-pick={group}>
+  {names.map((n, i) => <button type="button" value={n} aria-pressed={i === 0 ? 'true' : 'false'}>{n}</button>)}
+</div>
+<script>
+  import '../lib/when'
+</script>
+<style>
+  .pick { display: inline-flex; flex-wrap: wrap; justify-self: start; border: 1.5px solid var(--line-strong); border-radius: var(--r); overflow: hidden; background: var(--surface); }
+  button { padding: 10px 18px; font-weight: 600; font-size: 1rem; color: var(--ink-2); }
+  button + button { border-left: 1.5px solid var(--line-strong); }
+  button:hover { color: var(--ink); }
+  button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+  .big button { padding: 14px 26px; font-size: 1.1875rem; font-weight: 700; letter-spacing: -0.01em; }
+  @media (max-width: 480px) { button { flex: 1 0 auto; } .big button { padding: 13px 20px; } }
+</style>

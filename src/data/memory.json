@@ -1,0 +1,722 @@
+{
+ "qwen4-35b-a3b": {
+  "gb": 25.4,
+  "how": "measured",
+  "context": 1048576,
+  "base": 4.56,
+  "token": 14400,
+  "experts": 256,
+  "usual": [
+   "drafter"
+  ],
+  "files": {
+   "ud-iq4_xs": {
+    "gb": 20.13,
+    "experts": 17.34,
+    "beside": {
+     "vision": 0.9,
+     "drafter": 0.24
+    }
+   },
+   "ud-iq2_xs": {
+    "gb": 15.11,
+    "experts": 12.71,
+    "beside": {
+     "vision": 0.9
+    }
+   },
+   "gsq-rco-iq3_s": {
+    "gb": 16.68,
+    "experts": 14.22,
+    "manual": true
+   },
+   "gsq-rco-q3_k": {
+    "gb": 15.98,
+    "experts": 13.03,
+    "manual": true
+   },
+   "gsq-rco-iq2_s": {
+    "gb": 15.21,
+    "experts": 12.76,
+    "manual": true
+   },
+   "gsq-rco-q2_k_xl": {
+    "gb": 15.65,
+    "experts": 13.35,
+    "manual": true
+   },
+   "gsq-rco-iq3_xxs": {
+    "gb": 16.15,
+    "experts": 13.77,
+    "manual": true
+   },
+   "gsq-rco-q3_k_xxs": {
+    "gb": 13.52,
+    "experts": 10.53,
+    "manual": true
+   },
+   "gsq-rco-q3_k_xl": {
+    "gb": 18.55,
+    "experts": 15.48,
+    "manual": true
+   },
+   "gsq-rco-q4_k_s": {
+    "gb": 20.24,
+    "experts": 17.08,
+    "manual": true
+   }
+  }
+ },
+ "qwen3.6-35b-a3b": {
+  "gb": 24.8,
+  "how": "estimate",
+  "context": 262144,
+  "base": 2.0,
+  "token": 17280,
+  "experts": 256,
+  "files": {
+   "q4_k_m": {
+    "gb": 20.77,
+    "experts": 18.69,
+    "beside": {
+     "drafter": 0.56,
+     "vision": 0.9
+    }
+   },
+   "paro-int4": {
+    "gb": 20.68,
+    "beside": {
+     "drafter": 0.56
+    }
+   }
+  }
+ },
+ "gemma-4-e4b": {
+  "gb": 6.6,
+  "how": "estimate",
+  "context": 131072,
+  "base": 1.7,
+  "token": 54199,
+  "files": {
+   "q4_0": {
+    "gb": 3.04,
+    "beside": {
+     "drafter": 0.06
+    }
+   },
+   "paro-int4": {
+    "gb": 2.73
+   }
+  }
+ },
+ "qwen3.5-9b": {
+  "gb": 8.7,
+  "how": "estimate",
+  "context": 262144,
+  "base": 1.0,
+  "token": 27648,
+  "files": {
+   "mtp-q4_k_m": {
+    "gb": 5.87,
+    "beside": {
+     "vision": 0.92
+    }
+   },
+   "q4_k_m": {
+    "gb": 5.63,
+    "beside": {
+     "vision": 0.92
+    }
+   }
+  }
+ },
+ "qwen3.8-27b": {
+  "gb": 20.8,
+  "how": "estimate",
+  "context": 262144,
+  "base": 2.55,
+  "token": 55296,
+  "usual": [
+   "drafter"
+  ],
+  "files": {
+   "q4_k_m": {
+    "gb": 15.33,
+    "beside": {
+     "drafter": 1.07,
+     "vision": 0.93
+    }
+   },
+   "ud-iq4_xs": {
+    "gb": 14.4,
+    "beside": {
+     "drafter": 1.07,
+     "vision": 0.93
+    }
+   },
+   "ud-iq3_xxs": {
+    "gb": 11.5,
+    "beside": {
+     "drafter": 1.07,
+     "vision": 0.93
+    }
+   },
+   "ud-iq1_m": {
+    "gb": 8.68,
+    "beside": {
+     "vision": 0.93
+    }
+   },
+   "paro-int5": {
+    "gb": 21.86,
+    "beside": {
+     "drafter": 1.07
+    }
+   },
+   "paro-int4": {
+    "gb": 18.8,
+    "beside": {
+     "drafter": 1.07
+    }
+   }
+  }
+ },
+ "qwen3.6-27b": {
+  "gb": 21.1,
+  "how": "estimate",
+  "context": 262144,
+  "base": 2.55,
+  "token": 55296,
+  "files": {
+   "q4_k_m": {
+    "gb": 15.33,
+    "beside": {
+     "drafter": 0.43,
+     "vision": 0.93
+    }
+   }
+  }
+ },
+ "flint": {
+  "gb": 25.7,
+  "how": "measured",
+  "context": 262144,
+  "base": 1.46,
+  "token": 24200,
+  "ring": {
+   "gb": 1.0,
+   "tokens": 16384
+  },
+  "files": {
+   "int4": {
+    "gb": 22.26,
+    "beside": {
+     "drafter": 0.19
+    }
+   }
+  }
+ },
+ "inkling-2-mini": {
+  "gb": 23.1,
+  "how": "estimate",
+  "context": 1048576,
+  "base": 2.6,
+  "token": 28500,
+  "ring": {
+   "gb": 1.27,
+   "tokens": 8192
+  },
+  "files": {
+   "ud-q4_k_xl": {
+    "gb": 17.15,
+    "beside": {
+     "drafter": 0.48,
+     "vision": 0.64
+    }
+   },
+   "ud-q4_k_m": {
+    "gb": 16.22,
+    "beside": {
+     "drafter": 0.48,
+     "vision": 0.64
+    }
+   }
+  }
+ },
+ "occamy-1.0": {
+  "gb": 19.7,
+  "how": "estimate",
+  "context": 262144,
+  "base": 2.0,
+  "token": 17280,
+  "experts": 256,
+  "files": {
+   "apex-i-miniplus-v2.1": {
+    "gb": 15.82,
+    "experts": 13.72,
+    "beside": {
+     "drafter": 0.66,
+     "vision": 0.61
+    }
+   }
+  }
+ },
+ "swift-1.5": {
+  "gb": 18.7,
+  "how": "estimate",
+  "context": 262144,
+  "base": 2.55,
+  "token": 55296,
+  "files": {
+   "apex-i-miniplus-v3": {
+    "gb": 14.31
+   }
+  }
+ },
+ "spark-x2.6-4b": {
+  "gb": 6.8,
+  "how": "estimate",
+  "context": 1048576,
+  "base": 1.0,
+  "token": 31104,
+  "files": {
+   "q4_k_m": {
+    "gb": 3.54,
+    "beside": {
+     "drafter": 1.25
+    }
+   },
+   "q8_0": {
+    "gb": 4.38,
+    "beside": {
+     "drafter": 1.25
+    }
+   },
+   "bartowski-q4_k_m": {
+    "gb": 2.62,
+    "beside": {
+     "drafter": 1.25
+    }
+   },
+   "bartowski-q4_0": {
+    "gb": 2.41,
+    "beside": {
+     "drafter": 1.25
+    }
+   }
+  }
+ },
+ "spark-x2.6-1.7b": {
+  "gb": 3.9,
+  "how": "estimate",
+  "context": 1048576,
+  "base": 1.0,
+  "token": 12096,
+  "files": {
+   "q4_k_m": {
+    "gb": 1.77,
+    "beside": {
+     "drafter": 0.7
+    }
+   },
+   "q8_0": {
+    "gb": 1.82,
+    "beside": {
+     "drafter": 0.7
+    }
+   }
+  }
+ },
+ "llama-3.1-8b": {
+  "gb": 8.3,
+  "how": "estimate",
+  "context": 131072,
+  "base": 1.0,
+  "token": 73728,
+  "files": {
+   "q4_k_m": {
+    "gb": 4.92
+   },
+   "q4_k_s": {
+    "gb": 4.69
+   },
+   "paro-int4": {
+    "gb": 5.77
+   }
+  }
+ },
+ "llama-3.2-3b": {
+  "gb": 5.1,
+  "how": "estimate",
+  "context": 131072,
+  "base": 1.0,
+  "token": 64512,
+  "files": {
+   "q4_k_m": {
+    "gb": 2.02
+   },
+   "q4_0": {
+    "gb": 1.92
+   },
+   "q5_k_m": {
+    "gb": 2.32
+   },
+   "q3_k_m": {
+    "gb": 1.69
+   },
+   "q2_k": {
+    "gb": 1.36
+   },
+   "bf16": {
+    "gb": 6.43
+   }
+  }
+ },
+ "llama-3.2-1b": {
+  "gb": 2.4,
+  "how": "estimate",
+  "context": 131072,
+  "base": 1.0,
+  "token": 18432,
+  "files": {
+   "q4_k_m": {
+    "gb": 0.81
+   },
+   "q4_0": {
+    "gb": 0.77
+   },
+   "q4_1": {
+    "gb": 0.83
+   },
+   "q3_k_l": {
+    "gb": 0.73
+   },
+   "q5_k_m": {
+    "gb": 0.91
+   },
+   "q6_k": {
+    "gb": 1.02
+   },
+   "bf16": {
+    "gb": 2.48
+   },
+   "checkpoint-bf16": {
+    "gb": 2.49
+   }
+  }
+ },
+ "qwen3.5-4b": {
+  "gb": 5.3,
+  "how": "estimate",
+  "context": 262144,
+  "base": 1.0,
+  "token": 27648,
+  "files": {
+   "q4_k_m": {
+    "gb": 2.71,
+    "beside": {
+     "vision": 0.68
+    }
+   }
+  }
+ },
+ "qwen3.5-0.8b": {
+  "gb": 3.1,
+  "how": "estimate",
+  "context": 262144,
+  "base": 1.0,
+  "token": 10368,
+  "files": {
+   "bf16": {
+    "gb": 1.77
+   },
+   "paro-int4": {
+    "gb": 1.0
+   },
+   "iq4_nl": {
+    "gb": 0.51
+   }
+  }
+ },
+ "qwen3-0.6b": {
+  "gb": 4.6,
+  "how": "estimate",
+  "context": 40960,
+  "base": 1.0,
+  "token": 96768,
+  "files": {
+   "q4_1": {
+    "gb": 0.41
+   },
+   "checkpoint-bf16": {
+    "gb": 1.52
+   },
+   "paro-int4": {
+    "gb": 0.56
+   }
+  }
+ },
+ "lfm3-1.7b": {
+  "gb": 2.5,
+  "how": "estimate",
+  "context": 262144,
+  "base": 1.0,
+  "token": 12817,
+  "files": {
+   "qad-q4_0": {
+    "gb": 1.05
+   },
+   "q4_k_m": {
+    "gb": 1.1
+   },
+   "q8_0": {
+    "gb": 1.85
+   }
+  }
+ },
+ "minicpm-v-4.7": {
+  "gb": 3.1,
+  "how": "estimate",
+  "context": 262144,
+  "base": 1.0,
+  "token": 10368,
+  "files": {
+   "q4_k_m": {
+    "gb": 0.67,
+    "beside": {
+     "vision": 1.11
+    }
+   }
+  }
+ },
+ "lfm3-vl-2b": {
+  "gb": 2.8,
+  "how": "estimate",
+  "context": 128000,
+  "base": 1.0,
+  "token": 12817,
+  "files": {
+   "qad-q4_0": {
+    "gb": 1.05,
+    "beside": {
+     "vision": 0.38
+    }
+   }
+  }
+ },
+ "lfm3-audio-2b": {
+  "gb": 2.8,
+  "how": "estimate",
+  "context": 128000,
+  "base": 1.0,
+  "token": 12817,
+  "files": {
+   "q4_k_m": {
+    "gb": 1.1,
+    "beside": {
+     "speech": 0.3
+    }
+   },
+   "q4_0": {
+    "gb": 1.05,
+    "beside": {
+     "speech": 0.3
+    }
+   }
+  }
+ },
+ "lfm3-omni-2b": {
+  "gb": 3.0,
+  "how": "estimate",
+  "context": 128000,
+  "base": 1.0,
+  "token": 12817,
+  "files": {
+   "q4_k_m": {
+    "gb": 1.1,
+    "beside": {
+     "vision": 0.51
+    }
+   },
+   "q4_0": {
+    "gb": 1.05,
+    "beside": {
+     "vision": 0.51
+    }
+   }
+  }
+ },
+ "moss-transcribe": {
+  "gb": 6.0,
+  "how": "estimate",
+  "base": 1.0,
+  "token": 96768,
+  "files": {
+   "bf16": {
+    "gb": 1.83
+   },
+   "q4_k_m": {
+    "gb": 0.62
+   }
+  }
+ },
+ "moss-image": {
+  "gb": 16.6,
+  "how": "measured",
+  "base": 16.6,
+  "token": 0,
+  "files": {
+   "bf16": {
+    "gb": 0
+   },
+   "bf16-q4_k_m-text-encoder": {
+    "gb": -3.59
+   }
+  }
+ },
+ "stable-diffusion-1.5": {
+  "gb": 5.2,
+  "how": "measured",
+  "base": 0.93,
+  "token": 0,
+  "files": {
+   "f32": {
+    "gb": 4.27
+   }
+  }
+ },
+ "qwen3-embedding-0.6b": {
+  "gb": 2.5,
+  "how": "measured",
+  "base": 1.86,
+  "token": 0,
+  "files": {
+   "q8_0": {
+    "gb": 0.64
+   }
+  }
+ },
+ "qwen3-embedding-4b": {
+  "gb": 4.5,
+  "how": "estimate",
+  "base": 2.0,
+  "token": 0,
+  "files": {
+   "q4_k_m": {
+    "gb": 2.5
+   }
+  }
+ },
+ "qwen3-reranker-0.6b": {
+  "gb": 2.5,
+  "how": "measured",
+  "base": 1.86,
+  "token": 0,
+  "files": {
+   "q8_0": {
+    "gb": 0.64
+   }
+  }
+ },
+ "qwen3-reranker-4b": {
+  "gb": 4.5,
+  "how": "estimate",
+  "base": 2.0,
+  "token": 0,
+  "files": {
+   "q4_k_m": {
+    "gb": 2.5
+   }
+  }
+ },
+ "d1-2b": {
+  "gb": 2.1,
+  "how": "estimate",
+  "base": 0.8,
+  "token": 0,
+  "files": {
+   "q4_0": {
+    "gb": 1.05,
+    "beside": {
+     "vision": 0.2
+    }
+   },
+   "q4_k_m": {
+    "gb": 1.1,
+    "beside": {
+     "vision": 0.2
+    }
+   },
+   "q8_0": {
+    "gb": 1.85,
+    "beside": {
+     "vision": 0.2
+    }
+   }
+  }
+ },
+ "d1-omni-2b": {
+  "gb": 3.0,
+  "how": "estimate",
+  "base": 0.8,
+  "token": 0,
+  "files": {
+   "q8_0": {
+    "gb": 1.85,
+    "beside": {
+     "vision": 0.33
+    }
+   }
+  }
+ },
+ "d3-lite": {
+  "gb": 2.0,
+  "how": "measured",
+  "base": 0.8,
+  "token": 0,
+  "files": {
+   "q8_0": {
+    "gb": 1.08,
+    "beside": {
+     "vision": 0.12
+    }
+   }
+  }
+ },
+ "d3-nano": {
+  "gb": 3.9,
+  "how": "estimate",
+  "base": 1.0,
+  "token": 0,
+  "files": {
+   "q8_0": {
+    "gb": 2.55,
+    "beside": {
+     "vision": 0.36
+    }
+   }
+  }
+ },
+ "kev-4b": {
+  "gb": 4.5,
+  "how": "estimate",
+  "base": 1.5,
+  "token": 0,
+  "files": {
+   "q4_k_m": {
+    "gb": 3.03
+   }
+  }
+ },
+ "decision-2.0-kai": {
+  "gb": 2.5,
+  "how": "measured",
+  "base": 0.98,
+  "token": 0,
+  "files": {
+   "q8_0": {
+    "gb": 1.52
+   }
+  }
+ }
+}

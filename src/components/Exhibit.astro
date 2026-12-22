@@ -1,0 +1,33 @@
+---
+/** One real result: what went in, what the NPU made of it, the model and how long it took. */
+import { hueOf, type Task } from '../lib/tiles'
+import TileIcon from './TileIcon.astro'
+interface Props { task: Task['id']; title: string; model: string; href: string; took?: string; guide?: string; guideLabel?: string; class?: string }
+const { task, title, model, href, took, guide, guideLabel = 'How to', class: cls } = Astro.props
+const hue = hueOf(task)
+---
+<article class:list={['ex tint', cls]} style={`--h:${hue}`}>
+  <header>
+    <TileIcon name={task} hue={hue} width={76} />
+    <h3>{title}</h3>
+  </header>
+  <div class="body"><slot /></div>
+  <footer>
+    <a href={href}>{model}</a>{took && <span>{took}</span>}
+    {guide && <a class="more" href={guide}>{guideLabel}</a>}
+  </footer>
+</article>
+<style>
+  .ex {
+    display: grid; grid-template-rows: auto 1fr auto; gap: 24px; padding: clamp(22px, 2.6vw, 36px); border-radius: var(--r-l);
+    --off: oklch(0.915 0.028 var(--h));
+  }
+  :global(:root[data-theme='dark']) .ex { --off: oklch(0.31 0.03 var(--h)); }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) .ex { --off: oklch(0.31 0.03 var(--h)); } }
+  header { display: flex; align-items: center; gap: 18px; }
+  h3 { font-size: clamp(1.45rem, 1.2rem + 0.9vw, 1.9rem); }
+  .body { display: grid; gap: 16px; align-content: start; min-width: 0; }
+  footer { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; font-size: var(--t-small); color: var(--ink-2); }
+  footer a { color: var(--ink); font-weight: 640; text-decoration-color: var(--line-strong); }
+  footer .more { margin-left: auto; text-decoration: none; }
+</style>

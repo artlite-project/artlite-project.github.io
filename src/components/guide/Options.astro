@@ -1,0 +1,23 @@
+---
+/** Options of a tool with what they do, from src/data/options.json: <Options tool="artlite-server" flags={['-np', '-c']} />. */
+import { optionOf } from '../../lib/options'
+interface Props { tool: string; flags: string[] }
+const { tool, flags } = Astro.props
+const rows = flags.map((f) => optionOf(tool, f))
+---
+<dl class="options">
+  {rows.map((o) => (
+    <div>
+      <dt>{o.flags.map((f, i) => <>{i > 0 && <span class="or">or</span>}<code>{f}{o.value && i === o.flags.length - 1 ? ` ${o.value}` : ''}</code></>)}</dt>
+      <dd>{o.text}{o.default && <span class="def">Default: {o.default}</span>}</dd>
+    </div>
+  ))}
+</dl>
+<style>
+  .options { display: grid; gap: 18px; margin: 0; }
+  .options > div { display: grid; gap: 5px; }
+  dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-weight: 600; }
+  .or { font-size: var(--t-tiny); font-weight: 400; color: var(--ink-3); }
+  dd { color: var(--ink-2); }
+  .def { display: block; font-size: var(--t-small); color: var(--ink-3); }
+</style>

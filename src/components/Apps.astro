@@ -1,0 +1,50 @@
+---
+/** How to point known programs at the local server. */
+import Cmd from './Cmd.astro'
+import Tabs from './Tabs.astro'
+---
+<Tabs tabs={['Claude Code', 'Codex', 'opencode', 'Python', 'curl', 'Pictures']} sync="app" label="Programs">
+  <Fragment slot="a">
+    <p>Claude Code talks to the Messages API. Two variables send it to your NPU.</p>
+    <Cmd code="ANTHROPIC_BASE_URL=http://127.0.0.1:8080 ANTHROPIC_AUTH_TOKEN=none claude" />
+    <p>In PowerShell:</p>
+    <Cmd lang="powershell" code={`$env:ANTHROPIC_BASE_URL = "http://127.0.0.1:8080"; $env:ANTHROPIC_AUTH_TOKEN = "none"; claude`} />
+  </Fragment>
+  <Fragment slot="b">
+    <p>Codex uses the Responses API. Give it the server as a provider.</p>
+    <Cmd code={`codex -m qwen3.6-35b-a3b -c model_provider=artlite -c 'model_providers.artlite={name="artlite", base_url="http://127.0.0.1:8080/v1", wire_api="responses"}'`} />
+    <p>In PowerShell, use <a href="/guides/coding-agents/#connect-your-agent">the settings file in the guide</a>.</p>
+  </Fragment>
+  <Fragment slot="c">
+    <p>opencode takes a provider in <code>~/.config/opencode/opencode.json</code>. The guide has the whole file.</p>
+    <Cmd lang="jsonc" code={`"artlite": {
+  "npm": "@ai-sdk/openai-compatible",
+  "name": "Artlite",
+  "options": {"baseURL": "http://127.0.0.1:8080/v1", "timeout": false}
+}`} />
+  </Fragment>
+  <Fragment slot="d">
+    <p>Any program written for OpenAI’s API works. Change the address and use any key.</p>
+    <Cmd lang="python" code={`from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key="none")`} />
+  </Fragment>
+  <Fragment slot="e">
+    <p>Or ask without any program at all.</p>
+    <Cmd code={`curl http://127.0.0.1:8080/v1/chat/completions -H "Content-Type: application/json" -d '{"messages": [{"role": "user", "content": "Factorize x^2 + x - 6"}]}'`} />
+    <p>In PowerShell:</p>
+    <Cmd lang="powershell" code={`(Invoke-RestMethod http://127.0.0.1:8080/v1/chat/completions -Method Post -ContentType application/json -Body '{"messages": [{"role": "user", "content": "Factorize x^2 + x - 6"}]}').choices.message.content`} />
+  </Fragment>
+  <Fragment slot="f">
+    <p>With an image model the server answers like OpenAI’s image API and like AUTOMATIC1111, so their clients can paint with it.</p>
+    <Cmd lang="python" code={`import base64
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key="none", timeout=3600)
+answer = client.images.generate(prompt="a red fox in the snow")
+open("fox.png", "wb").write(base64.b64decode(answer.data[0].b64_json))`} />
+  </Fragment>
+</Tabs>
+<style>
+  p { color: var(--ink-2); }
+</style>

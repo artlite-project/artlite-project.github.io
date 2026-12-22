@@ -1,0 +1,2293 @@
+{
+ "qwen4-35b-a3b": {
+  "about": "A large model for chat, pictures and long documents. It holds 35 billion numbers and puts only about 3 billion of them to work on each word, so it is quick for its size. It takes texts of up to about 1,600 pages, where Qwen3.6 35B-A3B takes about 400. For a coding agent, take Qwen3.6 35B-A3B: it writes faster, and three agents finished real tasks with it.",
+  "good": [
+   "Long documents. It read a text of about 450 pages in under 10 minutes. That took 30.7 GB of memory, more than a PC with 32 GB can spare.",
+   "Puzzles and math with thinking on. Given a question about two trains, it worked out when and where the second one catches up, then checked the result.",
+   "Questions about photos and screenshots.",
+   "Programs that give it tools. In a test it called a weather function for the right city and answered from the result."
+  ],
+  "tips": [
+   {
+    "title": "Let it think about harder questions",
+    "text": "It answers right away unless you ask it to think. Turn thinking on for math, puzzles and planning. The answer then comes later.",
+    "code": "-rea on"
+   },
+   {
+    "title": "Switch helpers for essays",
+    "text": "A helper guesses the next words and the model checks them. The DFlash2 helper file is faster on math and JSON. The helper built into the model is faster on essays and summaries, and it starts up sooner.",
+    "code": "--spec-type draft-mtp"
+   },
+   {
+    "title": "Let it use less memory",
+    "text": "If the whole model does not fit, Artlite leaves parts of it on the disk by itself. This option does it on purpose, and saves about 9 GB. The model writes about a tenth more slowly while the rest of its file fits in free memory, and about 40% more slowly once it comes from the disk. The text stays the same.",
+    "code": "--moe-slots 128"
+   },
+   {
+    "title": "Make room for long documents",
+    "text": "The server holds 32,768 tokens by default, about 50 pages. This setting holds about 200 pages and takes about 1.4 GB more memory.",
+    "code": "-c 131072"
+   },
+   {
+    "title": "Keep the small print in 4K screenshots",
+    "text": "A 4K picture is made smaller before the model looks at it. This option keeps its full size. The answer then starts after 19.0 s instead of 6.73 s.",
+    "code": "--image-max-tokens 8160"
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Start to answer about a 720p photo",
+    "value": "1.34 s"
+   },
+   {
+    "what": "Start to answer about a 1080p photo",
+    "value": "2.80 s"
+   },
+   {
+    "what": "Read about 1,600 pages of text, with 42 GB of memory",
+    "value": "1 h 31 min"
+   },
+   {
+    "what": "Solve a math question with the DFlash2 helper",
+    "value": "61.6 tokens a second"
+   },
+   {
+    "what": "The same with the built-in helper",
+    "value": "42.7 tokens a second"
+   },
+   {
+    "what": "Continue an essay with the DFlash2 helper",
+    "value": "25.0 tokens a second"
+   },
+   {
+    "what": "The same with the built-in helper",
+    "value": "30.4 tokens a second"
+   }
+  ],
+  "stats": null,
+  "sample": null
+ },
+ "qwen3.6-35b-a3b": {
+  "about": "It holds 35 billion numbers, and only about 3 billion of them are at work on each word, so it knows a lot and still answers quickly. Take it for coding agents and longer jobs on a PC with 32 GB of memory. It writes faster than the newer Qwen4, which takes much longer texts. For an agent on a PC with 24 GB, take Occamy 1.0.",
+  "good": [
+   "Fixing code with an agent. In a test, Codex with this model found the wrong line in a Python package, changed it and ran the tests, in under 4 minutes.",
+   "Calling functions in your own programs. It made the right call in 131 of 150 test cases, and none of its calls was malformed.",
+   "Questions about photos and screenshots."
+  ],
+  "tips": [
+   {
+    "title": "Give agents more room",
+    "text": "An agent’s first request is already 7,000 to 12,000 tokens, and a task often outgrows the 32,768 you get by default. Room for 131,072 takes 2.3 GB of memory in all.",
+    "code": "-c 131072"
+   },
+   {
+    "title": "Let it think less",
+    "text": "Most of an agent’s time goes into the model’s thoughts. Lower the effort in the agent’s settings: low allows about 1,000 tokens of thought for each answer. What the agent asks for wins over the server’s -rea option."
+   },
+   {
+    "title": "When memory is short",
+    "text": "This option keeps only some of the model’s parts in memory and reads the others from the disk as they are needed. The text stays the same and comes more slowly. Artlite does this by itself if the model does not fit.",
+    "code": "--moe-slots 128"
+   },
+   {
+    "title": "Smaller pictures are quicker",
+    "text": "A 1024 × 768 picture is read as 768 tokens, a photo from a 12-megapixel phone as 4,015. This option caps the size, at the cost of fine detail.",
+    "code": "--image-max-tokens 1024"
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Look at a 1024 × 1024 picture, before it reads your question",
+    "value": "0.39 s"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "1.33 s"
+   },
+   {
+    "what": "Look at a 2048 × 2048 picture, before it reads your question",
+    "value": "4.0 s"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "10.3 s"
+   }
+  ],
+  "stats": null,
+  "sample": null
+ },
+ "gemma-4-e4b": {
+  "about": "Google’s model for everyday questions, writing and tool calls. In a short chat it writes a little faster than Qwen3.5 9B and more than twice as fast as Llama 3.1 8B, in less memory than either, and it fits a PC with 16 GB. It reads text only here: for pictures, take Qwen3.5 9B. For coding agents on a PC with 32 GB, take Qwen3.6 35B-A3B.",
+  "good": [
+   "Questions, explanations and short writing in the web chat.",
+   "Calling functions in your own programs. It made the right call in 134 of 150 test cases. Asked about the weather and the time in Tokyo and in Lima, it made all four calls from the one sentence.",
+   "Serving a few people or programs at once from one PC."
+  ],
+  "tips": [
+   {
+    "title": "Keep the second file beside the model",
+    "text": "The download includes a small file whose name starts with mtp-. It guesses the next words and the model checks them. Artlite finds it by itself. In a test, a single request got 32 tokens (pieces of words) a second with it and 18 without."
+   },
+   {
+    "title": "Let it think on harder questions",
+    "text": "It answers at once unless you let it think first. Asked whether 391 is a prime number, it thought and answered in about 12 seconds: no, because 391 = 17 × 23.",
+    "code": "-rea on"
+   },
+   {
+    "title": "Serve four at once",
+    "text": "Each request gets its own room for the conversation. With 8,192 tokens each, about 13 pages, four take as much memory as one does by default.",
+    "code": "-np 4 -c 8192"
+   },
+   {
+    "title": "Make room for long conversations",
+    "text": "You get 32,768 tokens by default, about 50 pages. This doubles it and takes about 1.8 GB more memory. The most it can use is 131,072.",
+    "code": "-c 65536"
+   },
+   {
+    "title": "Save memory on long conversations",
+    "text": "This option stores the conversation in two thirds of the space. In a test, the loss of accuracy was very small.",
+    "code": "--kv-k single"
+   },
+   {
+    "title": "Stay with the Q4_0 file",
+    "text": "The Q8_0 and BF16 files you may find beside it are used only to test Artlite for now."
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Four requests at once, all together",
+    "value": "57 tokens a second"
+   },
+   {
+    "what": "Writing on a Ryzen AI 7 350 laptop, without the second file",
+    "value": "23.4 tokens a second"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "29.3 tokens a second"
+   }
+  ],
+  "stats": null,
+  "sample": {
+   "you": "In one short sentence: what is a prime number?",
+   "text": "A prime number is a whole number greater than 1 that has only two divisors: 1 and itself.",
+   "took": "0.7 s"
+  }
+ },
+ "qwen3.5-9b": {
+  "about": "A model from the Qwen team with 9 billion numbers. Take it when you want one model for text and pictures on a PC with 16 GB of memory. For text alone, Gemma 4 E4B writes about as fast and needs less memory. If memory is tight, take Qwen3.5 4B. With 32 GB, take Qwen3.6 35B-A3B, which writes faster and has been tested with coding agents.",
+  "good": [
+   "Questions about photos and screenshots.",
+   "Long texts and long chats. After about 50 pages it still writes at more than two thirds of the speed it has after a page and a half.",
+   "Calling functions in your own programs, through the server.",
+   "Serving up to eight people or programs at once."
+  ],
+  "tips": [
+   {
+    "title": "Get the file from unsloth",
+    "text": "lmstudio-community has a file with the very same name that lacks the built-in drafter, the part that guesses words ahead. Without it, the model writes at less than half the speed."
+   },
+   {
+    "title": "Name the vision file for pictures",
+    "text": "A server started without -m finds it by itself. When you name the model with -m, name the vision file too.",
+    "code": "--mmproj unsloth/Qwen3.5-9B-MTP-GGUF/mmproj-BF16.gguf"
+   },
+   {
+    "title": "Shrink large photos",
+    "text": "A photo from a 12-megapixel phone is read as 4,015 tokens (pieces of words). This option caps it at about a million pixels, so the answer starts sooner, at the cost of fine detail.",
+    "code": "--image-max-tokens 1024"
+   },
+   {
+    "title": "Let it think, with a limit",
+    "text": "Thinking is off at the start. This turns it on and ends each thought after 1,024 tokens, roughly half a minute of writing.",
+    "code": "-rea on --reasoning-budget 1024"
+   },
+   {
+    "title": "Give long jobs more room",
+    "text": "You get 32,768 tokens by default. A coding agent uses 7,000 to 12,000 of them before your first question. The model takes up to 262,144. More room needs more memory.",
+    "code": "-c 131072"
+   },
+   {
+    "title": "Share it",
+    "text": "Eight requests are answered together. Each gets its own room for the conversation, here 8,192 tokens or about 13 pages.",
+    "code": "-np 8 -c 8192"
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Eight requests at once, all together",
+    "value": "54 tokens a second"
+   },
+   {
+    "what": "Writing without the drafter",
+    "value": "about 12 tokens a second"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "about 38 tokens a second"
+   },
+   {
+    "what": "Energy for each token written, without the drafter",
+    "value": "about 0.7 J"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "about 1.0 J"
+   }
+  ],
+  "stats": null,
+  "sample": null
+ },
+ "qwen3.8-27b": {
+  "about": "The newer of the two Qwen models with 27 billion numbers. All of them work on every word, so it writes at about a quarter of the pace of Qwen3.6 35B-A3B, which needs about 4 GB more memory. Take it when you prefer its answers and can wait for them. For everyday chat, take Qwen4, and for coding agents, Qwen3.6 35B-A3B.",
+  "good": [
+   "Code and math, where its helper files guess the next words well. Essays come much more slowly.",
+   "Hard questions with thinking on, when the answer may take a while.",
+   "Questions about photos and screenshots."
+  ],
+  "tips": [
+   {
+    "title": "Download the DFlash2 helper",
+    "text": "This second, small file guesses the next words, and Artlite uses it once it is there. On math it was 1.6 times as fast as the helper built into the model, on code 1.4 times. On essays the two are about even."
+   },
+   {
+    "title": "Say how hard it should think",
+    "text": "It knows three levels: xhigh, medium and low. A program that asks for another one, such as high, gets the server’s setting instead.",
+    "code": "-rea on --reasoning-effort low"
+   },
+   {
+    "title": "Answer several requests at once",
+    "text": "This runs four at a time, up to 8 are possible. DFlash2 is then left out, and each request takes more memory. For a busy team, Qwen3.6 35B-A3B gets more done, although its requests wait in line.",
+    "code": "-np 4"
+   },
+   {
+    "title": "A smaller file saves memory, not much time",
+    "text": "The UD-IQ3_XXS file from unsloth needs about 4 GB less. Without a helper it writes at about the same speed as the standard file."
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Write code, with the DFlash2 helper",
+    "value": "23.5 tokens a second"
+   },
+   {
+    "what": "Write an essay, with the same helper",
+    "value": "7.4 tokens a second"
+   },
+   {
+    "what": "Write in a coding agent’s session, with the same helper",
+    "value": "11.8 tokens a second"
+   },
+   {
+    "what": "Four requests at once, all together",
+    "value": "18.0 tokens a second"
+   }
+  ],
+  "stats": null,
+  "sample": null
+ },
+ "qwen3.6-27b": {
+  "about": "The older of the two Qwen models with 27 billion numbers. Take Qwen3.8 27B unless you already know and like this one: the two need about the same memory and write essays at a similar pace, and Qwen3.8 has an extra helper file that speeds up code and math. For quick answers, take Qwen3.6 35B-A3B.",
+  "good": [
+   "Work you can leave running, such as a review of a report or a careful answer to a hard question.",
+   "Editing text or code that you paste in. Where the answer repeats your text, Artlite guesses ahead from it. On recorded agent sessions that alone made it about 1.5 times as fast.",
+   "Questions about photos and screenshots."
+  ],
+  "tips": [
+   {
+    "title": "Get the helper file too",
+    "text": "A small file from ggml-org guesses the next words, and Artlite finds it by itself. The model then writes two to almost three times as fast."
+   },
+   {
+    "title": "Cap its thinking",
+    "text": "Thinking is off unless you ask for it. This turns it on and ends a thought after 1,024 tokens, which is about two minutes at this model’s pace. The answer follows.",
+    "code": "-rea on --reasoning-budget 1024"
+   },
+   {
+    "title": "Shrink large photos",
+    "text": "A photo from a 12-megapixel phone is read as 4,015 tokens, which takes this model several seconds. This option caps the size, at the cost of fine detail.",
+    "code": "--image-max-tokens 1024"
+   },
+   {
+    "title": "Answer several requests at once",
+    "text": "This runs four at a time, and up to 8 are possible. Each one then comes more slowly and takes more memory.",
+    "code": "-np 4"
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Write without the helper file",
+    "value": "3.5 tokens a second"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "12.6 tokens a second"
+   }
+  ],
+  "stats": null,
+  "sample": null
+ },
+ "flint": {
+  "about": "Flint comes from Recursive. Only about 2.5 billion of its 40 billion numbers work on each word, so in a short chat it keeps up with the 35B Qwen models. In a long one it writes 20 to 30% more slowly. It takes more memory than any other model here, about {gb:flint}. For pictures, or for answers without a thought first, take Qwen4 or Qwen3.6 35B-A3B.",
+  "good": [
+   "Math and code in short chats, the texts its helper file guesses best.",
+   "Questions where you want to follow the reasoning. The server sends the thought apart from the answer.",
+   "Programs that give it tools. It asks for one of your functions and goes on with the result."
+  ],
+  "tips": [
+   {
+    "title": "Cap the thinking",
+    "text": "It thinks before every answer and has no off switch. This option ends a thought after 1,024 tokens, about 750 words, and the answer follows.",
+    "code": "--reasoning-budget 1024"
+   },
+   {
+    "title": "Add the DFlash2 helper",
+    "text": "A small file from incoai guesses the next words, and the text stays the same. In short chats it made code 1.24 times as fast and prose 1.13 times. Math gained the most."
+   },
+   {
+    "title": "Take the official file",
+    "text": "Only the int4 file from RecursiveSI runs. The Flint files from unsloth and lmstudio-community are refused for now."
+   },
+   {
+    "title": "Raise the text length with care",
+    "text": "This doubles the default of 32,768 tokens and takes under 1 GB more. Room for 262,144 tokens takes 5.6 GB more, too much on a PC with 32 GB.",
+    "code": "-c 65536"
+   },
+   {
+    "title": "Several people gain little",
+    "text": "This runs four requests at once. Together they get only 1.4 times as many tokens a second as one request alone. The helper works only while a single request runs.",
+    "code": "-np 4"
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Read about 200 pages of text",
+    "value": "3 min 17 s"
+   },
+   {
+    "what": "Solve a math question, with the helper",
+    "value": "about 42 tokens a second"
+   },
+   {
+    "what": "The same without the helper",
+    "value": "about 32 tokens a second"
+   },
+   {
+    "what": "Four requests at once, all together",
+    "value": "52.7 tokens a second"
+   }
+  ],
+  "stats": null,
+  "sample": null
+ },
+ "inkling-2-mini": {
+  "about": "Inkling comes from Thinking Machines. For every word it goes through its middle part three times, so it writes about 10 tokens a second, around a third of the pace of the 35B Qwen models. It sees pictures and calls tools, in about {gb:inkling-2-mini} of memory. Take it when control over each answer matters more than speed. For quick chat, take Qwen4, and for coding agents, Qwen3.6 35B-A3B.",
+  "good": [
+   "Programs that mix quick and careful answers. Each request can name its own level of effort.",
+   "Questions about large pictures. There it began to answer sooner than llama.cpp did on the same PC’s graphics chip.",
+   "Tools and JSON. The server returns thoughts, answers and tool calls apart, and can hold an answer to your JSON schema."
+  ],
+  "tips": [
+   {
+    "title": "Pick the effort level",
+    "text": "The levels are none, minimal, low, medium, high, xhigh and max. A program can also send reasoning_effort with each request.",
+    "code": "-rea on --reasoning-effort low"
+   },
+   {
+    "title": "Set a hard limit on thoughts",
+    "text": "The level guides the model but sets no limit, and it writes a short thought even at none. This option ends a thought after 1,024 tokens, about 750 words.",
+    "code": "--reasoning-budget 1024"
+   },
+   {
+    "title": "Read its answers through the server",
+    "text": "artlite-cli prints the marks around the thought and the answer as text. artlite-server and its web chat keep the two apart."
+   },
+   {
+    "title": "Large pictures are made smaller",
+    "text": "A picture of more than about 6.5 megapixels is made smaller before the model looks at it, so very small print can get lost."
+   },
+   {
+    "title": "The helper pays off on some texts",
+    "text": "The DSpark helper file guesses the next words. It made math 1.43 times as fast and did nothing for chat. Artlite stops using it when it does not pay, and leaves it out when you serve several requests at once."
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Start to answer about a 512 × 512 picture",
+    "value": "1.50 s"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "1.13 s"
+   },
+   {
+    "what": "Start to answer about a 1920 × 1440 picture",
+    "value": "5.18 s"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "7.26 s"
+   },
+   {
+    "what": "Solve a math question, with the DSpark helper",
+    "value": "17.3 tokens a second"
+   }
+  ],
+  "stats": null,
+  "sample": null
+ },
+ "occamy-1.0": {
+  "about": "Accio-Lab trained Qwen3.6 35B-A3B further for work with tools. IsValorum then removed its refusals and packed it into a smaller file. Take it to run an agent on a PC with 24 GB of memory. With 32 GB, take Qwen3.6 35B-A3B first: it writes somewhat faster, and it is the one that agents finished whole coding tasks with in Artlite’s tests.",
+  "good": [
+   "Coding agents and other programs that call tools, on a PC with less than 32 GB.",
+   "Questions and writing that the original model may turn down.",
+   "Questions about photos and screenshots."
+  ],
+  "tips": [
+   {
+    "title": "Give agents more room",
+    "text": "A coding task often outgrows the 32,768 tokens you get by default. More room takes more memory, so close other large programs on a PC with 24 GB.",
+    "code": "-c 131072"
+   },
+   {
+    "title": "Decide how much it thinks",
+    "text": "Thinking is off until you or your agent turns it on, and most of an agent’s time goes into it. This option turns it on. If each step takes too long, lower the effort in the agent’s settings.",
+    "code": "-rea on"
+   },
+   {
+    "title": "Drop the helper if memory is tight",
+    "text": "The helper file guesses the next words, which makes writing faster, and takes 0.66 GB of memory. This option leaves it out.",
+    "code": "--spec-type none"
+   }
+  ],
+  "numbers": [],
+  "stats": null,
+  "sample": null
+ },
+ "swift-1.5": {
+  "about": "A version of Qwen3.8 27B that was trained further to be uncensored. Its file is packed smaller, so it needs about {gb:swift-1.5} of memory where Qwen3.8 27B needs {n:qwen3.8-27b}. Take it when Qwen3.8 27B refuses a reasonable request. For pictures or tools, take Qwen3.8 27B. For faster answers with few refusals, take Occamy 1.0.",
+  "good": [
+   "Stories and questions that Qwen3.8 27B turns down.",
+   "Longer writing that you can wait for. Like Qwen3.8 27B, it puts all of its numbers to work on every word, which takes time."
+  ],
+  "tips": [
+   {
+    "title": "One model file is enough",
+    "text": "The helper that guesses the next words is inside the model file. There is nothing else to download or to set."
+   },
+   {
+    "title": "Turn thinking on, with a limit",
+    "text": "It answers right away unless you ask it to think. This turns thinking on and ends a thought after 1,024 tokens, about 750 words. The answer follows.",
+    "code": "-rea on --reasoning-budget 1024"
+   },
+   {
+    "title": "Answer several requests at once",
+    "text": "This runs four at a time, and the helper works for each of them. Each one takes more memory.",
+    "code": "-np 4"
+   }
+  ],
+  "numbers": [],
+  "stats": [
+   {
+    "value": "27 billion",
+    "label": "numbers in the model"
+   },
+   {
+    "value": "{gb:swift-1.5}",
+    "label": "of memory"
+   },
+   {
+    "value": "8",
+    "label": "requests at once, at most"
+   }
+  ],
+  "sample": null
+ },
+ "spark-x2.6-4b": {
+  "about": "A model from XHToken with about 4 billion numbers, at its best on code, math and JSON. A second file, the drafter, guesses several words ahead, and on such text it is often right. For everyday chat, take Gemma 4 E4B, which writes faster in a short chat and got more function calls right. When speed or memory matters most, take Spark-X2.6 1.7B. For pictures, take Qwen3.5 4B.",
+  "good": [
+   "Code, math and JSON, which it writes 2.7 to 3.7 times as fast with the drafter as without.",
+   "Calling functions in your own programs. It made the right call in 124 of 150 test cases, and llama.cpp’s server in 122 with the same file.",
+   "Long documents: it starts to answer sooner than the graphics chip and uses about a third of the energy."
+  ],
+  "tips": [
+   {
+    "title": "Expect less speed on ordinary text",
+    "text": "A summary of an essay came about 1.4 times as fast with the drafter. The words stay the model’s own, because it checks every guess."
+   },
+   {
+    "title": "The graphics chip writes faster",
+    "text": "llama.cpp on the graphics chip writes about 67 tokens (pieces of words) a second without a drafter. The NPU comes close to that only on code and math. Its strength is reading."
+   },
+   {
+    "title": "Turn thinking on",
+    "text": "Thinking is off at the start. This turns it on for the whole server. A program can also ask for low or high effort with each request.",
+    "code": "-rea on"
+   },
+   {
+    "title": "Try bartowski’s file",
+    "text": "bartowski’s Q4_K_M is 2.6 GB instead of 3.5 and a little faster. It uses the same drafter, so keep that file."
+   },
+   {
+    "title": "Share it with up to eight",
+    "text": "Each answer comes more slowly then, because the drafter mostly helps a request that runs alone.",
+    "code": "-np 8"
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Writing code",
+    "value": "61.6 tokens a second"
+   },
+   {
+    "what": "Writing code without the drafter",
+    "value": "16.6 tokens a second"
+   },
+   {
+    "what": "Eight requests at once, all together",
+    "value": "93 tokens a second"
+   },
+   {
+    "what": "Grade-school math problems right, of 150",
+    "value": "124"
+   },
+   {
+    "what": "First word after a prompt of about 13 pages",
+    "value": "4.19 s"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "10.5 s"
+   },
+   {
+    "what": "Energy for that prompt, above idle",
+    "value": "78 J"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "218 J"
+   }
+  ],
+  "stats": null,
+  "sample": null
+ },
+ "spark-x2.6-1.7b": {
+  "about": "It reads and writes about twice as fast as Spark-X2.6 4B and needs {gb:spark-x2.6-1.7b} of memory instead of {n:spark-x2.6-4b}. Take it for code snippets, sums and JSON when you want the answer right away. Take the 4B when being right matters more: it is the larger model, and the only one of the two with published scores for tool calls and math.",
+  "good": [
+   "Short pieces of code and math, where its drafter helps most.",
+   "Turning text into JSON with the fields your program asks for.",
+   "Many small requests at once, up to eight."
+  ],
+  "tips": [
+   {
+    "title": "Keep the drafter in its own folder",
+    "text": "The drafter is a second file that guesses words ahead. Artlite looks for it in a folder named after the model’s, Spark-X2.6-1.7B-DSpark-GGUF. The download on this page puts it there."
+   },
+   {
+    "title": "Expect less speed on ordinary text",
+    "text": "With the drafter, code, math and JSON come about three times as fast. A summary of an essay comes about 1.3 times as fast."
+   },
+   {
+    "title": "Let it think briefly",
+    "text": "Thinking is off at the start and has two levels, low and high.",
+    "code": "-rea on --reasoning-effort low"
+   },
+   {
+    "title": "Share the server",
+    "text": "Eight requests are answered together. Each comes more slowly than one that runs alone.",
+    "code": "-np 8"
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Writing code",
+    "value": "128.1 tokens a second"
+   },
+   {
+    "what": "Writing code without the drafter",
+    "value": "38.1 tokens a second"
+   },
+   {
+    "what": "Writing JSON",
+    "value": "106.6 tokens a second"
+   },
+   {
+    "what": "Eight requests at once, all together",
+    "value": "189 tokens a second"
+   },
+   {
+    "what": "First word after a prompt of about 13 pages",
+    "value": "1.76 s"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "4.0 s"
+   },
+   {
+    "what": "Energy for that prompt, above idle",
+    "value": "31 J"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "92 J"
+   }
+  ],
+  "stats": null,
+  "sample": null
+ },
+ "llama-3.1-8b": {
+  "about": "The largest Llama here, made by Meta. Take it when your prompts or programs were written for Llama 3.1. For a new start, Gemma 4 E4B is the better choice: it writes more than twice as fast, needs less memory and got a few more function calls right. If you want a Llama and {gb:llama-3.1-8b} of memory is too much, take Llama 3.2 3B.",
+  "good": [
+   "Calling functions in your own programs. It made the right call in 129 of 150 test cases, and none of its calls was malformed.",
+   "Editing text or code that you paste in. Parts that repeat your text come faster: on recorded coding-agent sessions it wrote about 1.5 times as fast.",
+   "Answering several requests at once."
+  ],
+  "tips": [
+   {
+    "title": "Make room for long conversations",
+    "text": "You get 32,768 tokens (pieces of words) by default, about 50 pages. The model takes up to 131,072, which need 9.7 GB for the conversation alone. This setting needs half of that.",
+    "code": "-c 65536"
+   },
+   {
+    "title": "Share the server",
+    "text": "Four requests are answered together. Each gets its own room, here 16,384 tokens or about 25 pages. The four rooms take about 4.8 GB.",
+    "code": "-np 4 -c 16384"
+   },
+   {
+    "title": "A long prompt slows the others",
+    "text": "When requests share the server, a prompt of about three pages takes 2.2 s to read instead of 1.25 s. Meanwhile the other answer is written at 5 tokens a second instead of 12.5."
+   },
+   {
+    "title": "Try the Q4_K_S file",
+    "text": "bartowski’s Q4_K_S is a slightly smaller download than the recommended file and a little faster."
+   },
+   {
+    "title": "It does not think first",
+    "text": "Llama has no thinking step. For a model that can reason before it answers, take Gemma 4 E4B or Qwen3.5 9B."
+   }
+  ],
+  "numbers": [
+   {
+    "what": "First word after a short question",
+    "value": "129 ms"
+   },
+   {
+    "what": "Four requests at once, all together",
+    "value": "44.2 tokens a second"
+   },
+   {
+    "what": "One request alone in the same test",
+    "value": "14.7 tokens a second"
+   },
+   {
+    "what": "Writing on a Ryzen AI 7 350 laptop, as a user measured it",
+    "value": "15.8 tokens a second"
+   }
+  ],
+  "stats": null,
+  "sample": null
+ },
+ "llama-3.2-3b": {
+  "about": "The middle one of the three Llamas here. It writes more than twice as fast as Llama 3.1 8B in a short chat and needs {gb:llama-3.2-3b} of memory instead of {n:llama-3.1-8b}. Take it for everyday chat on a PC with little memory to spare. Take the 1B when only speed counts. For pictures, or a model that can think first, take Qwen3.5 4B.",
+  "good": [
+   "Everyday chat and short writing.",
+   "Tool calls from your own programs, through the server.",
+   "Chat over your own documents: it can run beside a search model such as Qwen3-Embedding-0.6B on the same PC."
+  ],
+  "tips": [
+   {
+    "title": "Read long documents",
+    "text": "You get 32,768 tokens (pieces of words) by default, about 50 pages. The model takes up to 131,072, which need 8.5 GB for the conversation alone. This setting needs half of that.",
+    "code": "-c 65536"
+   },
+   {
+    "title": "Choose a file by speed",
+    "text": "bartowski’s Q4_0 file is a little faster than the recommended one. The Q2_K file writes over 40% faster in short chats and is 1.4 GB, but it stores the model much more coarsely."
+   },
+   {
+    "title": "Get answers as JSON",
+    "text": "A request to the server can carry a JSON schema, a description of the fields you want. The answer is then held to it."
+   },
+   {
+    "title": "Corrections come quicker",
+    "text": "When the reply repeats parts of your text, such as a corrected paragraph or an edited file, it is written faster. You do not set anything."
+   }
+  ],
+  "numbers": [
+   {
+    "what": "First word after a short question",
+    "value": "70 ms"
+   },
+   {
+    "what": "Four chats of about 25 pages at once, against one",
+    "value": "1.9 times the total speed"
+   }
+  ],
+  "stats": null,
+  "sample": null
+ },
+ "llama-3.2-1b": {
+  "about": "The smallest Llama here, from Meta: 0.8 GB to download and {gb:llama-3.2-1b} of memory. Take it to check that everything works, and for short, plain jobs such as sorting or rephrasing a few lines. Unlike the smaller Qwen3 0.6B it can call tools, and it slows down less in long chats. It knows less than the larger models: for questions that matter, take Llama 3.2 3B or Gemma 4 E4B.",
+  "good": [
+   "A first try after installing Artlite.",
+   "Short questions where the answer should start at once.",
+   "Many small requests at once, from several programs or people."
+  ],
+  "tips": [
+   {
+    "title": "For tools, avoid the Q3_K_L file",
+    "text": "Its chat setup has no place for tools, so the server ignores the ones a program sends. The recommended file does not have this limit."
+   },
+   {
+    "title": "Long texts cost little memory",
+    "text": "The full 131,072 tokens (pieces of words), about 200 pages, take 2.4 GB for the conversation alone. You get a quarter of that by default.",
+    "code": "-c 131072"
+   },
+   {
+    "title": "Share the server",
+    "text": "Four requests are answered together. Each gets its own room for the conversation, about 0.6 GB at the default length.",
+    "code": "-np 4"
+   },
+   {
+    "title": "Which file is quickest",
+    "text": "Q4_0 is a little faster than the recommended Q4_K_M. BF16, the full-size file, writes about half as fast."
+   }
+  ],
+  "numbers": [
+   {
+    "what": "First word after a short question, with the Q4_0 file",
+    "value": "35 ms"
+   },
+   {
+    "what": "Four requests at once, all together",
+    "value": "236 tokens a second"
+   },
+   {
+    "what": "Writing on a Ryzen AI 7 350 laptop",
+    "value": "78.7 tokens a second"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "113.5 tokens a second"
+   }
+  ],
+  "stats": null,
+  "sample": {
+   "you": "In one short sentence: why is the sky blue?",
+   "text": "The sky appears blue due to a phenomenon called Rayleigh scattering, where shorter, blue wavelengths of light are scattered more than longer, red wavelengths by the tiny molecules of gases in the atmosphere.",
+   "took": "0.7 s"
+  }
+ },
+ "qwen3.5-4b": {
+  "about": "It has the abilities of Qwen3.5 9B and needs {gb:qwen3.5-4b} of memory instead of {n:qwen3.5-9b}. Take it when the 9B does not fit beside your other programs. It lacks the drafter that speeds up the 9B, a part that guesses words ahead, and no speeds are published for it. For text alone, Llama 3.2 3B needs about the same memory, and its speeds are known.",
+  "good": [
+   "Questions about photos and screenshots on a PC where memory is tight.",
+   "Everyday chat, with thinking turned on for harder questions.",
+   "Calling functions in your own programs, through the server."
+  ],
+  "tips": [
+   {
+    "title": "Name the vision file for pictures",
+    "text": "A server started without -m finds it by itself. When you name the model with -m, name the vision file too.",
+    "code": "--mmproj lmstudio-community/Qwen3.5-4B-GGUF/mmproj-Qwen3.5-4B-BF16.gguf"
+   },
+   {
+    "title": "Measure it on your PC",
+    "text": "This command shows how many tokens (pieces of words) a second the model reads and writes on your machine.",
+    "code": "artlite-bench -m lmstudio-community/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf -p 512 -n 128"
+   },
+   {
+    "title": "Turn thinking on when you need it",
+    "text": "It answers right away unless you ask it to think. With this option it reasons first, and the answer takes longer.",
+    "code": "-rea on"
+   },
+   {
+    "title": "Smaller pictures are quicker",
+    "text": "A 1024 × 768 picture is read as 768 tokens, a photo from a 12-megapixel phone as 4,015. This option caps the size, at the cost of fine detail.",
+    "code": "--image-max-tokens 1024"
+   },
+   {
+    "title": "It is less tested than the 9B",
+    "text": "Artlite’s documentation names this model’s file but does not list it among the tested ones."
+   }
+  ],
+  "numbers": [],
+  "stats": [
+   {
+    "value": "{gb:qwen3.5-4b}",
+    "label": "of memory, with room for about 50 pages"
+   },
+   {
+    "value": "3.4 GB",
+    "label": "to download, vision file included"
+   },
+   {
+    "value": "262,144",
+    "label": "tokens of conversation at most"
+   }
+  ],
+  "sample": null
+ },
+ "qwen3.5-0.8b": {
+  "about": "A very small model that still reads pictures, calls tools and can think before it answers. Take it to try these things out, or to test a program before you move to a larger model. No speeds are published for it: for quick answers about pictures, MiniCPM-V 4.7 needs the same memory and has been measured. For answers you rely on, take Qwen3.5 4B or 9B.",
+  "good": [
+   "Trying pictures and tool calls with a small download.",
+   "Checking that your own program talks to Artlite’s server correctly."
+  ],
+  "tips": [
+   {
+    "title": "Choose one of three downloads",
+    "text": "Qwen’s own files are the full model, 1.8 GB. z-lab’s 4-bit version is 1.0 GB. unsloth’s IQ4_NL file is 0.5 GB and is not on the list of tested files."
+   },
+   {
+    "title": "Show it pictures",
+    "text": "The vision part is inside Qwen’s and z-lab’s folders. A server started without -m finds it by itself. With -m, name the folder a second time, as here. Pictures were tested with z-lab’s version.",
+    "code": "-m z-lab/Qwen3.5-0.8B-PARO --mmproj z-lab/Qwen3.5-0.8B-PARO"
+   },
+   {
+    "title": "Only Qwen’s files guess ahead",
+    "text": "They include a drafter, a part that guesses the next words so that the model can check several at once. Artlite uses it by itself. z-lab’s version has none."
+   },
+   {
+    "title": "Let it think first",
+    "text": "Thinking is off at the start. With it on, the answer takes longer.",
+    "code": "-rea on"
+   }
+  ],
+  "numbers": [],
+  "stats": [
+   {
+    "value": "{gb:qwen3.5-0.8b}",
+    "label": "of memory with Qwen’s own files"
+   },
+   {
+    "value": "1.0 GB",
+    "label": "to download the 4-bit version"
+   },
+   {
+    "value": "262,144",
+    "label": "tokens of conversation at most"
+   }
+  ],
+  "sample": null
+ },
+ "qwen3-0.6b": {
+  "about": "The smallest chat model here, from the Qwen team, with 0.6 billion numbers. Take it for short, simple jobs where speed counts for more than knowledge. Llama 3.2 1B is the better choice for long chats: it needs about half the memory, slows down less and can call tools, which this one cannot. For search by meaning, take Qwen3-Embedding-0.6B.",
+  "good": [
+   "Short, simple tasks in a fresh chat. It reads a page and a half in under a tenth of a second.",
+   "A first test of Artlite or of your own program, with a download of 0.4 GB."
+  ],
+  "tips": [
+   {
+    "title": "Start a new chat for each topic",
+    "text": "It slows down as a conversation grows. After about 50 pages it writes at an eighth of the speed it has after a page and a half."
+   },
+   {
+    "title": "Use less memory",
+    "text": "Most of its {gb:qwen3-0.6b} is room for the conversation. With 8,192 tokens (pieces of words), about 13 pages, it needs over 2 GB less.",
+    "code": "-c 8192"
+   },
+   {
+    "title": "Answer several chats at once",
+    "text": "Each chat gets its own room. Four of 8,192 tokens take as much memory as one does by default.",
+    "code": "-np 4 -c 8192"
+   },
+   {
+    "title": "Let it think first",
+    "text": "Thinking is off at the start. With it on, the model reasons before it answers, which takes longer.",
+    "code": "-rea on"
+   },
+   {
+    "title": "About 60 pages is the limit",
+    "text": "It takes at most 40,960 tokens. For longer documents, choose another model."
+   }
+  ],
+  "numbers": [],
+  "stats": null,
+  "sample": null
+ },
+ "lfm3-1.7b": {
+  "about": "A chat model from LiquidAI for text alone. Take it for summaries, questions about long documents and small jobs where it calls your program’s functions, on a PC with little memory to spare. For harder questions on a PC with 16 GB or more, take one of the larger models, Gemma 4 E4B or Qwen3.5 9B. Its siblings add pictures (LFM3-VL-2B), speech (LFM3-Audio-2B) or both (LFM3-Omni-2B).",
+  "good": [
+   "Work that is mostly reading: long documents, or the instructions and files that an agent reads again and again.",
+   "Calling functions in your own programs. It got 140 of 150 test cases right, as many as llama.cpp’s server got with the same file."
+  ],
+  "tips": [
+   {
+    "title": "Long answers are faster on the graphics chip",
+    "text": "llama.cpp on the graphics chip writes about three times as fast as the NPU. The NPU starts to answer sooner and uses about a third of the energy to read your text."
+   },
+   {
+    "title": "Make room for long documents",
+    "text": "By default a conversation holds 32,768 tokens, about 50 pages. This raises it to about 200 pages, and the model then needs about 3.7 GB of memory.",
+    "code": "-c 131072"
+   },
+   {
+    "title": "Let it think on harder questions",
+    "text": "It answers right away unless you start it with this option.",
+    "code": "-rea on"
+   },
+   {
+    "title": "Answer four chats at once",
+    "text": "Four chats together get 2.7 times as many words a second as one alone. Each keeps its own conversation in memory.",
+    "code": "-np 4"
+   },
+   {
+    "title": "Stay with the QAD-Q4_0 file",
+    "text": "It is LiquidAI’s own 4-bit version. Its answers are the nearest to the full-size model’s, and it is a little quicker than Q4_K_M."
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Energy to read 13 pages and start answering",
+    "value": "27 J"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "93 J"
+   },
+   {
+    "what": "Energy to read 50 pages and start answering",
+    "value": "142 J"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "462 J"
+   },
+   {
+    "what": "Grade-school math problems right, without thinking",
+    "value": "78%"
+   }
+  ],
+  "stats": null,
+  "sample": null
+ },
+ "minicpm-v-4.7": {
+  "about": "A small model from OpenBMB for chat and pictures. Take it when you want a quick answer to a question that is not hard. It writes about twice as fast as the LFM3 models, and on a large photo it starts in half the time of LFM3-VL-2B. LFM3-VL-2B starts sooner on small pictures and also watches videos, which this one does not. For harder questions, take the much larger Qwen3.5 9B.",
+  "good": [
+   "Descriptions of photos and screenshots, and questions about what is in them.",
+   "Filling in a JSON form that your program defines, from a picture or a text. The server holds the answer to that form."
+  ],
+  "tips": [
+   {
+    "title": "Take the 4x picture file for fine detail",
+    "text": "It sees finer detail and takes about twice as long to start. Download it with the first line, then put the second in place of the other picture file.",
+    "code": "uvx --from huggingface_hub hf download openbmb/MiniCPM-V-4.7-1B-gguf mmproj-model-f16-4x.gguf --local-dir \"$HOME/.artlite/models/openbmb/MiniCPM-V-4.7-1B-gguf\"\n--mmproj openbmb/MiniCPM-V-4.7-1B-gguf/mmproj-model-f16-4x.gguf"
+   },
+   {
+    "title": "Allow more pieces for small print",
+    "text": "The model looks at a large picture as a whole and then in up to 9 pieces. Its makers use up to 36, which takes longer to start.",
+    "code": "--max-slices 36"
+   },
+   {
+    "title": "Ask follow-ups in the same chat",
+    "text": "The model looks at a picture once. Later questions in that chat do not wait for it again."
+   },
+   {
+    "title": "Turn on thinking when an answer is wrong",
+    "text": "The model answers at once by default. With this option it thinks first, which takes longer.",
+    "code": "-rea on"
+   },
+   {
+    "title": "Serve up to eight requests at once",
+    "text": "Eight together get 166 tokens a second in all, against about 120 for one alone. Each keeps its own conversation in memory.",
+    "code": "-np 8"
+   }
+  ],
+  "numbers": [
+   {
+    "what": "First word about a 512 × 512 picture",
+    "value": "0.29 s"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "0.55 s"
+   },
+   {
+    "what": "First word about a 1920 × 1440 photo",
+    "value": "0.52 s"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "1.58 s"
+   },
+   {
+    "what": "The same photo with the finer 4x file",
+    "value": "1.06 s"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "2.65 s"
+   }
+  ],
+  "stats": null,
+  "sample": {
+   "you": "Describe this image. (A picture of an astronaut on a horse)",
+   "text": "This is a surreal and imaginative image: a person in a white astronaut suit, complete with a reflective helmet, is seated on a charging chestnut horse.",
+   "took": "first words after 0.3 s"
+  }
+ },
+ "lfm3-vl-2b": {
+  "about": "LiquidAI’s LFM3 1.7B with eyes. Take it for photos, screenshots and silent clips. On small pictures it starts to answer sooner than MiniCPM-V 4.7. On large photos MiniCPM-V is the quicker one, and it writes about twice as fast, but it does not watch videos. For a video’s sound or a spoken question, take LFM3-Omni-2B.",
+  "good": [
+   "Describing a photo or a screenshot, and answering questions about it.",
+   "Saying what happens in a video. It looks at 2 frames for every second.",
+   "Several questions about one picture. The model looks at it once, and your later questions in the chat reuse that."
+  ],
+  "tips": [
+   {
+    "title": "Shrink large photos for a quicker start",
+    "text": "A picture keeps up to about 4 million pixels by default. This lowers the limit to about 1 million: looking at a 2048 × 2048 picture then takes about 0.16 s in place of 1.19 s, and the model sees less detail.",
+    "code": "--image-max-tokens 1024"
+   },
+   {
+    "title": "Install FFmpeg for videos",
+    "text": "Artlite reads videos with FFmpeg’s two programs, ffmpeg and ffprobe, and your terminal must be able to find them. Pictures work without them."
+   },
+   {
+    "title": "Cut long videos to the part you need",
+    "text": "The longer a video, the smaller its frames: a 30-second 720p clip is seen at 832 × 480. Past about 6 minutes the model also looks at fewer than 2 frames a second."
+   },
+   {
+    "title": "Use the web chat for pictures",
+    "text": "Start artlite-server with both files, open it in the browser and attach pictures to your messages."
+   }
+  ],
+  "numbers": [
+   {
+    "what": "First word about a 512 × 512 picture",
+    "value": "0.145 s"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "0.189 s"
+   },
+   {
+    "what": "First word about a 1300 × 858 picture",
+    "value": "0.44 s"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "0.91 s"
+   },
+   {
+    "what": "First word about a 1920 × 1440 photo",
+    "value": "1.14 s"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "2.40 s"
+   }
+  ],
+  "stats": [
+   {
+    "value": "0.145 s",
+    "label": "to the first word about a small picture"
+   },
+   {
+    "value": "1.14 s",
+    "label": "to the first word about a 1920 × 1440 photo"
+   },
+   {
+    "value": "{gb:lfm3-vl-2b}",
+    "label": "of memory"
+   }
+  ],
+  "sample": {
+   "you": "Describe this image. (A picture of an astronaut on a horse)",
+   "text": "The image shows a person wearing a white spacesuit riding a brown horse. The scene appears to be set in a desert environment with a cloudy sky.",
+   "took": "1.2 s"
+  }
+ },
+ "lfm3-audio-2b": {
+  "about": "LiquidAI’s LFM3 with ears and a voice. Take it for dictation, for reading text aloud and for spoken conversations. It is the only one here that writes English down while you are still speaking. LFM3-Omni-2B also hears and speaks, and sees pictures, but has no live text. For a meeting transcript that says who spoke when, take MOSS-Transcribe.",
+  "good": [
+   "Dictation and live captions in English, for any length of speech.",
+   "Writing down short recordings. Three minutes of speech take 13 s.",
+   "Reading text aloud in a female or a male voice, in 18 languages.",
+   "Voice conversations in an app of your own, where the model can call your program’s functions."
+  ],
+  "tips": [
+   {
+    "title": "Keep recordings under three minutes",
+    "text": "It learned from clips of up to 30 seconds, and past about 3 minutes it starts to repeat itself. For a longer recording in English, add this option: the text then comes piece by piece, at any length.",
+    "code": "--live"
+   },
+   {
+    "title": "Read longer texts aloud",
+    "text": "With --tts, speech stops after about 41 seconds unless you raise the limit. This allows two minutes. On the server, /tts takes the same number as n_predict, and /v1/audio/speech always stops at 41 seconds.",
+    "code": "-n 1500"
+   },
+   {
+    "title": "Name the language",
+    "text": "Reading aloud is English unless you say otherwise. For a recording, the model works out the language by itself, and this option settles it.",
+    "code": "--language de"
+   },
+   {
+    "title": "Ask about a recording",
+    "text": "Put a question beside your audio file, and the model answers it in place of writing down the words.",
+    "code": "-p \"What is this about?\""
+   },
+   {
+    "title": "Have programs ask for WAV",
+    "text": "The server makes WAV or raw PCM sound. It refuses requests for MP3, Opus, AAC or FLAC."
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Write down 30 seconds of speech",
+    "value": "2.2 s"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "1.0 s"
+   },
+   {
+    "what": "Energy to write down three minutes of speech",
+    "value": "120 J"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "189 J"
+   },
+   {
+    "what": "Make 9 seconds of speech",
+    "value": "3.5 s"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "1.6 s"
+   },
+   {
+    "what": "First sound when reading aloud through the server",
+    "value": "0.17 s"
+   },
+   {
+    "what": "Words wrong in live text, clear read-aloud English",
+    "value": "3 in 100"
+   }
+  ],
+  "stats": [
+   {
+    "value": "0.18 s",
+    "label": "from a second of your speech to its text, live"
+   },
+   {
+    "value": "2.09%",
+    "label": "of words wrong in recordings of clear read-aloud English"
+   },
+   {
+    "value": "{gb:lfm3-audio-2b}",
+    "label": "of memory"
+   }
+  ],
+  "sample": {
+   "you": "A 7.8-second recording, sent for live transcription faster than it plays (LibriSpeech, CC BY 4.0)",
+   "text": "They set up a crane over the fire and hung the pot upon it, and we sat and watched it boil while we joked. At last the supper began.",
+   "took": "1.9 s"
+  }
+ },
+ "lfm3-omni-2b": {
+  "about": "LiquidAI’s LFM3 with the eyes and ears of its two siblings in one model. Take it when a question mixes them: a spoken question about a photo, or what is said in a video. For live transcription take LFM3-Audio-2B. For pictures and silent video alone, LFM3-VL-2B keeps up to 4 million pixels of a picture where this one keeps 2 million, and looks at more frames of a long video.",
+  "good": [
+   "Questions about what happens and what is said in a video. It got 41 of 60 multiple-choice questions right on clips of 30 or 60 seconds.",
+   "Asking about a photo out loud, and hearing the answer if you want.",
+   "Voice conversations in an app of your own. The model starts to speak 0.36 s after your turn ends."
+  ],
+  "tips": [
+   {
+    "title": "Ask out loud about a picture",
+    "text": "A recorded question takes the place of a typed one. It can be a WAV, MP3, FLAC or Ogg Vorbis file.",
+    "code": "--image photo.jpg --audio question.wav"
+   },
+   {
+    "title": "Hear the answer",
+    "text": "The model writes the answer on the screen and speaks it into the file you name.",
+    "code": "--speak reply.wav"
+   },
+   {
+    "title": "Keep videos under three minutes",
+    "text": "It looks at 2 frames a second and at 384 frames at most, so a longer video is seen with gaps. Videos need FFmpeg’s two programs, ffmpeg and ffprobe, where your terminal finds them."
+   },
+   {
+    "title": "Get a transcript",
+    "text": "Give it a recording and no question, and it writes down what is said. On clear read-aloud English it gets 2.27% of the words wrong.",
+    "code": "--audio talk.wav"
+   },
+   {
+    "title": "Have a text read aloud",
+    "text": "It speaks the same 18 languages as LFM3-Audio-2B, in a female or a male voice.",
+    "code": "--tts \"Hello there.\" -o hello.wav"
+   }
+  ],
+  "numbers": [
+   {
+    "what": "First word about a picture, question spoken",
+    "value": "0.19 s"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "0.30 s"
+   },
+   {
+    "what": "First word about a 30-second 720p video with sound",
+    "value": "3.85 s"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "12.4 s"
+   },
+   {
+    "what": "First word about a 3-minute 720p video with sound",
+    "value": "5.72 s"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "23.8 s"
+   },
+   {
+    "what": "Energy until that first word, 3-minute video",
+    "value": "236 J"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "915 J"
+   }
+  ],
+  "stats": [
+   {
+    "value": "0.19 s",
+    "label": "to the first word about a picture and a spoken question"
+   },
+   {
+    "value": "0.86 s",
+    "label": "to the first word about a 10-second video with sound"
+   },
+   {
+    "value": "{gb:lfm3-omni-2b}",
+    "label": "of memory"
+   }
+  ],
+  "sample": {
+   "you": "What is the capital of France? Answer in one sentence.",
+   "text": "The capital of France is Paris.",
+   "took": "1.4 s, the spoken answer included"
+  }
+ },
+ "moss-transcribe": {
+  "about": "A speech model from OpenMOSS for meetings, interviews and other recordings. It listens to a recording as one whole, tells the speakers apart and works out the language by itself. It only transcribes. To see your words while you speak, or to chat, take LFM3-Audio-2B, which needs less than half the memory.",
+  "good": [
+   "Minutes of a meeting or an interview. In a test of 89 seconds with three speakers, every word and every speaker was right.",
+   "Subtitles, or finding a passage again: each piece of text comes with its start and end time.",
+   "A stack of recordings. artlite-cli writes one transcript for each --audio file you give it."
+  ],
+  "tips": [
+   {
+    "title": "Get times and speakers as data",
+    "text": "With this field in a request to the server, each piece of text comes with its start, end and speaker as separate values.",
+    "code": "response_format=diarized_json"
+   },
+   {
+    "title": "Give the server room for long recordings",
+    "text": "By default it has room for about 20 minutes of speech. This makes room for about 40 and takes about 9 GB of memory. artlite-cli makes the room it needs by itself.",
+    "code": "-c 65536"
+   },
+   {
+    "title": "Trade a little accuracy for speed",
+    "text": "Ten minutes of speech then take 83 s in place of 103 s, and need less memory. Wrong words rise from 1.99% to 2.12%.",
+    "code": "--kv-k single"
+   },
+   {
+    "title": "Tell it which names to expect",
+    "text": "Put names and special terms into the prompt field of a request to the server."
+   },
+   {
+    "title": "Check who is who after a break",
+    "text": "Speakers get numbers, and one person can get a second one. In a ten-minute test that happened at the start of each new chapter."
+   },
+   {
+    "title": "Convert phone recordings first",
+    "text": "It reads WAV, MP3, FLAC and Ogg Vorbis. Turn other kinds, such as M4A, into one of these with FFmpeg."
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Write down 3.5 seconds of speech",
+    "value": "0.42 s"
+   },
+   {
+    "what": "Write down 30 seconds of speech",
+    "value": "2.3 s"
+   },
+   {
+    "what": "The same with the smaller Q4_K_M file",
+    "value": "1.5 s"
+   },
+   {
+    "what": "Words wrong with the smaller file, its publisher’s test",
+    "value": "2.59%"
+   },
+   {
+    "what": "The full-size file in that same test",
+    "value": "2.08%"
+   },
+   {
+    "what": "Write down 5.4 hours of short audiobook clips",
+    "value": "27 min"
+   },
+   {
+    "what": "Words wrong in a ten-minute reading",
+    "value": "0.60%"
+   }
+  ],
+  "stats": [
+   {
+    "value": "103 s",
+    "label": "for a ten-minute recording"
+   },
+   {
+    "value": "1.99%",
+    "label": "of words wrong on clear read-aloud English"
+   },
+   {
+    "value": "{gb:moss-transcribe}",
+    "label": "of memory"
+   }
+  ],
+  "sample": {
+   "you": "A recording of 89 seconds with three speakers (LibriSpeech, CC BY 4.0)",
+   "text": "[0.39][S01] Yet these thoughts affected Hester Prynne less with hope than apprehension.[4.63][5.83][S02] Saturday, August fifteenth.[7.75]",
+   "took": "6.9 s for all 89 seconds"
+  }
+ },
+ "moss-image": {
+  "about": "OpenMOSS’s image model, and the one to take here for posters, signs and notes with words on them, in English or Chinese. It also follows long descriptions and makes pictures in many shapes and sizes. A picture takes about two minutes, or 6 seconds with a small add-on file. It needs a PC with 24 GB of memory or more. With less, take Stable Diffusion 1.5.",
+  "good": [
+   "Posters, signs and handwritten notes. In Artlite’s example picture, a sticky note on a fridge carries three lines of readable Chinese.",
+   "Layouts: a JSON file can say where each text and object goes. The makers call this experimental.",
+   "Pictures for other programs, through OpenAI’s or AUTOMATIC1111’s image API."
+  ],
+  "tips": [
+   {
+    "title": "Put the words for the picture in quotes",
+    "text": "Text in quotes inside your description is written into the picture."
+   },
+   {
+    "title": "Add a style or a character",
+    "text": "MOSS-Image takes LoRA files, small add-ons that people train for a style or a character. The number after the colon is the strength.",
+    "code": "--lora style.safetensors:0.8"
+   },
+   {
+    "title": "Try ideas on small pictures",
+    "text": "A 512 × 512 picture takes about a quarter of the time of a 1024 × 1024 one. For the finished picture, the makers recommend 1 to 2 million pixels.",
+    "code": "--size 512x512"
+   },
+   {
+    "title": "Save a quarter of the time",
+    "text": "This option leaves out a part of every second step. A 1024 × 1024 picture takes 101 s in place of 129 s, and small details change.",
+    "code": "--cfg-reuse 2"
+   },
+   {
+    "title": "Borrow the official app’s list of flaws",
+    "text": "The makers’ own app starts with this list of things to keep out of the picture. Artlite starts with an empty one.",
+    "code": "--negative-prompt \"nsfw, worst quality, bad anatomy, watermark, jpeg artifact\""
+   },
+   {
+    "title": "Save 3.6 GB of memory",
+    "text": "A 4-bit Qwen3.5 9B file, a separate download, can read your description in place of the full-size reader. The pictures come out slightly different.",
+    "code": "--text-encoder lmstudio-community/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf"
+   },
+   {
+    "title": "Give other programs more time",
+    "text": "The server answers only when the picture is finished. With 50 steps, set a time limit of several minutes in the program that asks."
+   }
+  ],
+  "numbers": [
+   {
+    "what": "From the command to a 1024 × 1024 picture",
+    "value": "142 s"
+   },
+   {
+    "what": "The same in 4 steps",
+    "value": "19 s"
+   },
+   {
+    "what": "A 2048 × 2048 picture",
+    "value": "13.4 min"
+   },
+   {
+    "what": "Extra for the first 1024 × 1024 picture after a start",
+    "value": "3 s"
+   },
+   {
+    "what": "Memory while painting at 2048 × 2048",
+    "value": "19.3 GB"
+   },
+   {
+    "what": "Longest description it reads",
+    "value": "4,096 tokens, about 6 pages"
+   },
+   {
+    "what": "Prepare the text reader, on the very first run",
+    "value": "about 140 s"
+   }
+  ],
+  "stats": [
+   {
+    "value": "6 s",
+    "label": "for a 1024 × 1024 picture in 4 steps"
+   },
+   {
+    "value": "129 s",
+    "label": "for one in the usual 50 steps"
+   },
+   {
+    "value": "{gb:moss-image}",
+    "label": "of memory"
+   }
+  ],
+  "sample": null
+ },
+ "stable-diffusion-1.5": {
+  "about": "The quick, light choice for pictures. It makes one size, 512 × 512, from a short description. Take it to try many ideas, or on a PC with 16 GB of memory, which is too little for MOSS-Image. For readable words in the picture, long descriptions or other sizes, take MOSS-Image.",
+  "good": [
+   "Trying many ideas. Once the model is loaded, each new picture takes a few seconds.",
+   "Photo-like pictures of a scene you can describe in a sentence, such as an astronaut riding a horse.",
+   "Pictures for other programs, through OpenAI’s or AUTOMATIC1111’s image API."
+  ],
+  "tips": [
+   {
+    "title": "Ask for a different picture",
+    "text": "In artlite-cli the same command gives the same picture each time. With this option every run gives a new one. The server does that by itself.",
+    "code": "-s -1"
+   },
+   {
+    "title": "Keep the description short",
+    "text": "Only about the first 50 words are read (75 tokens). Put what matters first."
+   },
+   {
+    "title": "Name what you don’t want",
+    "text": "The model steers away from what you list here.",
+    "code": "--negative-prompt \"blurry\""
+   },
+   {
+    "title": "Follow your words more or less closely",
+    "text": "A higher number holds the picture closer to your description, and a lower one leaves the model more freedom. The default is 7.",
+    "code": "--cfg-scale 5"
+   },
+   {
+    "title": "Wait out the very first run",
+    "text": "Artlite first prepares the model for your NPU, about 2 minutes for its main part. Later runs skip this."
+   },
+   {
+    "title": "Seeds from other programs do not carry over",
+    "text": "A seed is the number a picture starts from. The same seed gives a different picture here than in diffusers and other torch-based tools."
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Paint a picture in 20 steps, the default",
+    "value": "2.17 s"
+   },
+   {
+    "what": "Each further step",
+    "value": "0.10 s"
+   },
+   {
+    "what": "The steps of a 512 × 512 picture in MOSS-Image",
+    "value": "31 s"
+   }
+  ],
+  "stats": [
+   {
+    "value": "2.6 s",
+    "label": "from your words to the picture, once loaded"
+   },
+   {
+    "value": "under 1 s",
+    "label": "to load the model after the first run"
+   },
+   {
+    "value": "{gb:stable-diffusion-1.5}",
+    "label": "of memory"
+   }
+  ],
+  "sample": null
+ },
+ "qwen3-embedding-0.6b": {
+  "about": "A small search model from Qwen. It turns each text into a list of numbers, and texts with a similar meaning get similar lists. That lets a program find the passage that answers a question asked in other words. Start with this one: in our search test the larger Qwen3-Embedding-4B found hardly more, and it takes about three to five times as long.",
+  "good": [
+   "Searching your notes and documents by meaning. It reads about 100 pages in 6 seconds.",
+   "Picking the passages that a chat model should read before it answers you.",
+   "Finding texts that say nearly the same thing, to group them or to remove copies."
+  ],
+  "tips": [
+   {
+    "title": "Send many texts in one request",
+    "text": "Let your program send about 32 passages at a time. It reads them more than one and a half times as fast as one after another."
+   },
+   {
+    "title": "Add a reranker for a better order",
+    "text": "This model never sees your question and a passage side by side. Qwen3-Reranker-0.6B does: let it sort the 20 best passages that this one found."
+   },
+   {
+    "title": "Save the lists it makes",
+    "text": "Keep the numbers of each passage in a file, and read only new texts the next time. Lists from two different models do not match, so after a change of model all texts must be read again."
+   },
+   {
+    "title": "Keep it beside your chat model",
+    "text": "One server can hold both: the guide Several models shows how. With one search for each message, the chat in our test wrote as fast as alone, and a short question took 43 ms while it was writing."
+   },
+   {
+    "title": "Store shorter lists",
+    "text": "This field in a request keeps the first 256 numbers of each list, which saves room. Use the same number for your texts and your questions, and try it on your own files first.",
+    "code": "\"dimensions\": 256"
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Turn a short question into numbers",
+    "value": "27 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "12 ms"
+   },
+   {
+    "what": "Read a passage of about 325 words",
+    "value": "55 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "51 ms"
+   },
+   {
+    "what": "Read eight such passages in one request",
+    "value": "0.31 s"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "0.43 s"
+   },
+   {
+    "what": "Energy for each of those eight passages",
+    "value": "0.72 J"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "1.9 J"
+   }
+  ],
+  "stats": [
+   {
+    "value": "27 ms",
+    "label": "for a short question"
+   },
+   {
+    "value": "55 ms",
+    "label": "for a passage of about 325 words"
+   },
+   {
+    "value": "{gb:qwen3-embedding-0.6b}",
+    "label": "of memory"
+   }
+  ],
+  "sample": null
+ },
+ "qwen3-embedding-4b": {
+  "about": "Qwen’s search model in a size with 4 billion numbers inside. In our test of 30 questions, 73% of the passages it should find were among its first 10 results, against 72% with Qwen3-Embedding-0.6B. It needs {gb:qwen3-embedding-4b} of memory in place of {n:qwen3-embedding-0.6b} and takes about three to five times as long. Start with the small one, and try this one if searches in your own files miss passages that you know are there.",
+  "good": [
+   "Collections that you read in once and then search often. About 100 pages take half a minute.",
+   "Searching while someone waits, once your files are read in: a question takes 74 ms.",
+   "Reading in a large collection in the background. The graphics chip stays free for other work, and the NPU takes about a third of its energy."
+  ],
+  "tips": [
+   {
+    "title": "Compare before you switch",
+    "text": "Write down ten questions whose answers you know are in your files, and ask both models. Keep the small one if it finds them too."
+   },
+   {
+    "title": "If the right passage stands too low",
+    "text": "A reranker may help more than a larger search model. Let Qwen3-Reranker-0.6B sort the first 20 results."
+   },
+   {
+    "title": "Do not mix the two sizes",
+    "text": "The numbers from the 0.6B model and from this one do not match. When you switch, read all your texts again."
+   },
+   {
+    "title": "Store shorter lists",
+    "text": "Each text becomes 2,560 numbers. This field in a request keeps the first 1,024 of them. Use the same number for your texts and your questions.",
+    "code": "\"dimensions\": 1024"
+   },
+   {
+    "title": "Start it as a search model",
+    "text": "The server needs this option. Programs then send their texts to /v1/embeddings, and chat requests are refused.",
+    "code": "--embedding"
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Turn a short question into numbers",
+    "value": "74 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "50 ms"
+   },
+   {
+    "what": "Read a passage of about 325 words",
+    "value": "202 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "326 ms"
+   },
+   {
+    "what": "Read eight such passages in one request",
+    "value": "1.6 s"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "3.1 s"
+   },
+   {
+    "what": "Energy for each of those eight passages",
+    "value": "4.0 J"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "13 J"
+   }
+  ],
+  "stats": [
+   {
+    "value": "74 ms",
+    "label": "for a short question"
+   },
+   {
+    "value": "202 ms",
+    "label": "for a passage of about 325 words"
+   },
+   {
+    "value": "{gb:qwen3-embedding-4b}",
+    "label": "of memory"
+   }
+  ],
+  "sample": null
+ },
+ "qwen3-reranker-0.6b": {
+  "about": "The second step of a good search. A reranker reads your question together with each passage that the search found, and scores how well the passage answers it. This is Qwen’s small one, and the one to start with. In a test of 30 questions, Qwen3-Reranker-4B put the right passage first for one question more, and it is about five times slower.",
+  "good": [
+   "Sorting what Qwen3-Embedding-0.6B found in your files, so that the best passage stands first.",
+   "Choosing what a chat model gets to read before it answers.",
+   "Searches where someone waits: 20 passages of about 350 words take under a second."
+  ],
+  "tips": [
+   {
+    "title": "Let an embedding model search first",
+    "text": "A reranker reads every passage again for each question. A thousand passages would take about 40 seconds, so give it only the best 20 that Qwen3-Embedding-0.6B found."
+   },
+   {
+    "title": "Run it beside the search model",
+    "text": "Write both models into a preset file, here search.ini, and one server keeps them loaded. The Search guide has this file ready to copy.",
+    "code": "artlite-server --models-preset search.ini --models-max 2"
+   },
+   {
+    "title": "Ask for the best ones only",
+    "text": "Your program sends one question and the passages to /v1/rerank. This field returns the five with the highest scores.",
+    "code": "\"top_n\": 5"
+   },
+   {
+    "title": "Start it as a reranker",
+    "text": "When the server runs this model alone, it needs this option. Chat requests are refused.",
+    "code": "--rerank"
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Passages scored in a second, about 350 words each",
+    "value": "26"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "17"
+   },
+   {
+    "what": "Energy for each passage",
+    "value": "0.60 J"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "2.5 J"
+   },
+   {
+    "what": "Right passage first, in 30 questions with 20 passages each",
+    "value": "93%"
+   },
+   {
+    "what": "The same with the 4B reranker",
+    "value": "97%"
+   }
+  ],
+  "stats": [
+   {
+    "value": "0.8 s",
+    "label": "to score 20 passages"
+   },
+   {
+    "value": "93%",
+    "label": "of test questions with the right passage first"
+   },
+   {
+    "value": "{gb:qwen3-reranker-0.6b}",
+    "label": "of memory"
+   }
+  ],
+  "sample": null
+ },
+ "qwen3-reranker-4b": {
+  "about": "A reranker reads your question with each passage that a search found, and scores how well the passage answers it. In a test of 30 questions, this one put the right passage first 29 times, and Qwen3-Reranker-0.6B 28 times. Take it when the first result has to be right and you can wait a few seconds. For a search that answers at once, stay with the 0.6B.",
+  "good": [
+   "The last sort of 20 good candidates, when a wrong passage at the top costs you time.",
+   "Choosing the two or three passages that a chat model builds a long answer on.",
+   "Throwing out what does not answer. In one test the right passage scored 0.92, and the other 19 stayed under 0.003."
+  ],
+  "tips": [
+   {
+    "title": "Give it a short list",
+    "text": "It scores about 5 passages a second, so 100 take about 20 seconds. Let an embedding model pick 20 first."
+   },
+   {
+    "title": "Try your own limit for a good score",
+    "text": "Scores go from 0 to 1. In a test, a passage from the wrong essay still got 0.40, while the four from the right one got 0.97 or more. Look at the scores of your own texts before you set a limit."
+   },
+   {
+    "title": "Keep only the top three",
+    "text": "Your program sends one question and the passages to /v1/rerank. With this field it gets back the three best.",
+    "code": "\"top_n\": 3"
+   },
+   {
+    "title": "Count the search model’s memory too",
+    "text": "One server can keep both loaded, and their memory adds up: about 7 GB together with Qwen3-Embedding-0.6B."
+   },
+   {
+    "title": "Start it as a reranker",
+    "text": "When the server runs this model alone, it needs this option. Chat requests are refused.",
+    "code": "--rerank"
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Score 20 passages of about 350 words",
+    "value": "4.3 s"
+   },
+   {
+    "what": "The same with the 0.6B reranker",
+    "value": "0.8 s"
+   },
+   {
+    "what": "Right passage first, in 30 questions with 20 passages each",
+    "value": "97%"
+   },
+   {
+    "what": "The same with the 0.6B reranker",
+    "value": "93%"
+   }
+  ],
+  "stats": [
+   {
+    "value": "4.3 s",
+    "label": "to score 20 passages of about 350 words"
+   },
+   {
+    "value": "97%",
+    "label": "of test questions with the right passage first"
+   },
+   {
+    "value": "{gb:qwen3-reranker-4b}",
+    "label": "of memory"
+   }
+  ],
+  "sample": null
+ },
+ "d1-2b": {
+  "about": "LiquidAI built this model for decisions, and it is the one to start with here. Every answer comes with a number that says how sure the model is, so your program can act on the clear cases and leave the others to you. It is at its best when you ask several questions at once. For one question at a time, d3-lite is a little quicker. For sound, take d1-Omni-2B.",
+  "good": [
+   "Sorting and labeling. It put 43 of 50 news items under the right topic, and told good film reviews from bad ones in 49 of 50.",
+   "Checking a claim against a text: does it follow, is it contradicted, or does the text not say? It was right on 48 of 50.",
+   "Going through a checklist for each picture, with all the questions in one request.",
+   "Watching videos for something, with a number you can set a limit on."
+  ],
+  "tips": [
+   {
+    "title": "Ask several questions at once",
+    "text": "Eight questions about a text of 150 words take 84 ms together, and 370 ms one by one. Up to 16 questions are read together."
+   },
+   {
+    "title": "Or have each question judged alone",
+    "text": "Questions that share a request influence each other a little: in tests a probability moved by up to 0.27. This field in the request reads each one alone, which takes longer.",
+    "code": "\"set_size\": 1"
+   },
+   {
+    "title": "Ask it from a program",
+    "text": "Questions go to the server’s /v1/systemone address, and chat requests are refused. A yes or no question has the type noul: its answer is the chance of a yes, from 0 to 1."
+   },
+   {
+    "title": "Keep pictures small",
+    "text": "A text, its pictures and a question must fit in 4,096 tokens, about 6 pages. One picture takes 64 to 1,600 of them, and a smaller one is answered sooner."
+   },
+   {
+    "title": "Videos have no sound here",
+    "text": "It looks at the frames only, and FFmpeg must be installed on the PC that runs the server."
+   },
+   {
+    "title": "The smallest file is enough",
+    "text": "On 200 test questions the smallest file, Q4_0, was right 184 times, and the largest, Q8_0, 182 times."
+   }
+  ],
+  "numbers": [
+   {
+    "what": "A text and a question of about 50 words in all",
+    "value": "33 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "22 ms"
+   },
+   {
+    "what": "A text and a question of about 750 words in all",
+    "value": "149 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "298 ms"
+   },
+   {
+    "what": "One question about a 1024 × 768 picture",
+    "value": "274 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "385 ms"
+   },
+   {
+    "what": "Eight questions about a 512 × 512 picture",
+    "value": "126 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "1,184 ms"
+   }
+  ],
+  "stats": [
+   {
+    "value": "33 ms",
+    "label": "for a short question"
+   },
+   {
+    "value": "126 ms",
+    "label": "for eight questions about a picture"
+   },
+   {
+    "value": "{gb:d1-2b}",
+    "label": "of memory"
+   }
+  ],
+  "sample": {
+   "you": "Magnesium citrate is a magnesium preparation in salt form with citric acid in a 1:1 ratio (1 magnesium atom per citrate molecule). […] Does magnesium citrate have citric acid in it? (Passage from Wikipedia, CC BY-SA.)",
+   "text": "{\"answer\": {\"type\": \"noul\", \"noul\": 0.984662759798228}}",
+   "took": "35 ms"
+  }
+ },
+ "d1-omni-2b": {
+  "about": "The same kind of decision model as d1-2B, with the hearing of LiquidAI’s LFM3-Omni added. You can ask about a recording, and you can speak a question in place of typing it. Take it when sound matters. Otherwise take d1-2B: it needs {gb:d1-2b} of memory in place of {n:d1-omni-2b}, and its download is 1.3 GB in place of 2.2.",
+  "good": [
+   "Sorting voice messages: does the caller want a refund, and how urgent is it?",
+   "Asking aloud about a picture: the photo and the spoken question go into one request.",
+   "Text, pictures and videos as well, so one model can take all your questions."
+  ],
+  "tips": [
+   {
+    "title": "One extra file for pictures and sound",
+    "text": "Start the server with this file. Without it, requests with pictures, videos or sound are refused.",
+    "code": "--mmproj LiquidAI/d1-Omni-2B-GGUF/mmproj-d1-Omni-2B-Q8_0.gguf"
+   },
+   {
+    "title": "Put recordings inside the request",
+    "text": "A clip goes in the files list as a data: address, the way a picture does. A request takes at most 8 files."
+   },
+   {
+    "title": "Try it on your own recordings first",
+    "text": "Our test with sound, pictures and video had only nine questions. It answered eight of them as llama.cpp does, and the ninth was nearly a tie."
+   },
+   {
+    "title": "A video’s sound is not heard",
+    "text": "It looks at the frames only, and needs FFmpeg for that. To ask about the sound, send it as a clip of its own."
+   },
+   {
+    "title": "It does not write down speech",
+    "text": "It answers questions about what it hears. For a transcript, take MOSS-Transcribe."
+   },
+   {
+    "title": "Ask several questions at once",
+    "text": "Up to 16 questions about the same clip, picture or text are read together, which is much quicker than a request for each."
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Four questions about a 14-second clip",
+    "value": "157 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "362 ms"
+   },
+   {
+    "what": "Two questions about a picture, one of them spoken",
+    "value": "183 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "317 ms"
+   },
+   {
+    "what": "Three questions about a 4-second video",
+    "value": "203 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "701 ms"
+   },
+   {
+    "what": "Energy for each question about the clip",
+    "value": "0.4 J"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "3.3 J"
+   }
+  ],
+  "stats": [
+   {
+    "value": "157 ms",
+    "label": "for four questions about a 14-second clip"
+   },
+   {
+    "value": "203 ms",
+    "label": "for three questions about a 4-second video"
+   },
+   {
+    "value": "{gb:d1-omni-2b}",
+    "label": "of memory"
+   }
+  ],
+  "sample": null
+ },
+ "d3-lite": {
+  "about": "A small decision model from vllm-sr, and the quickest one here for a single question about a text or a picture. It reads about 3 pages at most, and no video or sound. Take d1-2B for longer texts, for videos, or when you have several questions about the same thing. If d3-lite gets your questions wrong, try d3-nano, the larger model of the pair.",
+  "good": [
+   "Routing a request: which team, which model or which tool should take it?",
+   "Checking each message before a chat model sees it. With one check for each message, the chat in our test ran as fast as alone.",
+   "A quick look at a picture: is there a person in it, is this an invoice?"
+  ],
+  "tips": [
+   {
+    "title": "Add the vision file for pictures",
+    "text": "Start the server with it, or requests with pictures are refused. A request takes at most 8.",
+    "code": "--mmproj ggml-org/vllm-d3-lite-GGUF/mmproj-vllm-d3-lite-Q8_0.gguf"
+   },
+   {
+    "title": "Keep it under 2,048 tokens",
+    "text": "The text, its pictures and one question must fit. A longer request is refused with error 400, so send a long text in parts."
+   },
+   {
+    "title": "Send small pictures when they show enough",
+    "text": "A question about a 1280 × 1280 picture takes 487 ms, seven times as long as one about a 512 × 512 picture."
+   },
+   {
+    "title": "Load it together with your chat model",
+    "text": "One server can hold both: the guide Several models shows how. A short question takes 52 ms while the chat model is writing."
+   },
+   {
+    "title": "A score can fall between two levels",
+    "text": "A score question gives an average over the levels, so 1.4 is a normal answer. Round it in your program if you need a whole level."
+   }
+  ],
+  "numbers": [
+   {
+    "what": "A text and a question of about 75 words in all",
+    "value": "31 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "24 ms"
+   },
+   {
+    "what": "A text and a question of about 750 words in all",
+    "value": "109 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "168 ms"
+   },
+   {
+    "what": "One question about a 512 × 512 picture",
+    "value": "68 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "101 ms"
+   },
+   {
+    "what": "Eight questions about one short text",
+    "value": "271 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "338 ms"
+   }
+  ],
+  "stats": [
+   {
+    "value": "37 ms",
+    "label": "for a question with a text, 200 words in all"
+   },
+   {
+    "value": "68 ms",
+    "label": "for a question about a small picture"
+   },
+   {
+    "value": "{gb:d3-lite}",
+    "label": "of memory"
+   }
+  ],
+  "sample": null
+ },
+ "d3-nano": {
+  "about": "The larger of vllm-sr’s two d3 models: 2 billion numbers inside, against 0.8 billion in d3-lite. It needs about twice the memory, and an answer takes one and a half to two times as long. Our tests do not say which of the two is right more often. So start with d3-lite, and try this one when d3-lite gets your questions wrong. For videos, or for several questions about one picture, take d1-2B.",
+  "good": [
+   "Sorting and checking short texts: 50 ms for a few sentences, 186 ms for a page and a half.",
+   "Single questions about pictures, where it answers about twice as fast as the graphics chip."
+  ],
+  "tips": [
+   {
+    "title": "Compare it with d3-lite",
+    "text": "Both take the same requests. Send your own examples to each, and keep the small one if the answers agree."
+   },
+   {
+    "title": "Add the vision file for pictures",
+    "text": "Start the server with it, or requests with pictures are refused. A request takes at most 8.",
+    "code": "--mmproj ggml-org/vllm-d3-nano-GGUF/mmproj-vllm-d3-nano-Q8_0.gguf"
+   },
+   {
+    "title": "Shrink large pictures",
+    "text": "A question about a 1280 × 1280 picture takes about 1.1 seconds, ten times as long as one about a 512 × 512 picture."
+   },
+   {
+    "title": "Mind the length",
+    "text": "It reads 2,048 tokens at most, about 3 pages, with the pictures and the question. A longer request is refused with error 400."
+   },
+   {
+    "title": "Many questions about a picture",
+    "text": "Eight questions about a small picture take 561 ms here. d1-2B answers eight in 126 ms."
+   }
+  ],
+  "numbers": [
+   {
+    "what": "A text and a question of about 75 words in all",
+    "value": "50 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "42 ms"
+   },
+   {
+    "what": "A text and a question of about 750 words in all",
+    "value": "186 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "315 ms"
+   },
+   {
+    "what": "One question about a 512 × 512 picture",
+    "value": "104 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "241 ms"
+   },
+   {
+    "what": "One question about a 1024 × 768 picture",
+    "value": "428 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "820 ms"
+   }
+  ],
+  "stats": [
+   {
+    "value": "50 ms",
+    "label": "for a short question"
+   },
+   {
+    "value": "104 ms",
+    "label": "for a question about a small picture"
+   },
+   {
+    "value": "{gb:d3-nano}",
+    "label": "of memory"
+   }
+  ],
+  "sample": null
+ },
+ "kev-4b": {
+  "about": "The largest of the decision models here, with 4 billion numbers inside, and it reads text only. It is the one for long texts: d1-2B stops at about 6 pages and the d3 models at 3. It takes two to four times as long as they do for a single question. For short texts start with d1-2B, and try Kev when the smaller model gets your questions wrong.",
+  "good": [
+   "Contracts, reports and long threads that d1-2B and the d3 models refuse as too long.",
+   "A checklist for one document, with all the questions in one request."
+  ],
+  "tips": [
+   {
+    "title": "Ask all your questions in one request",
+    "text": "They are then read together. In a test, eight questions together took less than half the time of eight sent one by one."
+   },
+   {
+    "title": "Up to 50 pages",
+    "text": "A text and its question can fill the 32,768 tokens the server allows by default. Our timings end at about a page and a half, so try a long text before you plan with it."
+   },
+   {
+    "title": "One short question is slow here",
+    "text": "For a sentence or two the graphics chip answers in about half the time. From about 150 words on, the NPU is quicker, and it took far less energy in every test."
+   },
+   {
+    "title": "No pictures, no chat",
+    "text": "Your program sends questions to the server’s /v1/systemone address. Requests with pictures, sound or video are refused, and so are chat requests."
+   }
+  ],
+  "numbers": [
+   {
+    "what": "A text and a question of about 25 words in all",
+    "value": "83 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "46 ms"
+   },
+   {
+    "what": "A text and a question of about 700 words in all",
+    "value": "425 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "744 ms"
+   },
+   {
+    "what": "Eight questions about one short text",
+    "value": "265 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "1,379 ms"
+   },
+   {
+    "what": "Energy for each of those eight questions",
+    "value": "0.48 J"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "5.8 J"
+   }
+  ],
+  "stats": [
+   {
+    "value": "265 ms",
+    "label": "for eight questions about one short text"
+   },
+   {
+    "value": "425 ms",
+    "label": "for a question with a text, 700 words in all"
+   },
+   {
+    "value": "{gb:kev-4b}",
+    "label": "of memory"
+   }
+  ],
+  "sample": null
+ },
+ "decision-2.0-kai": {
+  "about": "A decision model from vllm-sr that reads text only. Its file is not ready to download: you make it yourself from vllm-sr’s model, with a converter from the llama.cpp project. Start with d3-lite in its place. That one is a plain download, reads pictures too, takes less memory and answers sooner. Take Kai when you have tried the others and want to compare one more.",
+  "good": [
+   "Comparing one more model with the other decision models on your own examples.",
+   "Short questions about short texts, such as which queue a message belongs in."
+  ],
+  "tips": [
+   {
+    "title": "What you need to make the file",
+    "text": "The steps above download vllm-sr’s model and convert it with a script from llama.cpp. They fetch llama.cpp too, and the script’s Python packages, which stay apart from Artlite’s. You can delete the folder llama.cpp afterwards."
+   },
+   {
+    "title": "Skip the ready-made GGUF file",
+    "text": "The one that vllm-sr publishes is in a format of its own, which neither llama.cpp nor Artlite reads."
+   },
+   {
+    "title": "The graphics chip answers sooner here",
+    "text": "This holds for short and long questions alike. The NPU takes a third to a half of the energy and leaves the graphics chip free."
+   },
+   {
+    "title": "No pictures, no chat",
+    "text": "Your program sends questions to the server’s /v1/systemone address. Requests with pictures or sound are refused, and so are chat requests."
+   }
+  ],
+  "numbers": [
+   {
+    "what": "A text and a question of about 60 words in all",
+    "value": "31 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "17 ms"
+   },
+   {
+    "what": "A text and a question of about 200 words in all",
+    "value": "56 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "34 ms"
+   },
+   {
+    "what": "A text and a question of about 775 words in all",
+    "value": "159 ms"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "129 ms"
+   },
+   {
+    "what": "Energy for that longest question",
+    "value": "2.0 J"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "4.6 J"
+   }
+  ],
+  "stats": [
+   {
+    "value": "31 ms",
+    "label": "for a short question"
+   },
+   {
+    "value": "159 ms",
+    "label": "for a question with a text, 775 words in all"
+   },
+   {
+    "value": "{gb:decision-2.0-kai}",
+    "label": "of memory"
+   }
+  ],
+  "sample": null
+ }
+}

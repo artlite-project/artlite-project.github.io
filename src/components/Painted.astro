@@ -1,0 +1,12 @@
+---
+import { getImage } from 'astro:assets'
+import gallery from '../data/gallery.json'
+import Gallery from './Gallery.svelte'
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery/*.webp', { eager: true })
+const shots = await Promise.all(gallery.map(async (g) => {
+  const img = files[`../assets/gallery/${g.id}.webp`]!.default
+  const [big, small] = await Promise.all([getImage({ src: img, width: 1024, format: 'webp', quality: 84 }), getImage({ src: img, width: 192, format: 'webp', quality: 78 })])
+  return { ...g, src: big.src, thumb: small.src }
+}))
+---
+<Gallery client:visible {shots} />

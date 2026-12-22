@@ -1,0 +1,23 @@
+---
+/** The field that filters a long page (lib/sift.ts). */
+interface Props { target: string; label: string; placeholder: string }
+const { target, label, placeholder } = Astro.props
+---
+<div class="sift">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+  <input type="search" data-sift={target} aria-label={label} {placeholder} autocomplete="off" spellcheck="false" />
+  <span data-sift-count aria-live="polite"></span>
+</div>
+<script>
+  import '../lib/sift'
+</script>
+<style>
+  .sift { position: relative; display: flex; align-items: center; max-width: 38rem; }
+  svg { position: absolute; left: 18px; color: var(--ink-3); pointer-events: none; }
+  input { width: 100%; min-height: 58px; padding: 0 96px 0 54px; border: 1.5px solid var(--line-strong); border-radius: var(--r); background: var(--surface); font-size: 1.125rem; }
+  input::placeholder { color: var(--ink-3); opacity: 1; }
+  input:hover { border-color: var(--ink-3); }
+  input:focus-visible { outline-offset: 1px; border-color: var(--accent); }
+  input::-webkit-search-cancel-button { display: none; }
+  span { position: absolute; right: 18px; font-size: var(--t-small); color: var(--ink-3); font-variant-numeric: tabular-nums; pointer-events: none; }
+</style>
