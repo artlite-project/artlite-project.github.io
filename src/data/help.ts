@@ -32,7 +32,7 @@ export const HELP: Topic[] = [
   {
     id: 'speed', name: 'Speed', items: [
       { id: 'first-start', q: 'Why does the first start take so long?', a: 'Artlite makes the programs for your model and your NPU, which takes from a few seconds to a few minutes. It keeps them, so the next start is quick. After an update of Artlite it may have to make them again.' },
-      { id: 'gpu', q: 'Is the NPU faster than the graphics chip?', a: 'At reading, often. At writing, no. It takes less energy for both and leaves the graphics chip free. <a href="/benchmarks/#npu-or-gpu">See the numbers</a>' },
+      { id: 'gpu', q: 'Is the NPU faster than the graphics chip?', a: 'At reading, often. At writing, no. With the NPU, your processor uses less energy for both, and the graphics chip stays free. A whole laptop still uses more energy when the NPU writes, because writing takes longer there. <a href="/benchmarks/#npu-or-gpu">See the numbers</a>' },
       { id: 'uses-gpu', q: 'Does Artlite use the graphics chip too?', a: 'No. The model runs on the NPU, and the processor does a little of the work around it.' },
       { id: 'short', q: 'Why is the speed for a short question so low?', a: 'Reading a few words takes about as long as reading a hundred, so the number of tokens a second looks small. It says little about your NPU. <code>artlite-bench</code> measures it properly.' },
       { id: 'windows-slow', q: 'Is it slower on Windows?', a: `Reading is: a long prompt can take about twice as long as on Linux. Writing loses much less. The reason is known, and <a href="${issues}/23">the work on it</a> is public.` },

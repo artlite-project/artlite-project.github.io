@@ -1,13 +1,12 @@
 {
-  "about": "Artlite on a Lenovo Yoga Slim 7 14AKP10 (Ryzen AI 7 350, 32 GB LPDDR5X-7500, Ubuntu 26.04), as its owner posted it in issue 5 of artlite-project/artlite. write: tokens/s of artlite-cli, 256 greedy tokens after an essay of about 1,000 tokens, no drafter. read: tokens/s of artlite-bench's pp1024. Each row names the model and the quant of its row in artlite.json. Qwen4's prompt speed is left out: it was measured before the version of artlite.json's row.",
+  "about": "Artlite on a Lenovo Yoga Slim 7 14AKP10 (Ryzen AI 7 350, 32 GB LPDDR5X-7500, Ubuntu 26.04), as its owner posted it in issue 5 of artlite-project/artlite. write: tokens/s of artlite-cli, 256 greedy tokens after an essay of about 1,000 tokens, no drafter. read: tokens/s of artlite-bench's pp1024. Each row names the model and the quant of its row in artlite.json. Left out, as they were measured before the version of artlite.json's row: the prompt speeds of Qwen4, Inkling 2 Mini and the Llama models, and Inkling 2 Mini's tokens/s.",
   "source": "https://github.com/artlite-project/artlite/issues/5",
   "machine": "Ryzen AI 7 350",
   "write": [
     ["Spark-X2.6 1.7B", "Q4_K_M", 47.76], ["Qwen3.6 35B-A3B", "Q4_K_M", 31.76], ["Occamy 1.0 (35B-A3B)", "APEX-I-MiniPlus", 25.47], ["Qwen4 35B-A3B", "UD-IQ4_XS", 23.26],
-    ["Spark-X2.6 4B", "Q4_K_M", 21.64], ["Inkling 2 Mini", "UD-Q4_K_XL", 13.06], ["Qwen3.8 27B", "Q4_K_M", 4.36]
+    ["Spark-X2.6 4B", "Q4_K_M", 21.64], ["Qwen3.8 27B", "Q4_K_M", 4.36]
   ],
   "read": [
-    ["Llama 3.2 1B Instruct", "Q4_K_M", 7658], ["Gemma 4 E4B it", "Q4_0", 3049], ["Llama 3.1 8B Instruct", "Q4_K_M", 1453], ["Qwen3.6 35B-A3B", "Q4_K_M", 1037],
-    ["Inkling 2 Mini", "UD-Q4_K_XL", 419], ["Qwen3.8 27B", "Q4_K_M", 360]
+    ["Gemma 4 E4B it", "Q4_0", 3049], ["Qwen3.6 35B-A3B", "Q4_K_M", 1037], ["Qwen3.8 27B", "Q4_K_M", 360]
   ]
 }

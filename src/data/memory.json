@@ -217,13 +217,13 @@
   }
  },
  "inkling-2-mini": {
-  "gb": 23.1,
+  "gb": 22.2,
   "how": "estimate",
   "context": 1048576,
-  "base": 2.6,
-  "token": 28500,
+  "base": 2.5,
+  "token": 19000,
   "ring": {
-   "gb": 1.27,
+   "gb": 0.85,
    "tokens": 8192
   },
   "files": {
@@ -324,6 +324,42 @@
     "beside": {
      "drafter": 0.7
     }
+   }
+  }
+ },
+ "minicpm5-15b-a2.5b": {
+  "gb": 11.3,
+  "how": "measured",
+  "context": 524288,
+  "base": 1.77,
+  "token": 16128,
+  "files": {
+   "q4_k_m": {
+    "gb": 9.0
+   }
+  }
+ },
+ "minicpm5-2b": {
+  "gb": 3.1,
+  "how": "estimate",
+  "context": 131072,
+  "base": 1.0,
+  "token": 24192,
+  "files": {
+   "q4_k_m": {
+    "gb": 1.3
+   }
+  }
+ },
+ "minicpm5-1b": {
+  "gb": 2.0,
+  "how": "estimate",
+  "context": 131072,
+  "base": 1.0,
+  "token": 13824,
+  "files": {
+   "q4_k_m": {
+    "gb": 0.5
    }
   }
  },

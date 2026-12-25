@@ -19,6 +19,7 @@ To see how much memory your PC has, open Task Manager on Windows and look under 
 |---|---|---|
 | 16 GB | [Gemma 4 E4B](/models/gemma-4-e4b/) | <Takes model="gemma-4-e4b" /> |
 | 16 GB | [Qwen3.5 9B](/models/qwen3.5-9b/) | <Takes model="qwen3.5-9b" /> |
+| 16 GB | [MiniCPM5 15B](/models/minicpm5-15b-a2.5b/), for tools and long texts | <Takes model="minicpm5-15b-a2.5b" /> |
 | 24 GB | [Occamy 1.0](/models/occamy-1.0/), for coding | <Takes model="occamy-1.0" /> |
 | 24 GB | [Qwen4 35B-A3B](/models/qwen4-35b-a3b/), partly on the disk | <Takes model="qwen4-35b-a3b" pc={24} /> |
 | 32 GB | [Qwen4 35B-A3B](/models/qwen4-35b-a3b/), all in memory | <Takes model="qwen4-35b-a3b" /> |
@@ -86,7 +87,7 @@ By itself, Artlite fills almost all the memory that is free when the model start
 artlite-server -m unsloth/Qwen4-35B-A3B-GGUF/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf --moe-slots 128
 ```
 
-Qwen4 then takes about 16 GB instead of 25. As long as other memory is free, the system keeps the rest of the file there, and Qwen4 writes 25.3 tokens a second on a Ryzen AI Max+ 395, almost as fast as with all its experts. Once your other programs need that memory, the experts come from the disk, at 16.3 tokens a second.
+Qwen4 then takes about 16 GB instead of 25. As long as other memory is free, the system keeps the rest of the file there, and Qwen4 writes 26.5 tokens a second on a Ryzen AI Max+ 395, almost as fast as with all its experts. Once your other programs need that memory, the experts come from the disk, at 16.3 tokens a second.
 
 ## Keep the files on another drive
 

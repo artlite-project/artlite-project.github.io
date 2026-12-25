@@ -4,17 +4,19 @@
   let { jobs }: { jobs: Job[] } = $props()
   let view = $state<'time' | 'energy'>('time')
   const NAMES: Record<string, string> = {
-    'Text generation': 'Write an answer', 'Speech to text, 30 s': 'Write down 30 seconds of speech', 'Prompt of 1k tokens': 'Read 2 pages', 'Prompt of 32k tokens': 'Read 50 pages',
+    'Text generation': 'Write an answer', 'Speech to text, 30 s': 'Write down 30 seconds of speech', 'Prompt of 1k tokens': 'Read 2 pages', 'Prompt of 8k tokens': 'Read 13 pages', 'Prompt of 32k tokens': 'Read 50 pages',
     'Prompt of 33k tokens': 'Read 50 pages', 'Decision, 32 tokens': 'Decide about one sentence', 'Decision, 952 tokens': 'Decide about a page and a half', '8 decisions at once': 'Decide eight things at once',
     'Embedding, 433 tokens': 'Index a passage', 'Rerank, 20 pairs': 'Sort 20 search results', 'Question about a picture': 'Judge a picture', '8 questions about it': 'Eight questions about a picture',
   }
   /** Jobs whose energy is that of one part of them. */
-  const EACH: Record<string, string> = { 'Text generation': ' a token', '8 decisions at once': ' each', 'Rerank, 20 pairs': ' each', '8 questions about it': ' each' }
-  const time = (s: number) => (s < 1 ? `${Math.round(s * 1000)} ms` : `${(s + 1e-9).toFixed(1)} s`), joule = (j: number) => (j < 10 ? `${+j.toFixed(1)} J` : `${Math.round(j).toLocaleString('en-US')} J`)
+  const EACH: Record<string, string> = { 'Text generation': ' a token', 'Prompt of 8k tokens': ' a token', '8 decisions at once': ' each', 'Rerank, 20 pairs': ' each', '8 questions about it': ' each' }
+  const time = (s: number) => (s < 1 ? `${Math.round(s * 1000)} ms` : `${(s + 1e-9).toFixed(1)} s`), joule = (j: number) => (j < 0.1 ? `${Math.round(j * 1000)} mJ` : j < 10 ? `${+j.toFixed(1)} J` : `${Math.round(j).toLocaleString('en-US')} J`)
+  /** Jobs whose speed counts tokens. */
+  const TOKENS = ['Text generation', 'Prompt of 8k tokens']
   const rows = $derived(jobs.map((j) => {
     const [npu, gpu] = (view === 'energy' ? j.energy : (j.time ?? j.speed))!, more = view === 'time' && !!j.speed
     const r = more ? npu! / gpu! : gpu! / npu!
-    const say = (v: number) => (view === 'energy' ? joule(v) + (EACH[j.work] ?? '') : j.time ? time(v) : `${v} ${j.work === 'Text generation' ? 'tokens/s' : 'a second'}`)
+    const say = (v: number) => (view === 'energy' ? joule(v) + (EACH[j.work] ?? '') : j.time ? time(v) : `${v.toLocaleString('en-US')} ${TOKENS.includes(j.work) ? 'tokens/s' : 'a second'}`)
     return { ...j, npu: r >= 1, r: Math.max(r, 1 / r), a: say(npu!), b: say(gpu!) }
   }).sort((x, y) => (y.npu ? y.r : 1 / y.r) - (x.npu ? x.r : 1 / x.r)))
   const top = $derived(Math.max(...rows.map((r) => r.r - 1)))
@@ -50,7 +52,7 @@
   .legend span { display: inline-flex; gap: 8px; align-items: center; }
   .legend i { width: 13px; height: 13px; border-radius: 3px; }
   ul { list-style: none; margin: 0; padding: 0; }
-  li { display: grid; grid-template-columns: 17rem minmax(0, 1fr) 12.5rem; gap: 4px 24px; align-items: center; min-height: 50px; border-top: 1px solid var(--line); }
+  li { display: grid; grid-template-columns: 17rem minmax(0, 1fr) 14rem; gap: 4px 24px; align-items: center; min-height: 50px; border-top: 1px solid var(--line); }
   li:last-child { border-bottom: 1px solid var(--line); }
   .what { line-height: 1.25; padding-block: 7px; }
   .what b { display: block; font-weight: 680; }
@@ -63,7 +65,7 @@
   .plot em.gpu { left: calc(var(--zero) + 11px); }
   .plot em b { font-weight: 760; }
   .values { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; font-size: var(--t-small); color: var(--ink-3); font-variant-numeric: tabular-nums; line-height: 1.25; }
-  .values b { display: block; color: var(--ink); font-weight: 600; }
+  .values b { display: block; color: var(--ink); font-weight: 600; white-space: nowrap; }
   @media (max-width: 860px) {
     li { grid-template-columns: minmax(0, 1fr) auto; padding-block: 8px; }
     .plot { grid-column: 1 / -1; grid-row: 2; min-height: 34px; }

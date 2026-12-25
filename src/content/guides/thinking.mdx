@@ -94,7 +94,7 @@ Some models know levels of thinking. For the others, you set the most tokens tha
 |---|---|---|
 | Gemma 4 E4B | when you ask | in tokens |
 | Qwen3, Qwen3.5, Qwen3.6, Occamy 1.0 | when you ask | in tokens |
-| LFM3 1.7B, MiniCPM-V 4.7 | when you ask | in tokens |
+| LFM3 1.7B, MiniCPM5, MiniCPM-V 4.7 | when you ask | in tokens |
 | Qwen4 35B-A3B | when you ask | low, high, extra high |
 | Qwen3.8 27B | when you ask | low, medium, extra high |
 | Spark-X2.6 | when you ask | low, high |
@@ -137,7 +137,9 @@ Left alone, Qwen3.8 thinks at its highest level. Commands and programs write tha
 
 For a limit of your own, add `extra_body={"reasoning_budget_tokens": 2048}` to the call, next to `reasoning_effort`.
 
-In a longer conversation, send each answer's `reasoning_content` back with it. Gemma 4, LFM3, Qwen3.6, Qwen3.8 and Occamy keep their earlier notes, and the server then has less to read again. The chat page does this by itself.
+In a longer conversation, send each answer's `reasoning_content` back with it, as the chat page does by itself. Qwen3.6, Qwen3.8, Qwen4, Occamy, LFM3, Spark-X, Flint, Inkling 2 and MiniCPM5 2B and 15B keep their earlier notes, and the server then has less to read again. Gemma 4 keeps the notes of answers that called a tool.
+
+If your program leaves the notes out, the server uses the pause after an answer to read the answer again without them. The answer to your next question then starts sooner. After an answer of 200 to 350 tokens, Qwen3.6 35B-A3B reads the next question in 0.44 to 0.49 seconds instead of 0.68 to 0.93.
 
 ## What it costs
 

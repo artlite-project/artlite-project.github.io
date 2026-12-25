@@ -3,7 +3,7 @@ export const WORDS = {
   token: ['Token', 'A piece of text, about three quarters of a word. Models read and write in tokens. You read about five tokens a second.'],
   context: ['Context', 'Everything a model can see at once: your messages, its answers and the files you gave it. It is counted in tokens.'],
   npu: ['NPU', 'A small processor inside your main processor, made for the arithmetic of AI. The one Artlite uses has 32 cores.'],
-  gpu: ['Graphics chip', 'The part of your processor that draws the screen. It can run AI models too, and uses more energy for it.'],
+  gpu: ['Graphics chip', 'The part of your processor that draws the screen. It can run AI models too, and draws more power than the NPU while it does.'],
   b: ['4B, 9B, 27B', 'The size of a model in billions of numbers. Larger models know more and answer more slowly.'],
   moe: ['Mixture of experts', 'A model built from many small experts, of which only a few work on each word. It knows as much as a large model and answers as fast as a small one. Names like 35B-A3B mean 35 billion numbers with 3 billion at work.'],
   quant: ['Quantization', 'Rounding the numbers of a model so that it takes less memory. A Q4 file keeps about 4 bits of every number instead of 16. Q8 is larger and closer to the original.'],

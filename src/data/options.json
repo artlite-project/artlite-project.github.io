@@ -269,7 +269,7 @@
        "value": "N",
        "default": "1",
        "env": "ARTLITE_ARG_PARALLEL",
-       "text": "How many requests generate at the same time, each with its own context of -c tokens, so N requests take N times the context memory. It works with Llama 3.x, Qwen3, Gemma 4, Flint, Inkling 2, LFM3, Spark-X, Qwen3.5-9B, Qwen3.6-27B, Qwen3.8-27B and MiniCPM-V 4.7; other models serve one request at a time.",
+       "text": "How many requests generate at the same time, each with its own context of -c tokens, so N requests take N times the context memory. It works with Llama 3.x, Qwen3, Gemma 4, Flint, MiniCPM5, Inkling 2, LFM3, Spark-X, Qwen3.5-9B, Qwen3.6-27B, Qwen3.8-27B and MiniCPM-V 4.7; other models serve one request at a time.",
        "tags": [
         "speed",
         "memory",
@@ -285,6 +285,20 @@
        "default": "on",
        "env": "ARTLITE_ARG_CACHE_PROMPT",
        "text": "Reuse the part of a prompt that the server has already processed, so the next turn of a chat starts faster.",
+       "tags": [
+        "speed",
+        "cache"
+       ]
+      },
+      {
+       "flags": [
+        "--cache-answer",
+        "--no-cache-answer"
+       ],
+       "value": null,
+       "default": "on",
+       "env": "ARTLITE_ARG_CACHE_ANSWER",
+       "text": "While no request waits, process the last answer again in the form your program sends it back, so the next question starts sooner. It helps programs that leave the model’s thoughts out.",
        "tags": [
         "speed",
         "cache"
@@ -552,7 +566,7 @@
        "value": "LEVEL",
        "default": "default (the chat template’s own)",
        "env": "ARTLITE_ARG_REASONING_EFFORT",
-       "text": "How much the model thinks, for models with effort levels (Qwen3.8: xhigh, medium, low; Spark-X: high, low). A request’s reasoning_effort overrides it.",
+       "text": "How much the model thinks, for models with effort levels (Qwen3.8: xhigh, medium, low; Qwen4: xhigh, high, low; Spark-X: high, low; Inkling 2: none to max). A request’s reasoning_effort overrides it.",
        "tags": [
         "thinking"
        ]
@@ -875,9 +889,9 @@
         "--kv-k"
        ],
        "value": "single|hilo",
-       "default": "Llama and LFM3: single; Qwen3, Gemma 4, Flint, Inkling 2 and MOSS-Transcribe-Diarize: hilo",
+       "default": "Llama, LFM3, MiniCPM5 and Inkling 2: single; Qwen3, Gemma 4, Flint and MOSS-Transcribe-Diarize: hilo",
        "env": "ARTLITE_ARG_KV_K",
-       "text": "How precisely the conversation memory (KV cache) is stored: “single” takes less memory, “hilo” is more precise and takes 1.5x the cache. For Llama, Qwen3, Gemma 4, LFM3, Flint, Inkling 2 and MOSS-Transcribe-Diarize.",
+       "text": "How precisely the conversation memory (KV cache) is stored: “single” takes less memory, “hilo” is more precise and takes 1.5x the cache. For Llama, Qwen3, Gemma 4, LFM3, Flint, MiniCPM5, Inkling 2 and MOSS-Transcribe-Diarize. Inkling 2 needs “single” to read prompts quickly.",
        "tags": [
         "memory",
         "quality"
@@ -891,7 +905,7 @@
        "value": null,
        "default": "on",
        "env": "ARTLITE_ARG_WARMUP",
-       "text": "Run one token after loading the model.",
+       "text": "Run one token after loading the model, then prepare the programs of its steps while no request waits.",
        "tags": [
         "server"
        ]
@@ -1015,7 +1029,7 @@
        "value": null,
        "default": "off",
        "env": null,
-       "text": "Let the model think before it answers (Gemma 4, Qwen, LFM3, Inkling 2).",
+       "text": "Let the model think before it answers (Gemma 4, Qwen, LFM3, Spark-X, MiniCPM5, Inkling 2).",
        "tags": [
         "thinking"
        ]
@@ -1352,9 +1366,9 @@
         "--kv-k"
        ],
        "value": "single|hilo",
-       "default": "Llama and LFM3: single; Qwen3, Gemma 4, Flint, Inkling 2 and MOSS-Transcribe-Diarize: hilo",
+       "default": "Llama, LFM3, MiniCPM5 and Inkling 2: single; Qwen3, Gemma 4, Flint and MOSS-Transcribe-Diarize: hilo",
        "env": null,
-       "text": "How precisely the conversation memory (KV cache) is stored: “single” takes less memory, “hilo” takes 1.5x the cache and its read time and is more precise. For Llama, Qwen3, Gemma 4, LFM3, Flint, Inkling 2 and MOSS-Transcribe-Diarize.",
+       "text": "How precisely the conversation memory (KV cache) is stored: “single” takes less memory, “hilo” takes 1.5x the cache and its read time and is more precise. For Llama, Qwen3, Gemma 4, LFM3, Flint, MiniCPM5, Inkling 2 and MOSS-Transcribe-Diarize. Inkling 2 needs “single” to read prompts quickly.",
        "tags": [
         "memory",
         "quality"

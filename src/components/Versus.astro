@@ -1,19 +1,27 @@
 ---
 /** The NPU beside the graphics chip of the same processor: time and energy of three kinds of work. */
+import { DEVICES, times } from '../lib/bench'
 interface Pair { npu: number; gpu: number; unit: string; digits?: number }
 interface Job { title: string; what: string; model: string; time: Pair; energy: Pair; energyName?: string; timeWord: string; energyWord: string }
+/** A measurement of docs/data/devices.json by its work and model. */
+const of = (work: string, model: string) => { const w = DEVICES.workloads.find((x) => x.work === work && x.model === model); if (!w) throw new Error(`no measurement of ${work}, ${model}`); return w as unknown as { time: Two; speed: Two; energy: Two } }
+/** [NPU, graphics chip] */
+type Two = [number, number]
+const pair = ([npu, gpu]: Two, unit: string, digits?: number, k = 1): Pair => ({ npu: npu * k, gpu: gpu * k, unit, digits })
+const faster = ([npu, gpu]: Two) => `${times(gpu / npu)} faster`, less = ([npu, gpu]: Two) => `${times(gpu / npu)} less energy`
+const read = of('Prompt of 32k tokens', 'LFM3 1.7B'), judge = of('8 questions about it', 'LiquidAI d1-2B'), write = of('Text generation', 'Qwen3.5 9B'), TOKENS = 100
 const jobs: Job[] = [
   {
     title: 'Read a long text', what: '32,771 tokens, about 50 pages', model: 'LFM3 1.7B',
-    time: { npu: 6.35, gpu: 12.07, unit: 's', digits: 1 }, energy: { npu: 142, gpu: 462, unit: 'J' }, timeWord: '1.9× faster', energyWord: '3.3× less energy',
+    time: pair(read.time, 's', 1), energy: pair(read.energy, 'J'), timeWord: faster(read.time), energyWord: less(read.energy),
   },
   {
     title: 'Judge a picture', what: 'eight questions about one photo', model: 'd1-2B',
-    time: { npu: 126, gpu: 1184, unit: 'ms' }, energy: { npu: 0.29, gpu: 3.8, unit: 'J', digits: 1 }, energyName: 'Energy per question', timeWord: '9.4× faster', energyWord: '13× less energy',
+    time: pair(judge.time, 'ms', 0, 1000), energy: pair(judge.energy, 'J', 1), energyName: 'Energy per question', timeWord: faster(judge.time), energyWord: less(judge.energy),
   },
   {
-    title: 'Write an answer', what: '100 tokens, about 75 words', model: 'Qwen3.5 9B',
-    time: { npu: 100 / 11.6, gpu: 100 / 37.7, unit: 's', digits: 1 }, energy: { npu: 70, gpu: 100, unit: 'J' }, timeWord: '3.3× faster on the GPU', energyWord: '1.4× less energy',
+    title: 'Write an answer', what: `${TOKENS} tokens, about 75 words`, model: 'Qwen3.5 9B',
+    time: pair([TOKENS / write.speed[0], TOKENS / write.speed[1]], 's', 1), energy: pair(write.energy, 'J', 0, TOKENS), energyName: 'Energy of the chip', timeWord: `${faster(write.speed)} on the GPU`, energyWord: less(write.energy),
   },
 ]
 const show = (v: number, p: Pair) => `${v < 1 ? v.toFixed(2) : (v + 1e-9).toFixed(p.digits ?? 0)} ${p.unit}`

@@ -33,9 +33,11 @@ const entries: Entry[] = GROUPS.map((g) => { const m = MODELS.find((x) => x.benc
     <section id="npu-or-gpu">
       <div class="head">
         <h2>NPU or <em>graphics chip?</em></h2>
-        <p class="lead">Both sit in the same processor. The graphics chip is faster at writing, at transcribing and at the shortest decisions. The NPU is faster at searching, at judging pictures and longer texts, and often at reading. It takes less energy for every job and leaves the graphics chip to your games and screens.</p>
+        <p class="lead">Both sit in the same processor. The graphics chip is faster at writing, at transcribing and at the shortest decisions. The NPU is faster at searching, at judging pictures and longer texts, and often at reading. With the NPU the processor uses less energy for every job, and the graphics chip stays free for your games and screens.</p>
       </div>
       <Duel client:visible jobs={DEVICES.workloads} />
+      <p class="note">The energy here is what the processor uses above idle. A laptop’s screen and its other parts also draw power until the last word is written, and the graphics chip finishes sooner. For the whole laptop, writing on the graphics chip takes about a third less energy than on the NPU.</p>
+      <p class="note">On a laptop with a Ryzen AI 7 350, the graphics chip wrote 25 to 44% faster than the NPU without a helper, and the NPU read prompts 1.6 to 5 times faster.</p>
       <p class="after"><a class="more" href={`${SITE.docs}docs/npu-vs-igpu.md`}>How this was measured</a></p>
     </section>
 
@@ -50,7 +52,7 @@ const entries: Entry[] = GROUPS.map((g) => { const m = MODELS.find((x) => x.benc
       <div>
         <h2>How it was <em>measured</em></h2>
         <p>All engines ran on an ASUS ROG Flow Z13 with 128 GB of memory, one at a time. For writing, each summed up the same essays by Paul Graham and always chose the likeliest word, so that every run of it wrote the same text. For reading, the length counts and not the words: Artlite read random ones, the others the essays.</p>
-        <p>FastFlowLM and OpenFlowLM ran at the NPU’s highest power setting, Artlite at the normal one. Their versions: FastFlowLM 1.0.13, 1.0.16 for Qwen4, and OpenFlowLM 0.1.0. FastFlowLM has no Llama 3.1 8B, so its DeepSeek R1 Distill 8B, a model of the same size and shape, stands beside Artlite’s.</p>
+        <p>FastFlowLM and OpenFlowLM ran at the NPU’s highest power setting, Artlite at the normal one. Their versions: FastFlowLM 1.0.13, 1.0.16 for Qwen4 and MiniCPM5, and OpenFlowLM 0.1.0. FastFlowLM has no Llama 3.1 8B, so its DeepSeek R1 Distill 8B, a model of the same size and shape, stands beside Artlite’s.</p>
         <p><a class="more" href={`${SITE.docs}docs/methodology.md`}>Every file, setting and date</a></p>
       </div>
     </section>
@@ -60,6 +62,8 @@ const entries: Entry[] = GROUPS.map((g) => { const m = MODELS.find((x) => x.benc
   .page { padding-block: clamp(20px, 3.4vw, 52px) var(--band); display: grid; gap: clamp(72px, 9vw, 132px); }
   .page > * { min-width: 0; }
   .after { margin-top: 26px; }
+  .note { margin-top: 26px; max-width: 46rem; color: var(--ink-2); }
+  .note + .note { margin-top: 14px; }
   .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 56px clamp(40px, 7vw, 104px); align-items: start; }
   .two > div { display: grid; gap: 18px; min-width: 0; }
   .two h2 { font-size: clamp(1.75rem, 1.45rem + 1.2vw, 2.3rem); }

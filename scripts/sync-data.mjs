@@ -12,10 +12,10 @@ if (!from) { console.error('usage: node scripts/sync-data.mjs PATH_TO_ARTLITE [-
 const ROOT = path.dirname(import.meta.dirname), BENCH = path.join(ROOT, 'src/data/bench'), dry = flags.includes('--dry-run')
 const rel = (f) => path.relative(ROOT, f)
 
-/** The numbers of a file by their place; a row is named by its model and quant, so that a new row shifts no others. */
+/** The numbers of a file by their place; a row is named by its work, model and quant, so that a new row shifts no others. */
 function numbers(o, at = '', out = new Map()) {
   if (typeof o === 'number') out.set(at, o)
-  else if (Array.isArray(o)) o.forEach((x, i) => numbers(x, `${at} ${x?.model ? `${x.model} ${x.quant ?? ''}` : x?.drafter ?? x?.name ?? i}`, out))
+  else if (Array.isArray(o)) o.forEach((x, i) => numbers(x, `${at} ${x?.model ? [x.work, x.model, x.quant].filter(Boolean).join(' ') : x?.drafter ?? x?.name ?? i}`, out))
   else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) numbers(v, `${at} ${k}`, out)
   return out
 }

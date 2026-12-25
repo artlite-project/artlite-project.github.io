@@ -15,12 +15,12 @@
    },
    {
     "title": "Switch helpers for essays",
-    "text": "A helper guesses the next words and the model checks them. The DFlash2 helper file is faster on math and JSON. The helper built into the model is faster on essays and summaries, and it starts up sooner.",
+    "text": "A helper guesses the next words and the model checks them. The DFlash2 helper file is faster on math and JSON. The helper built into the model is faster on essays and summaries.",
     "code": "--spec-type draft-mtp"
    },
    {
     "title": "Let it use less memory",
-    "text": "If the whole model does not fit, Artlite leaves parts of it on the disk by itself. This option does it on purpose, and saves about 9 GB. The model writes about a tenth more slowly while the rest of its file fits in free memory, and about 40% more slowly once it comes from the disk. The text stays the same.",
+    "text": "If the whole model does not fit, Artlite leaves parts of it on the disk by itself. This option does it on purpose, and saves about 9 GB. The model writes about 4% more slowly while the rest of its file fits in free memory, and about 40% more slowly once it comes from the disk. The text stays the same.",
     "code": "--moe-slots 128"
    },
    {
@@ -165,6 +165,14 @@
    {
     "what": "The same on the graphics chip",
     "value": "29.3 tokens a second"
+   },
+   {
+    "what": "Reading a prompt of about 1.5 pages on that laptop",
+    "value": "2,629 tokens a second"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "613 tokens a second"
    }
   ],
   "stats": null,
@@ -227,12 +235,20 @@
     "value": "about 38 tokens a second"
    },
    {
-    "what": "Energy for each token written, without the drafter",
-    "value": "about 0.7 J"
+    "what": "Extra energy the processor uses for each token written, without the drafter",
+    "value": "about 1.0 J"
    },
    {
     "what": "The same on the graphics chip",
-    "value": "about 1.0 J"
+    "value": "about 1.3 J"
+   },
+   {
+    "what": "Energy a whole laptop uses for each token written, without the drafter",
+    "value": "about 3.7 J"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "about 2.4 J"
    }
   ],
   "stats": null,
@@ -362,7 +378,7 @@
   "numbers": [
    {
     "what": "Read about 200 pages of text",
-    "value": "3 min 17 s"
+    "value": "2 min 6 s"
    },
    {
     "what": "Solve a math question, with the helper",
@@ -381,10 +397,10 @@
   "sample": null
  },
  "inkling-2-mini": {
-  "about": "Inkling comes from Thinking Machines. For every word it goes through its middle part three times, so it writes about 10 tokens a second, around a third of the pace of the 35B Qwen models. It sees pictures and calls tools, in about {gb:inkling-2-mini} of memory. Take it when control over each answer matters more than speed. For quick chat, take Qwen4, and for coding agents, Qwen3.6 35B-A3B.",
+  "about": "Inkling comes from Thinking Machines. For every word it goes through its middle part three times, so it writes about 13 tokens a second, half the pace of Qwen3.6 35B-A3B. It sees pictures and calls tools, in about {gb:inkling-2-mini} of memory. Take it when control over each answer matters more than speed. For quick chat, take Qwen4, and for coding agents, Qwen3.6 35B-A3B.",
   "good": [
    "Programs that mix quick and careful answers. Each request can name its own level of effort.",
-   "Questions about large pictures. There it began to answer sooner than llama.cpp did on the same PC’s graphics chip.",
+   "Questions about pictures. It began to answer sooner than llama.cpp did on the same PC’s graphics chip, up to 2.6 times as fast on a large one.",
    "Tools and JSON. The server returns thoughts, answers and tool calls apart, and can hold an answer to your JSON schema."
   ],
   "tips": [
@@ -408,13 +424,13 @@
    },
    {
     "title": "The helper pays off on some texts",
-    "text": "The DSpark helper file guesses the next words. It made math 1.43 times as fast and did nothing for chat. Artlite stops using it when it does not pay, and leaves it out when you serve several requests at once."
+    "text": "The DSpark helper file guesses the next words. It made math 1.5 times as fast, code 1.4 times, and did nothing for a chat. Artlite pauses it when it does not pay, and leaves it out when you serve several requests at once."
    }
   ],
   "numbers": [
    {
     "what": "Start to answer about a 512 × 512 picture",
-    "value": "1.50 s"
+    "value": "0.85 s"
    },
    {
     "what": "The same on the graphics chip",
@@ -422,7 +438,7 @@
    },
    {
     "what": "Start to answer about a 1920 × 1440 picture",
-    "value": "5.18 s"
+    "value": "2.83 s"
    },
    {
     "what": "The same on the graphics chip",
@@ -430,7 +446,7 @@
    },
    {
     "what": "Solve a math question, with the DSpark helper",
-    "value": "17.3 tokens a second"
+    "value": "20.2 tokens a second"
    }
   ],
   "stats": null,
@@ -635,6 +651,157 @@
   "stats": null,
   "sample": null
  },
+ "minicpm5-15b-a2.5b": {
+  "about": "OpenBMB made MiniCPM5 for tools and agents. Of its 15 billion numbers only about 2.5 billion work on each word, so it writes about 37 tokens a second without a helper file. It takes about {gb:minicpm5-15b-a2.5b} of memory and so still fits a PC with 16 GB. It reads text only: for pictures, take Qwen3.5 9B. For coding agents on a PC with 32 GB, take Qwen3.6 35B-A3B.",
+  "good": [
+   "Programs that give it tools. It asks for one of your functions and goes on with the result.",
+   "Long texts. It read a prompt of about 50 pages 2.5 times as fast as the PC’s graphics chip, on about a quarter of the energy.",
+   "Quick answers and careful ones. It thinks before an answer only when you ask for it."
+  ],
+  "tips": [
+   {
+    "title": "Let it think first",
+    "text": "It answers right away unless you ask for a thought. This option turns thoughts on for every question, and a program can also ask for one with a single request.",
+    "code": "-rea on"
+   },
+   {
+    "title": "Take the official file",
+    "text": "OpenBMB’s Q4_K_M and Q8_0 files run. Artlite refuses most files from bartowski and maternion for now, as they mix two formats where it needs one. The files with LCO in their name are for another program."
+   },
+   {
+    "title": "Long conversations need little memory",
+    "text": "Room for 131,072 tokens, about 200 pages, takes 1.6 GB more than the default of 32,768. That fits a PC with 24 GB.",
+    "code": "-c 131072"
+   },
+   {
+    "title": "It needs no helper file",
+    "text": "Artlite guesses words from the conversation itself, where a text repeats. In recorded sessions of coding agents that made it 1.12 times as fast. The text stays the same."
+   },
+   {
+    "title": "Several requests at once",
+    "text": "This runs up to four together. Each answer comes more slowly, but together they get 1.6 times as many tokens a second as one alone.",
+    "code": "-np 4"
+   }
+  ],
+  "numbers": [
+   {
+    "what": "First word after a prompt of about 13 pages",
+    "value": "3.17 s"
+   },
+   {
+    "what": "First word after a prompt of about 200 pages",
+    "value": "2 min 43 s"
+   },
+   {
+    "what": "Writing with about 100 pages in the conversation",
+    "value": "21.1 tokens a second"
+   },
+   {
+    "what": "Four requests at once, all together",
+    "value": "58.8 tokens a second"
+   }
+  ],
+  "stats": null,
+  "sample": null
+ },
+ "minicpm5-2b": {
+  "about": "The middle MiniCPM5 needs {gb:minicpm5-2b} of memory instead of the {n:minicpm5-15b-a2.5b} GB of the 15B, and it reads short prompts more than twice as fast. It writes only a little faster in a short chat, and no faster in a long one. Take it on a PC with little memory to spare, or for several programs that ask at once. With 16 GB for one model, take the 15B, which knows more. It reads text only: for pictures at this size, take MiniCPM-V.",
+  "good": [
+   "Small jobs where it calls your program’s functions.",
+   "Several requests at once. Four together get almost three times as many tokens a second as one alone.",
+   "Short thoughts before an answer, when you ask for them."
+  ],
+  "tips": [
+   {
+    "title": "Let it think first",
+    "text": "It answers right away unless you ask for a thought. This option turns thoughts on for every question, and a program can also ask for one with a single request.",
+    "code": "-rea on"
+   },
+   {
+    "title": "Long texts fit too",
+    "text": "Room for all of its 131,072 tokens, about 200 pages, takes 3.2 GB. You get a quarter of that by default.",
+    "code": "-c 131072"
+   },
+   {
+    "title": "Share the server",
+    "text": "Four requests are answered together. Each gets its own room for the conversation, about 0.8 GB at the default length.",
+    "code": "-np 4"
+   },
+   {
+    "title": "Files of other uploaders run too",
+    "text": "The 15B is strict about its files, and this one is not: any GGUF file in a format that Artlite reads for Llama runs here as well."
+   }
+  ],
+  "numbers": [
+   {
+    "what": "First word after a prompt of about 1.5 pages",
+    "value": "0.21 s"
+   },
+   {
+    "what": "First word after a prompt of about 13 pages",
+    "value": "1.83 s"
+   },
+   {
+    "what": "First word after a prompt of about 100 pages",
+    "value": "34.2 s"
+   },
+   {
+    "what": "Four requests at once, all together",
+    "value": "127 tokens a second"
+   }
+  ],
+  "stats": null,
+  "sample": null
+ },
+ "minicpm5-1b": {
+  "about": "The smallest MiniCPM5 writes about 100 tokens a second and takes {gb:minicpm5-1b} of memory. It writes faster than Llama 3.2 1B in about the same memory, and unlike that model it can think before it answers. It reads text only. It knows less than the larger models: for questions that matter, take MiniCPM5 15B or Gemma 4 E4B.",
+  "good": [
+   "Short, plain jobs: sorting, rephrasing, picking facts out of a few pages.",
+   "Programs that give it tools.",
+   "Many small requests at once, from several programs or people."
+  ],
+  "tips": [
+   {
+    "title": "Let it think first",
+    "text": "It answers right away unless you ask for a thought. This option turns thoughts on for every question, and a program can also ask for one with a single request.",
+    "code": "-rea on"
+   },
+   {
+    "title": "Long texts cost little memory",
+    "text": "All of its 131,072 tokens, about 200 pages, take 1.8 GB for the conversation alone. You get a quarter of that by default.",
+    "code": "-c 131072"
+   },
+   {
+    "title": "Share the server",
+    "text": "Four requests are answered together. Each gets its own room for the conversation, about 0.5 GB at the default length.",
+    "code": "-np 4"
+   },
+   {
+    "title": "It keeps only its latest thought",
+    "text": "The 2B and the 15B see their notes from earlier answers again. The 1B sees only the notes it made since your last question, so its conversations grow more slowly."
+   }
+  ],
+  "numbers": [
+   {
+    "what": "First word after a prompt of about 1.5 pages",
+    "value": "94 ms"
+   },
+   {
+    "what": "First word after a prompt of about 13 pages",
+    "value": "0.83 s"
+   },
+   {
+    "what": "First word after a prompt of about 100 pages",
+    "value": "17.6 s"
+   },
+   {
+    "what": "Four requests at once, all together",
+    "value": "261 tokens a second"
+   }
+  ],
+  "stats": null,
+  "sample": null
+ },
  "llama-3.1-8b": {
   "about": "The largest Llama here, made by Meta. Take it when your prompts or programs were written for Llama 3.1. For a new start, Gemma 4 E4B is the better choice: it writes more than twice as fast, needs less memory and got a few more function calls right. If you want a Llama and {gb:llama-3.1-8b} of memory is too much, take Llama 3.2 3B.",
   "good": [
@@ -669,7 +836,7 @@
   "numbers": [
    {
     "what": "First word after a short question",
-    "value": "129 ms"
+    "value": "117 ms"
    },
    {
     "what": "Four requests at once, all together",
@@ -716,7 +883,7 @@
   "numbers": [
    {
     "what": "First word after a short question",
-    "value": "70 ms"
+    "value": "57 ms"
    },
    {
     "what": "Four chats of about 25 pages at once, against one",
@@ -756,7 +923,7 @@
   "numbers": [
    {
     "what": "First word after a short question, with the Q4_0 file",
-    "value": "35 ms"
+    "value": "27 ms"
    },
    {
     "what": "Four requests at once, all together",
@@ -769,6 +936,14 @@
    {
     "what": "The same on the graphics chip",
     "value": "113.5 tokens a second"
+   },
+   {
+    "what": "Reading a prompt of about 1.5 pages on that laptop",
+    "value": "4,177 tokens a second"
+   },
+   {
+    "what": "The same on the graphics chip",
+    "value": "2,034 tokens a second"
    }
   ],
   "stats": null,
@@ -944,15 +1119,15 @@
    },
    {
     "what": "The same on the graphics chip",
-    "value": "93 J"
+    "value": "89 J"
    },
    {
     "what": "Energy to read 50 pages and start answering",
-    "value": "142 J"
+    "value": "127 J"
    },
    {
     "what": "The same on the graphics chip",
-    "value": "462 J"
+    "value": "407 J"
    },
    {
     "what": "Grade-school math problems right, without thinking",
@@ -1918,7 +2093,7 @@
    },
    {
     "title": "Try it on your own recordings first",
-    "text": "Our test with sound, pictures and video had only nine questions. It answered eight of them as llama.cpp does, and the ninth was nearly a tie."
+    "text": "Our test with sound, pictures and video had only nine questions. It answered all of them as llama.cpp does."
    },
    {
     "title": "A video’s sound is not heard",

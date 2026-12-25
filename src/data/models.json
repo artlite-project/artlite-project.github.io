@@ -433,6 +433,69 @@
   ]
  },
  {
+  "slug": "minicpm5-15b-a2.5b",
+  "name": "MiniCPM5 15B-A2.5B",
+  "maker": "OpenBMB",
+  "docs": "docs/models/minicpm5.md",
+  "docsAnchor": null,
+  "benchKey": "MiniCPM5 15B-A2.5B",
+  "tasks": ["chat"],
+  "tools": true,
+  "parallel": 4,
+  "thinks": true,
+  "files": [
+   {
+    "id": "q4_k_m",
+    "quant": "Q4_K_M",
+    "repo": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
+    "files": ["MiniCPM5-15B-A2.5B-Q4_K_M.gguf"],
+    "start": true
+   }
+  ]
+ },
+ {
+  "slug": "minicpm5-2b",
+  "name": "MiniCPM5 2B",
+  "maker": "OpenBMB",
+  "docs": "docs/models/minicpm5.md",
+  "docsAnchor": null,
+  "benchKey": "MiniCPM5 2B",
+  "tasks": ["chat"],
+  "tools": true,
+  "parallel": 4,
+  "thinks": true,
+  "files": [
+   {
+    "id": "q4_k_m",
+    "quant": "Q4_K_M",
+    "repo": "openbmb/MiniCPM5-2B-GGUF",
+    "files": ["MiniCPM5-2B-Q4_K_M.gguf"],
+    "start": true
+   }
+  ]
+ },
+ {
+  "slug": "minicpm5-1b",
+  "name": "MiniCPM5 1B",
+  "maker": "OpenBMB",
+  "docs": "docs/models/minicpm5.md",
+  "docsAnchor": null,
+  "benchKey": "MiniCPM5 1B",
+  "tasks": ["chat"],
+  "tools": true,
+  "parallel": 4,
+  "thinks": true,
+  "files": [
+   {
+    "id": "q4_k_m",
+    "quant": "Q4_K_M",
+    "repo": "openbmb/MiniCPM5-1B-GGUF",
+    "files": ["MiniCPM5-1B-Q4_K_M.gguf"],
+    "start": true
+   }
+  ]
+ },
+ {
   "slug": "llama-3.1-8b",
   "name": "Llama 3.1 8B",
   "maker": "Meta",

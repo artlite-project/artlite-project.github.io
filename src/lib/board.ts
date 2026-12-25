@@ -14,7 +14,7 @@ export const mainTask = (m: Model): Task['id'] => MAIN[m.slug] ?? m.columns[0]!
 
 /** The models of the home page's board, in the order of its rows. */
 export const HOME = [
-  'gemma-4-e4b', 'qwen3.8-27b', 'qwen4-35b-a3b', 'occamy-1.0', 'qwen3.6-35b-a3b', 'minicpm-v-4.7', 'qwen3.5-9b', 'inkling-2-mini', 'stable-diffusion-1.5',
+  'gemma-4-e4b', 'minicpm5-15b-a2.5b', 'qwen3.8-27b', 'qwen4-35b-a3b', 'occamy-1.0', 'qwen3.6-35b-a3b', 'minicpm-v-4.7', 'qwen3.5-9b', 'inkling-2-mini', 'stable-diffusion-1.5',
   'moss-image', 'd1-2b', 'qwen3-embedding-0.6b', 'moss-transcribe', 'lfm3-omni-2b',
 ]
 

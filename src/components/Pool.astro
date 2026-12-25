@@ -7,4 +7,4 @@ const m = modelOf('qwen4-35b-a3b')
 const words = answer.pieces.slice(0, answer.pieces.indexOf('.') + 1)
 ---
 <Experts client:visible slug={m.slug} start={m.start.id} names={Object.fromEntries(m.files.map((f) => [f.id, f.quant]))} {words}
-  speeds={[{ what: 'All experts in memory', tps: 27.6 }, { what: 'Half of them on the disk', tps: 16.3 }]} />
+  speeds={[{ what: 'All experts in memory', tps: 27.5 }, { what: 'Half of them on the disk', tps: 16.3 }]} />
