@@ -1529,7 +1529,7 @@
        "value": "female|male",
        "default": "female",
        "env": null,
-       "text": "The voice for --tts and --speak.",
+       "text": "The voice for --tts. A reply with --speak always has the female one.",
        "tags": [
         "audio",
         "speech"
